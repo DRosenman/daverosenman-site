@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Dave Rosenman</title>
+  <meta name="description" content="Resume of Dave Rosenman: computational physicist and data analytics engineer." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-name">Dave Rosenman</a>
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#books">Books</a></li>
+      <li><a href="index.html#packages">Open Source</a></li>
+      <li><a href="index.html#webapps">Web Apps</a></li>
+      <li><a href="index.html#physics">Physics</a></li>
+      <li><a href="index.html#mathematics">Mathematics</a></li>
+      <li><a href="index.html#chemistry">Chemistry</a></li>
+      <li><a href="index.html#geophysics">Geophysics</a></li>
+      <li><a href="cv.html">Resume</a></li>
+      <li><a href="family.html">Kerry &amp; Me</a></li>
+    </ul>
+  </nav>
+
+  <section id="cv">
+    <div class="prose resume">
+      <header class="resume-head">
+        <h1>Dave Rosenman</h1>
+        <p class="tagline">Computational Physicist &amp; Data Analytics Engineer</p>
+        <p class="resume-contact"><a href="mailto:dave.rosenman.data@gmail.com">dave.rosenman.data@gmail.com</a> · <a href="https://daverosenman.com">daverosenman.com</a> · <a href="https://github.com/drosenman" target="_blank">github.com/drosenman</a> · <a href="https://www.linkedin.com/in/dave-rosenman/" target="_blank">linkedin.com/in/dave-rosenman</a></p>
+      </header>
+
+      <h2>Summary</h2>
+      <p>Data analytics engineer in healthcare and environmental science who turns fragmented, manual workflows into automated pipelines and applications. Author of the orbitr and pyorbiter N-body simulators and of the free book <em>Orbital Mechanics with R</em>.</p>
+
+      <h2>Experience</h2>
+      <ul class="cv-list">
+        <li>
+          <div><strong>Infrastructure and Operations (I&amp;O) Engineer</strong><span>Optum</span></div>
+          <span class="cv-when">Mar 2026 – Present</span>
+        </li>
+        <li>
+          <div><strong>Business Systems Analyst (Data Engineering &amp; Web App Development)</strong><span>Optum · Remote</span></div>
+          <span class="cv-when">Mar 2023 – Mar 2026</span>
+          <ul>
+            <li>Lead technical architect and developer of the Optum PPS Covered Lives Contract Management System, replacing billing data spread across 150+ disconnected Excel spreadsheets with a full-stack application.</li>
+            <li>Built Python workflows to scrape, clean, and consolidate the Excel sources, and designed a normalized SQL Server database from scratch as the system of record, with stored procedures and views for historical versioning, audit trails, and tier-based billing logic.</li>
+            <li>Developed an R Shiny web application that lets non-technical business managers securely search, add, and update contract data, with write-back to SQL Server and a complete history of edits.</li>
+            <li>Automated detection of growth opportunities and overlooked billing events to support revenue capture, and connected a live Power BI dashboard to the SQL backend for executive reporting.</li>
+            <li>Built polars_mssql, an open source Python package for high-performance data transfer between SQL Server and Polars, and a Python uptime monitoring and alerting service for internal applications.</li>
+          </ul>
+        </li>
+        <li>
+          <div><strong>Sr. Business Intelligence Analyst</strong><span>Optum · Newtown, PA (telecommute)</span></div>
+          <span class="cv-when">May 2019 – Mar 2023</span>
+          <ul>
+            <li>Supported Payment Integrity analytics for the Optum Claims Edit System (CES), maintaining and automating the SQL workflows used to quantify monthly client savings.</li>
+            <li>Designed custom SQL savings valuation logic for annual System Health Checks, combining client payment data with CES edit logs to validate savings and demonstrate system ROI.</li>
+            <li>Engineered SSIS pipelines to ingest, normalize, and reconcile client payment datasets for matching against CES adjudication data.</li>
+            <li>Developed SSRS reports on monthly CES performance for leadership and clients.</li>
+          </ul>
+        </li>
+        <li>
+          <div><strong>Data Engineer</strong><span>NJ Department of Environmental Protection · Trenton, NJ</span></div>
+          <span class="cv-when">Sep 2017 – May 2019</span>
+          <ul>
+            <li>Designed R Shiny applications to manage, analyze, and visualize environmental datasets containing tens of millions of measurements.</li>
+            <li>Built an automated reporting system for the biennial statewide surface water integrated report, reducing manual effort and improving accuracy and consistency.</li>
+            <li>Led full-stack development of a Shiny application for the Upper Passaic River analysis, with automated data ingestion and interactive visualizations to identify nitrate impairment sources.</li>
+            <li>Developed an internal Python package to automate generation of TMDL (Total Maximum Daily Load) public web pages.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Education</h2>
+      <ul class="cv-list">
+        <li>
+          <div><strong>Master of Science, Computer Science (AI specialization)</strong><span>Georgia Institute of Technology</span></div>
+          <span class="cv-when">In progress</span>
+        </li>
+        <li>
+          <div><strong>Bachelor of Science, Physics</strong><span>The College of New Jersey</span></div>
+          <span class="cv-when">Class of 2017</span>
+        </li>
+        <li>
+          <div><strong>Bachelor of Arts, Political Science</strong><span>Temple University</span></div>
+          <span class="cv-when">Class of 2011</span>
+        </li>
+      </ul>
+
+      <h2>Skills</h2>
+      <ul class="resume-bullets">
+        <li><strong>Languages:</strong> R, Python, C++ (Rcpp), SQL</li>
+        <li><strong>Data:</strong> Microsoft SQL Server, dplyr, pandas, Polars, automated data pipelines</li>
+        <li><strong>Applications and visualization:</strong> Shiny, ggplot2, matplotlib, plotly</li>
+        <li><strong>Scientific computing:</strong> N-body simulation, numerical integration, package development and documentation</li>
+      </ul>
+
+      <h2>Open Source Software</h2>
+      <ul class="resume-bullets">
+        <li><strong><a href="https://orbit-r.com/" target="_blank">orbitr</a>:</strong> N-body gravitational simulator for R with a compiled C++ engine, published on CRAN.</li>
+        <li><strong><a href="https://pyorbiter.com/" target="_blank">pyorbiter</a>:</strong> the Python sibling of orbitr, returning pandas or Polars DataFrames.</li>
+        <li><strong><a href="https://drosenman.github.io/sqlserverconnect/" target="_blank">sqlserverconnect</a>:</strong> R interface for connecting to Microsoft SQL Server.</li>
+        <li><strong><a href="https://github.com/drosenman/polars_mssql" target="_blank">polars_mssql</a>:</strong> Python package for moving tables between Polars and Microsoft SQL Server.</li>
+        <li><strong><a href="https://drosenman.github.io/chemhelper/" target="_blank">chemhelper</a>:</strong> Python package that solves general chemistry problems step by step.</li>
+      </ul>
+
+      <h2>Publications</h2>
+      <ul class="resume-bullets">
+        <li><a href="https://book.orbit-r.com/" target="_blank"><em>Orbital Mechanics with R</em></a>: a free book on simulating planets, binary stars, chaotic systems, and the N-body problem with orbitr.</li>
+        <li><a href="https://figshare.com/articles/preprint/Orbit-R_Computational_Physics_in_R_from_Undergraduate_Foundations_to_Graduate_Depth/34069302" target="_blank">Orbit-R: Computational Physics in R from Undergraduate Foundations to Graduate Depth</a>: preprint, submitted for peer review.</li>
+        <li>Articles in <a href="index.html#physics">physics</a>, <a href="index.html#mathematics">mathematics</a>, <a href="index.html#chemistry">chemistry</a>, and <a href="index.html#geophysics">geophysics</a>, including the <em>Absurd Physics</em> series.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Dave Rosenman</p>
+  </footer>
+
+</body>
+</html>
