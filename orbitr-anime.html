@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A 90-second animated short based on the orbitr package: four lines to an orbit, Euler versus Verlet, and a chaotic three-star system, all simulated live in the browser.">
+<meta charset="utf-8">
+<title>Orbitr: The Anime</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one cinema screen up top, a thin transport bar, then an episode guide that reads like the back of a DVD case. */
+:root{
+  --ink:#070914; --night:#0c1230; --panel:#141a3f; --line:#2a3168;
+  --moon:#f4ecd8; --dim:#9aa0cf;
+  --pink:#ff8fb8; --teal:#4de3c1; --red:#ff5a3c; --gold:#ffd76a;
+  --display:"Dela Gothic One","Arial Black",sans-serif;
+  --body:"Zen Kaku Gothic New","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0}
+.back{font-family:var(--mono);font-size:13px;color:var(--dim);text-decoration:none}
+.back:hover{color:var(--moon)}
+html,body{background:var(--ink)}
+body{color:var(--moon);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:18px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,4.2vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;background:#000;border:1px solid var(--line);
+  container-type:inline-size;overflow:hidden;cursor:pointer}
+.stage:focus-visible,.btn:focus-visible,.chip:focus-visible,#seek:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+canvas{display:block;width:100%;height:100%}
+.sub{position:absolute;left:5%;right:5%;bottom:5.5%;text-align:center;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:.25em}
+.who{font-family:var(--mono);font-weight:700;font-size:max(9px,1.35cqw);letter-spacing:.18em;color:var(--pink)}
+.who[data-w="EULER"]{color:var(--red)} .who[data-w="VERLET"]{color:var(--teal)} .who[data-w="NARRATOR"]{color:var(--gold)}
+.say{font-weight:900;font-size:max(12px,2.55cqw);line-height:1.25;color:#fff;text-wrap:balance;
+  text-shadow:0 0 .12em #000,.06em .06em 0 #000,-.06em .06em 0 #000,.06em -.06em 0 #000,-.06em -.06em 0 #000,0 .1em .3em #000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.btn{font:700 14px var(--body);color:var(--ink);background:var(--moon);border:0;padding:9px 18px;cursor:pointer;min-width:84px}
+.btn.ghost{background:transparent;color:var(--moon);border:1px solid var(--line);min-width:0}
+.btn:hover{background:var(--gold);color:var(--ink)}
+#seek{flex:1 1 180px;min-width:0;accent-color:var(--pink)}
+.clock{font-family:var(--mono);font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13px var(--body);color:var(--dim);background:transparent;border:1px solid var(--line);padding:6px 12px;cursor:pointer}
+.chip:hover{color:var(--moon);border-color:var(--dim)}
+.chip[aria-current="true"]{color:var(--ink);background:var(--pink);border-color:var(--pink);font-weight:700}
+.guide{border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 40px}
+.guide h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 10px}
+.guide p{margin:0 0 12px;color:var(--dim);max-width:60ch}
+.guide a{color:var(--teal)}
+.cast{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cast b{color:var(--moon)} .cast li{color:var(--dim)}
+.cast i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.1em;margin-right:8px}
+.eps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.eps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.eps time{font-family:var(--mono);font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums;padding-top:2px}
+.eps b{display:block} .eps span{color:var(--dim);font-size:14.5px}
+@media (max-width:720px){.guide{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html#webapps">&larr; daverosenman.com</a>
+  <header class="head">
+    <span class="eyebrow">オービター · 第1話 · Episode 1</span>
+    <h1>Four Lines to an Orbit</h1>
+  </header>
+
+  <div class="stage" id="stage" tabindex="0" role="img" aria-label="Animated short: a student simulates the Moon's orbit in four lines of R, watches Euler's method spiral outward, meets Velocity Verlet, and sees a three-star system turn chaotic.">
+    <canvas id="cv" width="1280" height="720"></canvas>
+    <div class="sub" aria-live="off"><span class="who" id="who"></span><span class="say" id="say"></span></div>
+  </div>
+
+  <div class="bar">
+    <button class="btn" id="play" type="button">Pause</button>
+    <button class="btn ghost" id="restart" type="button">Restart</button>
+    <input type="range" id="seek" min="0" max="900" value="0" step="1" aria-label="Seek">
+    <span class="clock" id="clock">0:00 / 1:30</span>
+  </div>
+  <nav class="chips" id="chips" aria-label="Scenes"></nav>
+
+  <section class="guide">
+    <div>
+      <h2>Cast</h2>
+      <ul class="cast">
+        <li><i style="color:var(--pink)">MIRA</i><b>Mira Vey.</b> Second-year physics student, on the observatory roof with a laptop and a question.</li>
+        <li><i style="color:var(--red)">EULER</i><b>The fox.</b> First-order, fast, and certain that a bigger orbit is a better orbit.</li>
+        <li><i style="color:var(--teal)">VERLET</i><b>The moon rabbit.</b> Half a kick, a drift, half a kick. Has been doing this since the aurora.</li>
+      </ul>
+      <p style="margin-top:18px">Every orbit on screen is integrated in your browser as it plays, in SI units, with the same Euler and Velocity Verlet steps the package uses. The three-star scene uses the book's own starting positions, and because it is chaotic, it will not match the book's figure digit for digit. That is the point of the scene.</p>
+      <p>Docs at <a href="https://orbit-r.com">orbit-r.com</a>. The book is free at <a href="https://book.orbit-r.com">book.orbit-r.com</a>.</p>
+    </div>
+    <div>
+      <h2>Scene guide</h2>
+      <ol class="eps" id="eps"></ol>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=1280,H=720;
+const css=getComputedStyle(document.documentElement),tk=n=>css.getPropertyValue(n).trim();
+const C={ink:tk('--ink'),night:tk('--night'),panel:tk('--panel'),line:tk('--line'),moon:tk('--moon'),dim:tk('--dim'),
+  pink:tk('--pink'),teal:tk('--teal'),red:tk('--red'),gold:tk('--gold'),hair:'#2a1c4d',coat:'#121838',skin:'#f3cdb8'};
+const F={d:s=>`${s}px "Dela Gothic One","Arial Black",sans-serif`,
+  m:(s,w=400)=>`${w} ${s}px "JetBrains Mono",ui-monospace,Consolas,monospace`,
+  b:(s,w=500)=>`${w} ${s}px "Zen Kaku Gothic New","Segoe UI",sans-serif`};
+
+/* ---------- helpers ---------- */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=cl(t);return t*t*(3-2*t)},eo=t=>1-Math.pow(1-cl(t),3),seg=(t,a,b)=>cl((t-a)/(b-a));
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const STARS=Array.from({length:230},()=>({x:rnd()*W,y:rnd()*H,r:rnd()*1.6+.3,p:rnd()*6.28,s:rnd()*1.5+.5}));
+const SKY=Array.from({length:26},()=>({w:30+rnd()*50,h:40+rnd()*120,l:rnd()}));
+function sky(a,b,c){const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,a);if(c)q.addColorStop(.62,c);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(0,0,W,H)}
+function stars(t,a=1,dx=0){g.fillStyle=C.moon;for(const s of STARS){g.globalAlpha=a*(.4+.6*Math.sin(t*s.s+s.p)**2);g.beginPath();g.arc(((s.x+dx*s.r)%W+W)%W,s.y,s.r,0,7);g.fill()}g.globalAlpha=1}
+function txt(s,x,y,font,col,al='left',a=1){g.globalAlpha=a;g.font=font;g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y);g.globalAlpha=1}
+function glow(x,y,r,col,a=1){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=a;g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}
+function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function speed(cx,cy,a,col,t){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=col;const k=Math.floor(t*12);
+  for(let i=0;i<72;i++){const an=i/72*6.283+Math.sin(i*12.9)*.05,r0=250+(Math.sin(i*78.2+k*3.1)+1)*90,w=.01+.012*Math.sin(i*5.3)**2;
+    g.beginPath();g.moveTo(cx+Math.cos(an)*r0,cy+Math.sin(an)*r0*.6);g.lineTo(cx+Math.cos(an-w)*1600,cy+Math.sin(an-w)*1600);g.lineTo(cx+Math.cos(an+w)*1600,cy+Math.sin(an+w)*1600);g.fill()}
+  g.restore()}
+function flash(a,col='#fff'){if(a<=0)return;g.globalAlpha=a;g.fillStyle=col;g.fillRect(0,0,W,H);g.globalAlpha=1}
+function tag(s){g.font=F.m(15,700);const w=g.measureText(s).width;g.fillStyle='rgba(7,9,20,.7)';g.fillRect(36,34,w+34,32);g.fillStyle=C.gold;g.fillRect(36,34,4,32);txt(s,54,56,F.m(15,700),C.moon)}
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function sci(x){if(x<1e3)return x.toFixed(x<10?1:0)+' m';const e=Math.floor(Math.log10(x));return (x/10**e).toFixed(1)+' × 10'+String(e).split('').map(d=>SUP[d]).join('')+' m'}
+
+/* ---------- physics: the same steps the package takes ---------- */
+function twoBody(method,dt,n){
+  const G=6.6743e-11,m1=5.972e24,m2=7.342e22;
+  let x1=0,y1=0,x2=3.844e8,y2=0,u1=0,w1=0,u2=0,w2=1022;
+  const X=new Float64Array(n+1),Y=new Float64Array(n+1),E=new Float64Array(n+1);
+  const acc=()=>{const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy),k=G/(d*d*d);return[k*m2*dx,k*m2*dy,-k*m1*dx,-k*m1*dy]};
+  let a=acc(),rmax=0,emax=0;
+  for(let i=0;i<=n;i++){
+    X[i]=x2-x1;Y[i]=y2-y1;const r=Math.hypot(X[i],Y[i]);rmax=Math.max(rmax,r);
+    E[i]=.5*m1*(u1*u1+w1*w1)+.5*m2*(u2*u2+w2*w2)-G*m1*m2/r;emax=Math.max(emax,Math.abs((E[i]-E[0])/E[0]));
+    if(method==='euler'){const b=acc();x1+=u1*dt;y1+=w1*dt;x2+=u2*dt;y2+=w2*dt;u1+=b[0]*dt;w1+=b[1]*dt;u2+=b[2]*dt;w2+=b[3]*dt}
+    else{const h=dt/2;u1+=a[0]*h;w1+=a[1]*h;u2+=a[2]*h;w2+=a[3]*h;x1+=u1*dt;y1+=w1*dt;x2+=u2*dt;y2+=w2*dt;a=acc();u1+=a[0]*h;w1+=a[1]*h;u2+=a[2]*h;w2+=a[3]*h}
+  }
+  return{X,Y,E,n,rmax,emax,r0:3.844e8};
+}
+function triple(dx){
+  const G=6.6743e-11,m=1e30,dt=3600,N=87600,K=20,S=N/K;
+  const p=[1e11+dx,0,-5e10,8.66e10,-5e10,-8.66e10],v=[0,15000,-12990,-7500,14000,-8000],o=new Float64Array((S+1)*6);
+  const acc=()=>{const a=[0,0,0,0,0,0];for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){const ex=p[2*j]-p[2*i],ey=p[2*j+1]-p[2*i+1],d2=ex*ex+ey*ey,k=G*m/(d2*Math.sqrt(d2));a[2*i]+=k*ex;a[2*i+1]+=k*ey;a[2*j]-=k*ex;a[2*j+1]-=k*ey}return a};
+  let a=acc();
+  for(let s=0;s<=N;s++){if(s%K===0)o.set(p,(s/K)*6);
+    for(let i=0;i<6;i++){v[i]+=a[i]*dt/2;p[i]+=v[i]*dt}a=acc();for(let i=0;i<6;i++)v[i]+=a[i]*dt/2}
+  return o;
+}
+const MOON=twoBody('verlet',3600,672),EUL=twoBody('euler',21600,1460),VER=twoBody('verlet',21600,1460);
+const T1=triple(0),T2=triple(1),TS=4380,SEP=new Float64Array(TS+1),CAM=new Float64Array(TS+1);
+for(let s=0;s<=TS;s++){let q=0,cx=0,cy=0,R=0;for(let i=0;i<6;i++){const d=T1[s*6+i]-T2[s*6+i];q+=d*d}SEP[s]=Math.sqrt(q);
+  for(let b=0;b<3;b++){cx+=T1[s*6+2*b]/3;cy+=T1[s*6+2*b+1]/3}
+  for(let b=0;b<3;b++){R=Math.max(R,Math.hypot(T1[s*6+2*b]-cx,T1[s*6+2*b+1]-cy),Math.hypot(T2[s*6+2*b]-cx,T2[s*6+2*b+1]-cy))}
+  R=cl(R*1.3,2.2e11,1.6e12);CAM[s]=s?CAM[s-1]+(R-CAM[s-1])*.02:R}
+
+/* ---------- characters ---------- */
+function mira(x,y,s,t){g.save();g.translate(x,y);g.scale(s,s);
+  g.fillStyle=C.pink;g.beginPath();g.moveTo(20,-100);                                   // scarf tail
+  for(let i=0;i<=10;i++){const u=i/10;g.lineTo(20+u*120,-100+u*18+Math.sin(t*2.2+u*5)*10*u)}
+  for(let i=10;i>=0;i--){const u=i/10;g.lineTo(20+u*120,-84+u*26+Math.sin(t*2.2+u*5+.5)*10*u)}g.fill();
+  g.fillStyle=C.coat;g.beginPath();g.moveTo(-56,6);g.quadraticCurveTo(-52,-96,-28,-104);g.lineTo(28,-104);g.quadraticCurveTo(52,-96,56,6);g.closePath();g.fill();
+  g.strokeStyle=C.moon;g.globalAlpha=.55;g.lineWidth=3;g.beginPath();g.moveTo(-55,2);g.quadraticCurveTo(-52,-94,-28,-103);g.stroke();g.globalAlpha=1;
+  g.fillStyle=C.pink;g.beginPath();g.ellipse(0,-102,34,13,0,0,7);g.fill();
+  g.save();g.translate(0,-140);g.rotate(-.12+Math.sin(t*.6)*.03);
+  g.fillStyle=C.hair;g.beginPath();g.ellipse(0,0,42,40,0,0,7);g.fill();
+  g.beginPath();g.moveTo(-42,0);for(let i=0;i<=6;i++){g.lineTo(-42+i*14,34+(i%2?10:0))}g.lineTo(42,0);g.fill();
+  g.strokeStyle=C.moon;g.globalAlpha=.6;g.lineWidth=3;g.beginPath();g.arc(0,0,41,Math.PI*.75,Math.PI*1.35);g.stroke();
+  g.strokeStyle=C.pink;g.globalAlpha=.35;g.lineWidth=5;g.beginPath();g.arc(0,2,30,Math.PI*1.15,Math.PI*1.75);g.stroke();g.globalAlpha=1;
+  g.strokeStyle=C.hair;g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(2,-38);g.quadraticCurveTo(14+Math.sin(t*1.7)*4,-66,30+Math.sin(t*1.7)*6,-52);g.stroke();
+  g.restore();g.restore()}
+function fox(x,y,s,t){g.save();g.translate(x,y+Math.sin(t*3)*8);g.scale(s,s);
+  for(let i=7;i>0;i--){const u=i/7;glow(40+u*150+Math.sin(t*5+i)*8,-20-u*70+Math.cos(t*4+i)*8,60-u*30,i%2?C.red:C.gold,.5*(1-u)+.1)}
+  for(const m of[-1,1]){g.fillStyle=C.moon;g.beginPath();g.moveTo(m*64,-38);g.lineTo(m*50,-116);g.lineTo(m*12,-62);g.fill();
+    g.fillStyle=C.red;g.beginPath();g.moveTo(m*54,-50);g.lineTo(m*47,-96);g.lineTo(m*26,-64);g.fill()}
+  g.fillStyle=C.moon;g.beginPath();g.moveTo(-72,-40);g.quadraticCurveTo(0,-84,72,-40);g.quadraticCurveTo(62,32,0,80);g.quadraticCurveTo(-62,32,-72,-40);g.fill();
+  g.fillStyle=C.red;for(const m of[-1,1]){g.beginPath();g.moveTo(m*50,-16);g.quadraticCurveTo(m*28,-34,m*10,-4);g.quadraticCurveTo(m*30,0,m*50,-16);g.fill();
+    g.fillRect(m*44-(m>0?0:16),14,16,4);g.fillRect(m*40-(m>0?0:14),24,14,4)}
+  g.beginPath();g.moveTo(0,-62);g.lineTo(8,-48);g.lineTo(0,-34);g.lineTo(-8,-48);g.fill();
+  g.fillStyle='#1a0d14';g.beginPath();g.moveTo(-7,50);g.lineTo(7,50);g.lineTo(0,60);g.fill();
+  g.strokeStyle='#1a0d14';g.lineWidth=2.5;g.beginPath();g.moveTo(-18,62);g.quadraticCurveTo(0,72,18,62);g.stroke();
+  g.restore()}
+function rabbit(x,y,s,t){g.save();g.translate(x,y+Math.sin(t*1.2)*6);g.scale(s,s);
+  glow(0,-10,170,C.teal,.28);
+  for(const m of[-1,1]){g.save();g.translate(m*26,-96);g.rotate(m*.16+Math.sin(t*.9)*.03*m);g.fillStyle=C.moon;g.beginPath();g.ellipse(0,0,17,54,0,0,7);g.fill();
+    g.fillStyle=C.teal;g.globalAlpha=.45;g.beginPath();g.ellipse(0,4,7,36,0,0,7);g.fill();g.globalAlpha=1;g.restore()}
+  dot(0,0,64,C.moon);
+  g.strokeStyle='#0c4a48';g.lineWidth=4;g.lineCap='round';for(const m of[-1,1]){g.beginPath();g.arc(m*25,-6,12,Math.PI*.12,Math.PI*.88);g.stroke()}
+  g.beginPath();g.moveTo(-5,16);g.lineTo(0,21);g.lineTo(5,16);g.stroke();
+  g.strokeStyle=C.teal;g.lineWidth=2.5;g.beginPath();g.ellipse(0,-36,15,6,0,0,7);g.stroke();dot(Math.cos(t*2)*15,-36+Math.sin(t*2)*6,3.5,'#0c4a48');
+  g.fillStyle=C.pink;g.globalAlpha=.35;g.beginPath();g.ellipse(-40,14,10,6,0,0,7);g.ellipse(40,14,10,6,0,0,7);g.fill();g.globalAlpha=1;
+  g.restore()}
+function eyes(a,shock,t){if(a<=0)return;const bh=250,y0=360-bh/2;
+  g.save();g.translate((1-eo(a))*W,0);g.fillStyle='#000';g.fillRect(0,y0-12,W,bh+24);g.fillStyle=C.pink;g.fillRect(0,y0-5,W,3);g.fillRect(0,y0+bh+2,W,3);
+  g.beginPath();g.rect(0,y0,W,bh);g.clip();g.fillStyle=C.skin;g.fillRect(0,y0,W,bh);
+  const sh=g.createLinearGradient(0,y0,0,y0+bh);sh.addColorStop(0,'rgba(110,50,110,.6)');sh.addColorStop(.5,'rgba(110,50,110,0)');g.fillStyle=sh;g.fillRect(0,y0,W,bh);
+  g.fillStyle=C.hair;for(let i=0;i<9;i++){const bx=i*160-40;g.beginPath();g.moveTo(bx,y0);g.lineTo(bx+170,y0);g.lineTo(bx+70+Math.sin(i*2.3)*30,y0+44+Math.sin(i*1.7)**2*34);g.fill()}
+  for(const sx of[-1,1]){g.save();g.translate(640+sx*220,382);g.scale(sx,1);
+    const ry=shock?66:56,k=shock?.55:1,jx=shock?Math.sin(t*70)*2.5:0;
+    g.fillStyle=C.pink;g.globalAlpha=.3;g.beginPath();g.ellipse(20,ry+26,70,16,0,0,7);g.fill();g.globalAlpha=1;
+    g.fillStyle='#fffaf2';g.beginPath();g.ellipse(0,0,98,ry,0,0,7);g.fill();
+    g.save();g.beginPath();g.ellipse(0,0,98,ry,0,0,7);g.clip();
+    const ig=g.createLinearGradient(0,-60,0,60);ig.addColorStop(0,'#2b1659');ig.addColorStop(.55,'#8a3fa0');ig.addColorStop(1,C.pink);
+    g.fillStyle=ig;g.beginPath();g.ellipse(jx,4,52*k,60*k,0,0,7);g.fill();
+    g.fillStyle='#120a2a';g.beginPath();g.ellipse(jx,4,20*k,26*k,0,0,7);g.fill();
+    g.strokeStyle=C.teal;g.lineWidth=2.5;g.beginPath();g.ellipse(jx,24*k,32*k,11*k,0,0,7);g.stroke();
+    dot(jx+Math.cos(t*3)*32*k,24*k+Math.sin(t*3)*11*k*sx,4,C.moon);
+    g.fillStyle='#fff';g.beginPath();g.ellipse(jx-20*sx*k,-20*k,13*k,15*k,0,0,7);g.fill();g.beginPath();g.arc(jx+16*sx*k,24*k,5*k,0,7);g.fill();
+    g.fillStyle='rgba(60,30,90,.25)';g.fillRect(-100,-ry,200,16);
+    g.restore();
+    g.strokeStyle=C.hair;g.lineCap='round';g.lineWidth=14;g.beginPath();g.moveTo(-106,-2);g.quadraticCurveTo(-8,-(ry+40),104,-16);g.stroke();
+    g.lineWidth=8;g.beginPath();g.moveTo(100,-20);g.lineTo(128,-38);g.stroke();
+    g.lineWidth=3;g.beginPath();g.moveTo(-64,ry-6);g.quadraticCurveTo(10,ry+8,84,ry-22);g.stroke();
+    g.lineWidth=8;g.beginPath();g.moveTo(-84,-(ry+30)-(shock?8:0));g.quadraticCurveTo(10,-(ry+52)-(shock?12:0),116,-(ry+26));g.stroke();
+    g.restore()}
+  g.restore()}
+
+/* ---------- sets ---------- */
+function rooftop(t,dawn){
+  if(dawn)sky('#141a4a','#ffb38a','#7a4a8c');else sky(C.ink,'#23286a',C.night);
+  stars(t,dawn?.45:1,-t*3);
+  const mx=310-t*2,my=215;glow(mx,my,330,dawn?'rgba(255,220,200,.35)':'rgba(244,236,216,.3)');dot(mx,my,118,C.moon);
+  g.fillStyle='rgba(150,130,160,.16)';for(const c of[[-40,-30,26],[36,22,34],[-20,52,16],[52,-48,14],[-66,24,12]]){g.beginPath();g.arc(mx+c[0],my+c[1],c[2],0,7);g.fill()}
+  if(!dawn){const u=seg(t,3,3.7);if(u>0&&u<1){g.strokeStyle=C.moon;g.lineWidth=2.5;g.globalAlpha=1-u;g.beginPath();g.moveTo(980-u*260,90+u*120);g.lineTo(1060-u*260,54+u*120);g.stroke();g.globalAlpha=1}}
+  let bx=-20-t*5;g.fillStyle=dawn?'#1a1640':'#0a0e26';for(const b of SKY){g.fillRect(bx,600-b.h,b.w,b.h+10);bx+=b.w+6}
+  bx=-20-t*5;g.fillStyle=C.gold;for(const b of SKY){if(b.l>.45){g.globalAlpha=.7;g.fillRect(bx+8,600-b.h+14+b.l*30,5,7);g.fillRect(bx+b.w-16,600-b.h+40,5,7)}bx+=b.w+6}g.globalAlpha=1;
+  g.fillStyle='#070a1c';g.beginPath();g.arc(170-t*8,612,120,Math.PI,0);g.fill();g.fillRect(40-t*8,560,260,80);g.fillStyle=dawn?'#ffb38a':'#23286a';g.fillRect(162-t*8,496,16,70);
+  g.fillStyle='#05060f';g.fillRect(0,598,W,H-598);g.strokeStyle='#1c2150';g.lineWidth=4;g.beginPath();g.moveTo(0,560);g.lineTo(W,560);g.stroke();
+  g.lineWidth=2;for(let x=30;x<W;x+=70){g.beginPath();g.moveTo(x,560);g.lineTo(x,600);g.stroke()}
+  glow(815,560,150,'rgba(77,227,193,.5)');g.fillStyle='#0b1230';g.beginPath();g.moveTo(770,598);g.lineTo(860,598);g.lineTo(846,548);g.lineTo(784,548);g.fill();
+  g.fillStyle=C.teal;g.globalAlpha=.9;g.fillRect(790,553,50,3);g.globalAlpha=1;
+  mira(930,604,1.25,t);
+}
+const CODE=[['create_system() |>',.4,1.4],['  add_body("Earth", mass = mass_earth) |>',2.6,3.8],['  add_body("Moon", mass = mass_moon,',5.1,6.0],
+  ['           x = distance_earth_moon, vy = speed_moon) |>',6.0,7.0],['  simulate_system(time_step = seconds_per_hour,',8.2,8.9],
+  ['                  duration = seconds_per_day * 28) |>',8.9,9.6],['  plot_orbits()',12.0,12.5]];
+function panelBg(){sky('#0a0d22',C.ink);g.strokeStyle='rgba(42,49,104,.35)';g.lineWidth=1;for(let x=0;x<W;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
+function strip(code,hi,col){g.fillStyle='rgba(7,9,20,.82)';g.fillRect(300,34,944,32);g.fillStyle=col;g.fillRect(300,34,4,32);
+  txt(code,318,56,F.m(15),C.moon);g.font=F.m(15);const w=g.measureText(code).width;txt(hi,318+w,56,F.m(15,700),col)}
+function gauge(x,frac,label,val,col){g.strokeStyle=C.line;g.lineWidth=2;g.strokeRect(x,250,36,330);const h=cl(frac)*326;g.fillStyle=col;g.fillRect(x+2,578-h,32,h);
+  g.strokeStyle=C.dim;g.setLineDash([4,5]);g.beginPath();g.moveTo(x-10,578);g.lineTo(x+46,578);g.stroke();g.setLineDash([]);
+  txt(label,x+18,228,F.m(14,700),C.dim,'center');txt(val,x+18,618,F.d(26),col,'center');txt('E₀',x-16,583,F.m(13),C.dim,'right')}
+function orbit(D,idx,cx,cy,sc,col,a){g.strokeStyle=col;g.lineWidth=2.5;g.globalAlpha=a;g.lineJoin='round';g.beginPath();
+  for(let i=0;i<=idx;i++){const x=cx+D.X[i]*sc,y=cy-D.Y[i]*sc;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.globalAlpha=1;
+  const x=cx+D.X[idx]*sc,y=cy-D.Y[idx]*sc;glow(x,y,26,col,.6);dot(x,y,7,C.moon);glow(cx,cy,60,'rgba(90,150,255,.5)');dot(cx,cy,15,'#5a96ff');dot(cx-4,cy-4,6,'#8fd0a8')}
+
+/* ---------- scenes ---------- */
+const S=[
+{name:'Title',dur:7,draw(t){
+  sky(C.ink,'#1d1f58',C.night);stars(t,1,-t*8);
+  g.save();g.translate(640,350);g.rotate(-.22);g.strokeStyle=C.teal;g.lineWidth=2;g.globalAlpha=.7;g.beginPath();g.ellipse(0,0,520*eo(t/1.6+.3),150*eo(t/1.6+.3),0,0,7);g.stroke();g.globalAlpha=1;
+  const a=t*1.1+.6;glow(Math.cos(a)*520,Math.sin(a)*150,40,C.gold,.7);dot(Math.cos(a)*520,Math.sin(a)*150,9,C.moon);g.restore();
+  const k=lerp(1.14,1,eo(t/1.1));g.save();g.translate(640,372);g.scale(k,k);
+  txt('オービター',0,-128,F.d(34),C.pink,'center',.6+.4*seg(t,0,.8));
+  g.lineWidth=14;g.strokeStyle=C.ink;g.font=F.d(168);g.textAlign='center';g.lineJoin='round';g.strokeText('ORBITR',0,34);txt('ORBITR',0,34,F.d(168),C.moon,'center');
+  g.restore();
+  const b=seg(t,1.4,2.2);g.fillStyle=C.pink;g.fillRect(640-190*eo(b),452,380*eo(b),3);
+  txt('第1話',640,502,F.d(26),C.gold,'center',b);txt('Four Lines to an Orbit',640,546,F.b(30,700),C.moon,'center',seg(t,1.8,2.6));
+  flash(1-seg(t,0,.5));flash(seg(t,6.4,7),'#000')}},
+{name:'The rooftop',dur:11,tag:'CH. 1 · WHY SIMULATE GRAVITY',note:'Mira asks why anyone simulates gravity when the two-body problem is already solved on paper.',
+ subs:[[.5,4,'MIRA','The two-body problem was solved on paper, centuries ago.'],[4.3,7.4,'MIRA','So why does anyone still simulate gravity?'],[7.8,10.7,'MIRA','…Because the sky has more than two things in it.']],
+ draw(t){rooftop(t,false)}},
+{name:'Four lines',dur:15,tag:'CH. 2 · FOUR LINES TO AN ORBIT',note:'The pipeline from Chapter 2, typed live. The Moon starts 384,400 km out at 1,022 m/s and is stepped one hour at a time for 28 days: 672 Velocity Verlet steps.',
+ subs:[[.4,2.4,'MIRA','An empty universe. Nothing in it but G.'],[2.6,4.9,'MIRA','Earth. Mass only, so it sits at the origin, at rest.'],[5.1,8,'MIRA','The Moon. 384,400 km out, moving sideways at 1,022 m/s.'],
+  [8.2,10.4,'MIRA','One hour per step. Twenty-eight days.'],[10.6,12.6,'MIRA','672 steps…'],[12.9,14.9,'MIRA','Four functions. One pipe. One orbit.']],
+ draw(t){panelBg();
+  g.fillStyle='rgba(20,26,63,.85)';g.fillRect(48,150,700,330);g.fillStyle=C.line;g.fillRect(48,150,700,34);
+  dot(70,167,6,C.red);dot(92,167,6,C.gold);dot(114,167,6,C.teal);txt('moon.R',400,172,F.m(14),C.dim,'center');
+  CODE.forEach((L,i)=>{const u=seg(t,L[1],L[2]);if(u<=0)return;const n=Math.ceil(L[0].length*u),y=226+i*36,on=u<1;
+    txt(L[0].slice(0,n),70,y,F.m(19.5),on?C.teal:C.moon);if(on){g.font=F.m(19.5);g.fillStyle=C.teal;g.fillRect(72+g.measureText(L[0].slice(0,n)).width,y-18,10,22)}});
+  txt('library(orbitr)',70,226-36+6,F.m(15),C.dim);
+  const cx=1010,cy=330,sc=205/3.844e8,e=seg(t,3.8,4.4),m=seg(t,7,7.6),run=seg(t,9.8,12.3),idx=Math.round(run*672);
+  if(t>1.4){g.strokeStyle=C.line;g.lineWidth=1.5;g.globalAlpha=seg(t,1.4,2);g.beginPath();g.moveTo(cx-240,cy);g.lineTo(cx+240,cy);g.moveTo(cx,cy-240);g.lineTo(cx,cy+240);g.stroke();
+    txt('G = 6.6743 × 10⁻¹¹',cx,cy+282,F.m(15),C.dim,'center',seg(t,1.4,2));g.globalAlpha=1}
+  if(e>0){const r=15*(1+.9*Math.sin(e*Math.PI));g.strokeStyle=C.teal;g.lineWidth=3;g.globalAlpha=1-e;g.beginPath();g.arc(cx,cy,20+e*90,0,7);g.stroke();g.globalAlpha=1;
+    glow(cx,cy,60,'rgba(90,150,255,.5)');dot(cx,cy,r,'#5a96ff');dot(cx-4,cy-4,r*.4,'#8fd0a8');txt('Earth',cx,cy+44,F.b(16,700),C.moon,'center',e)}
+  if(m>0&&run<=0){const x=cx+205;g.strokeStyle=C.dim;g.setLineDash([5,6]);g.lineWidth=1.5;g.beginPath();g.moveTo(cx+20,cy);g.lineTo(x-12,cy);g.stroke();g.setLineDash([]);
+    txt('384,400 km',cx+112,cy+24,F.m(14),C.dim,'center',m);dot(x,cy,7*eo(m),C.moon);
+    const L=90*eo(m);g.strokeStyle=C.pink;g.lineWidth=3;g.beginPath();g.moveTo(x,cy-10);g.lineTo(x,cy-10-L);g.stroke();g.fillStyle=C.pink;g.beginPath();g.moveTo(x-8,cy-8-L);g.lineTo(x+8,cy-8-L);g.lineTo(x,cy-24-L);g.fill();
+    txt('1,022 m/s',x-14,cy-70,F.m(14),C.pink,'right',m)}
+  if(run>0){orbit(MOON,idx,cx,cy,sc,C.teal,.95);txt('Earth',cx,cy+44,F.b(16,700),C.moon,'center');
+    txt(`step ${String(idx).padStart(3,' ')} / 672   day ${(idx/24).toFixed(1).padStart(4,' ')}`,cx,cy+282,F.m(17,700),C.gold,'center')}
+  const a=seg(t,12.8,13.3);if(a>0){speed(640,360,.18*a,C.pink,t);eyes(a,false,t)}}},
+{name:'Euler',dur:13,tag:'CH. 5 · INTEGRATORS',note:'Same Earth and Moon, six-hour steps for a year, method = "euler". The orbit spirals outward and the energy readout climbs. Nothing is faked: that drift is what first-order Euler does.',
+ subs:[[.3,2.7,'EULER','Too slow! New position is old position plus velocity times dt. Done!'],[3.1,5.6,'MIRA','Six-hour steps, one year… wait. The orbit isn’t closing.'],
+  [6,8.6,'EULER','It’s getting bigger! Bigger is better!'],[9,12.6,'MIRA','It’s gaining energy. From nowhere.']],
+ draw(t){sky('#2a0a16','#0c0716','#1a0a1e');stars(t,.5);
+  const run=seg(t,1.5,11.5),idx=Math.round(run*1460),cx=540,cy=392,sc=285/EUL.rmax;
+  g.strokeStyle=C.dim;g.setLineDash([6,7]);g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,EUL.r0*sc,0,7);g.stroke();g.setLineDash([]);
+  txt('where the Moon should stay',cx,cy+EUL.r0*sc+22,F.m(13),C.dim,'center');
+  orbit(EUL,idx,cx,cy,sc,C.red,.9);
+  const dE=(EUL.E[idx]-EUL.E[0])/Math.abs(EUL.E[0]),dmax=(EUL.E[1460]-EUL.E[0])/Math.abs(EUL.E[0]);
+  gauge(960,dE/dmax,'ENERGY','+'+(dE*100).toFixed(0)+'%',C.red);
+  txt(`day ${(idx/4).toFixed(0).padStart(3,' ')} / 365`,960+18,650,F.m(14),C.dim,'center');
+  strip('simulate_system(time_step = seconds_per_hour * 6, duration = seconds_per_year, ','method = "euler")',C.red);
+  const en=eo(seg(t,0,.7));speed(1120,200,.3*(1-seg(t,.9,1.6)),C.red,t);fox(1120+(1-en)*400,190,1.05,t);
+  flash(.5*(1-seg(t,0,.35)),C.red)}},
+{name:'Verlet',dur:14,tag:'CH. 5 · INTEGRATORS',note:'The same run with method = "verlet". Half kick, drift, half kick: the orbit retraces itself and the energy error stays bounded. Carl Størmer used this scheme in 1907 to trace charged particles through the aurora.',
+ subs:[[.5,3.4,'VERLET','Half a kick. A full drift. Half a kick again.'],[3.8,7.4,'VERLET','Størmer used me in 1907, by hand, to follow particles through the aurora.'],
+  [7.8,10.6,'MIRA','Same six-hour step. And the orbit retraces itself.'],[11,13.7,'VERLET','My energy error never drifts. It only wobbles.']],
+ draw(t){sky('#03101c','#081430','#06202c');stars(t,.8);
+  g.save();g.globalCompositeOperation='lighter';
+  for(let k=0;k<4;k++){const q=g.createLinearGradient(0,60,0,470);q.addColorStop(0,'rgba(77,227,193,0)');q.addColorStop(.25,k%2?'rgba(77,227,193,.20)':'rgba(120,255,160,.16)');q.addColorStop(.7,'rgba(255,143,184,.07)');q.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=q;g.beginPath();const f=x=>90+k*26+50*Math.sin(x*.004+t*.35+k*1.7)+24*Math.sin(x*.011-t*.5+k);
+    for(let x=0;x<=W;x+=20)x?g.lineTo(x,f(x)):g.moveTo(x,f(x));for(let x=W;x>=0;x-=20)g.lineTo(x,f(x)+300+40*Math.sin(x*.007+k));g.fill()}
+  g.restore();
+  const run=seg(t,1.5,12),idx=Math.round(run*1460),cx=600,cy=400,sc=200/VER.r0;
+  orbit(VER,idx,cx,cy,sc,C.teal,.55);
+  const steps=[['½ kick','v += a·dt/2'],['drift','x += v·dt'],['½ kick','v += a·dt/2']],on=Math.floor(t*2.4)%3;
+  steps.forEach((s,i)=>{const y=300+i*62,h=i===on;g.fillStyle=h?C.teal:'rgba(20,26,63,.8)';g.fillRect(890,y,220,48);
+    txt(s[0],904,y+31,F.b(18,900),h?C.ink:C.moon);txt(s[1],1098,y+30,F.m(14),h?C.ink:C.dim,'right')});
+  const dE=Math.abs((VER.E[idx]-VER.E[0])/VER.E[0]);
+  gauge(1170,.012+dE/Math.max(VER.emax,1e-12)*.03,'ENERGY','±'+(VER.emax*100).toFixed(4)+'%',C.teal);
+  txt(`day ${(idx/4).toFixed(0).padStart(3,' ')} / 365`,cx,cy+262,F.m(14),C.dim,'center');
+  strip('simulate_system(time_step = seconds_per_hour * 6, duration = seconds_per_year, ','method = "verlet")',C.teal);
+  rabbit(170,230,1.05,t);flash(.6*(1-seg(t,0,.4)),C.teal)}},
+{name:'Three bodies',dur:18,tag:'CH. 11 · CHAOS AND THE THREE-BODY PROBLEM',note:'Poincaré, 1885, then the book’s triple of 10³⁰ kg stars run twice for ten years. The second run starts one star one metre to the right. The meter at the bottom is the measured distance between the two runs, which grows from one metre to millions.',
+ subs:[[.4,2.6,'NARRATOR','1885. A king offers a prize for proof that the solar system is stable.'],[2.8,4.9,'NARRATOR','Poincaré could not prove it. He found a tangle no formula could describe.'],
+  [5.3,8.2,'MIRA','Three stars. Run it twice. The second time, move one star by a single metre.'],[8.6,11.2,'MIRA','One metre, in a hundred billion…'],
+  [11.6,15.6,'MIRA','…and the gap between the two runs keeps multiplying. Thousands. Millions.'],[16.1,17.9,'MIRA','No formula can skip ahead.']],
+ draw(t){
+  if(t<5){sky('#17111f','#0b0812');g.lineWidth=3;g.strokeStyle=C.gold;g.font=F.d(230);g.textAlign='left';g.globalAlpha=.9;g.strokeText('1885',70,430);g.globalAlpha=1;
+    txt('STOCKHOLM · KING OSCAR II’S PRIZE',78,486,F.m(17,700),C.moon);
+    const n=Math.round(1400*seg(t,2.4,5));g.strokeStyle=C.pink;g.lineWidth=1.6;g.globalAlpha=.85;g.beginPath();
+    for(let i=0;i<n;i++){const th=i*.03,x=960+230*Math.sin(2*th)*Math.cos(.31*th),y=350+190*Math.sin(3.1*th+1)*Math.cos(.17*th);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.globalAlpha=1;
+    flash(seg(t,4.7,5),'#000');return}
+  sky(C.ink,'#141040',C.night);stars(t,.7);
+  const run=seg(t,5.2,16.2),s=Math.round(run*TS),R=CAM[s],k=310/R,cols=[C.gold,C.teal,C.pink];
+  let cx=0,cy=0;for(let b=0;b<3;b++){cx+=T1[s*6+2*b]/3;cy+=T1[s*6+2*b+1]/3}
+  const P=(A,i,b)=>[640+(A[i*6+2*b]-cx)*k,350-(A[i*6+2*b+1]-cy)*k],i0=Math.max(0,s-520);
+  for(const[A,ghost]of[[T2,1],[T1,0]])for(let b=0;b<3;b++){
+    for(let c=0;c<4;c++){const a0=i0+Math.floor((s-i0)*c/4),a1=i0+Math.floor((s-i0)*(c+1)/4);g.strokeStyle=ghost?'#ffffff':cols[b];g.globalAlpha=(ghost?.5:.85)*(c+1)/4;g.lineWidth=ghost?1.4:2.4;
+      if(ghost)g.setLineDash([5,5]);g.beginPath();for(let i=a0;i<=a1;i++){const q=P(A,i,b);i>a0?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke();g.setLineDash([])}
+    g.globalAlpha=1;const q=P(A,s,b);if(ghost){g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(q[0],q[1],12,0,7);g.stroke()}else{glow(q[0],q[1],42,cols[b],.75);dot(q[0],q[1],8,C.moon)}}
+  if(t<8.4){const q=P(T1,s,0),a=.5+.5*Math.sin(t*9);txt('+1 m',q[0]+22,q[1]-18,F.m(17,700),C.moon,'left',a)}
+  txt(`year ${(run*10).toFixed(2)}`,1240,60,F.m(18,700),C.gold,'right');
+  g.strokeStyle='#fff';g.setLineDash([5,5]);g.lineWidth=1.4;g.beginPath();g.moveTo(1010,92);g.lineTo(1050,92);g.stroke();g.setLineDash([]);txt('second run',1240,97,F.m(14),C.dim,'right');
+  const sep=Math.max(SEP[s],1),u=cl(Math.log10(sep)/12),x0=240,x1=1040,y=610;
+  g.fillStyle='rgba(7,9,20,.75)';g.fillRect(x0-24,y-50,x1-x0+48,78);g.fillStyle=C.line;g.fillRect(x0,y-8,x1-x0,8);g.fillStyle=C.pink;g.fillRect(x0,y-8,(x1-x0)*u,8);dot(x0+(x1-x0)*u,y-4,7,C.moon);
+  [['1 m',0],['1 km',3],['10⁶',6],['10⁹',9],['10¹² m',12]].forEach(v=>txt(v[0],x0+(x1-x0)*v[1]/12,y+18,F.m(12),C.dim,'center'));
+  txt('distance between the two runs',x0,y-32,F.m(13,700),C.moon);txt(sci(sep),x1,y-32,F.m(15,700),C.pink,'right');
+  const a=seg(t,16,16.4);if(a>0){speed(640,360,.3*a,C.moon,t);eyes(a,true,t)}}},
+{name:'Step by step',dur:12,note:'The book’s conclusion: for three bodies the computation cannot be shortcut, so the simulation is the solution. Next episode: Kepler-16, a planet with two suns.',
+ subs:[[.5,3.2,'MIRA','So there is no shortcut. You follow them, step by step.'],[3.6,6.3,'MIRA','The simulation is the solution.']],
+ draw(t){
+  if(t<6.8){rooftop(t,true);const n=Math.floor(seg(t,.4,6)*56),mx=310-t*2;
+    for(let i=0;i<n;i++){const a=-i/56*6.283;dot(mx+Math.cos(a)*190,215+Math.sin(a)*190*.42,i===n-1?6:3,i===n-1?C.moon:C.teal)}
+    flash(seg(t,6.3,6.8),'#000');return}
+  sky(C.ink,'#1d1f58',C.night);stars(t,1,-t*6);const u=t-6.8;
+  txt('つづく',1150,420,F.d(150),C.pink,'right',eo(u/.8));txt('TO BE CONTINUED',1146,470,F.m(16,700),C.moon,'right',seg(u,.5,1.1));
+  txt('次回予告 · NEXT EPISODE',110,250,F.m(16,700),C.gold,'left',seg(u,.9,1.5));
+  txt('A Planet with',110,318,F.d(52),C.moon,'left',seg(u,1.1,1.8));txt('Two Suns',110,384,F.d(52),C.moon,'left',seg(u,1.3,2));
+  const a=seg(u,1.9,2.6);g.globalAlpha=a;g.fillStyle='rgba(20,26,63,.9)';g.fillRect(110,430,400,50);g.fillStyle=C.teal;g.fillRect(110,430,4,50);g.globalAlpha=1;
+  txt('install.packages("orbitr")',130,462,F.m(19,700),C.teal,'left',a);txt('orbit-r.com  ·  book.orbit-r.com',110,522,F.b(20,700),C.moon,'left',seg(u,2.3,3));
+  g.save();g.translate(310,610);const b=u*1.2;g.globalAlpha=seg(u,1.1,2);dot(Math.cos(b)*26,Math.sin(b)*9,10,C.gold);dot(-Math.cos(b)*26,-Math.sin(b)*9,7,C.red);
+  g.strokeStyle=C.dim;g.lineWidth=1.2;g.beginPath();g.ellipse(0,0,150,44,0,0,7);g.stroke();dot(Math.cos(b*.4+1)*150,Math.sin(b*.4+1)*44,5,C.teal);g.restore();g.globalAlpha=1}}
+];
+
+/* ---------- timeline ---------- */
+let acc=0;for(const s of S){s.t0=acc;acc+=s.dur}const TOTAL=acc;
+const $=id=>document.getElementById(id),who=$('who'),say=$('say'),playB=$('play'),seek=$('seek'),clock=$('clock'),chips=$('chips'),eps=$('eps');
+const mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+seek.max=Math.round(TOTAL*10);
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=s.name;b.onclick=()=>{T=s.t0+.01;play(true)};chips.appendChild(b);s.chip=b;
+  if(s.note){const li=document.createElement('li'),tm=document.createElement('time'),d=document.createElement('div'),h=document.createElement('b'),p=document.createElement('span');
+    tm.textContent=mmss(s.t0);h.textContent=s.name;p.textContent=s.note;d.append(h,p);li.append(tm,d);eps.appendChild(li)}});
+let T=0,playing=false,last=0,cur=-1,curSub='';
+function fit(){const d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth||W,k=cl(w*d/W,.5,2);cv.width=Math.round(W*k);cv.height=Math.round(H*k);render()}
+function render(){
+  let i=S.length-1;while(i>0&&T<S[i].t0)i--;const sc=S[i],lt=T-sc.t0;
+  g.setTransform(cv.width/W,0,0,cv.height/H,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);g.textBaseline='alphabetic';
+  g.save();sc.draw(lt);g.restore();
+  if(i>0)flash(1-seg(lt,0,.3),'#000');
+  const v=g.createRadialGradient(640,360,330,640,360,800);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
+  if(sc.tag&&lt>.3)tag(sc.tag);
+  let w='',s='';if(sc.subs)for(const u of sc.subs)if(lt>=u[0]&&lt<u[1]){w=u[2];s=u[3]}
+  if(s!==curSub){curSub=s;who.textContent=w;who.dataset.w=w;say.textContent=s}
+  if(i!==cur){cur=i;S.forEach((x,j)=>x.chip.setAttribute('aria-current',j===i?'true':'false'))}
+  if(document.activeElement!==seek)seek.value=Math.round(T*10);clock.textContent=mmss(T)+' / '+mmss(TOTAL);
+}
+function label(){playB.textContent=playing?'Pause':(T>=TOTAL-.05?'Replay':'Play')}
+function frame(now){if(!playing)return;T+=Math.min(.1,(now-last)/1000);last=now;if(T>=TOTAL){T=TOTAL-.02;playing=false;label()}render();if(playing)requestAnimationFrame(frame)}
+function play(on){if(on&&T>=TOTAL-.05)T=0;playing=on;label();render();if(on){last=performance.now();requestAnimationFrame(frame)}}
+playB.onclick=()=>play(!playing);$('restart').onclick=()=>{T=0;play(true)};
+seek.oninput=()=>{T=cl(seek.value/10,0,TOTAL-.02);render();label()};
+const stage=$('stage');stage.onclick=()=>play(!playing);
+stage.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();play(!playing)}};
+window.addEventListener('resize',fit);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function start(){fit();if(still){T=3.5;play(false)}else play(true)}
+T=still?3.5:0;fit();label();
+const ready=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('40px "Dela Gothic One"','ORBITRオービター第1話つづく次回予告'),document.fonts.load('16px "JetBrains Mono"'),document.fonts.load('700 16px "Zen Kaku Gothic New"')]):Promise.resolve();
+Promise.race([ready,new Promise(r=>setTimeout(r,2500))]).then(start,start);
+})();
+</script>
+</body>
+</html>
