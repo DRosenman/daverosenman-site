@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Episode 2 of the orbitr anime: the Kepler-16 system, two stars and a planet that orbits both, simulated live in the browser.">
+<meta charset="utf-8">
+<title>Orbitr: The Anime, Episode 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one cinema screen up top, a thin transport bar, then an episode guide that reads like the back of a DVD case. */
+:root{
+  --ink:#070914; --night:#0c1230; --panel:#141a3f; --line:#2a3168;
+  --moon:#f4ecd8; --dim:#9aa0cf;
+  --pink:#ff8fb8; --teal:#4de3c1; --red:#ff5a3c; --gold:#ffd76a;
+  --display:"Dela Gothic One","Arial Black",sans-serif;
+  --body:"Zen Kaku Gothic New","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0}
+.back{font-family:var(--mono);font-size:13px;color:var(--dim);text-decoration:none}
+.back:hover{color:var(--moon)}
+html,body{background:var(--ink)}
+body{color:var(--moon);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:18px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,4.2vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;background:#000;border:1px solid var(--line);
+  container-type:inline-size;overflow:hidden;cursor:pointer}
+.stage:focus-visible,.btn:focus-visible,.chip:focus-visible,#seek:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+canvas{display:block;width:100%;height:100%}
+.sub{position:absolute;left:5%;right:5%;bottom:5.5%;text-align:center;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:.25em}
+.who{font-family:var(--mono);font-weight:700;font-size:max(9px,1.35cqw);letter-spacing:.18em;color:var(--pink)}
+.who[data-w="EULER"]{color:var(--red)} .who[data-w="VERLET"]{color:var(--teal)} .who[data-w="NARRATOR"]{color:var(--gold)}
+.say{font-weight:900;font-size:max(12px,2.55cqw);line-height:1.25;color:#fff;text-wrap:balance;
+  text-shadow:0 0 .12em #000,.06em .06em 0 #000,-.06em .06em 0 #000,.06em -.06em 0 #000,-.06em -.06em 0 #000,0 .1em .3em #000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.btn{font:700 14px var(--body);color:var(--ink);background:var(--moon);border:0;padding:9px 18px;cursor:pointer;min-width:84px}
+.btn.ghost{background:transparent;color:var(--moon);border:1px solid var(--line);min-width:0}
+.btn:hover{background:var(--gold);color:var(--ink)}
+#seek{flex:1 1 180px;min-width:0;accent-color:var(--pink)}
+.clock{font-family:var(--mono);font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13px var(--body);color:var(--dim);background:transparent;border:1px solid var(--line);padding:6px 12px;cursor:pointer}
+.chip:hover{color:var(--moon);border-color:var(--dim)}
+.chip[aria-current="true"]{color:var(--ink);background:var(--pink);border-color:var(--pink);font-weight:700}
+.guide{border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 40px}
+.guide h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 10px}
+.guide p{margin:0 0 12px;color:var(--dim);max-width:60ch}
+.guide a{color:var(--teal)}
+.cast{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cast b{color:var(--moon)} .cast li{color:var(--dim)}
+.cast i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.1em;margin-right:8px}
+.eps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.eps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.eps time{font-family:var(--mono);font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums;padding-top:2px}
+.eps b{display:block} .eps span{color:var(--dim);font-size:14.5px}
+@media (max-width:720px){.guide{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.who[data-w="KAY"]{color:#ffb86b} .who[data-w="EM"]{color:#ff7a66}
+.epnav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.epnav b{font-family:var(--mono);font-size:13px;color:var(--pink);font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="epnav">
+    <a class="back" href="index.html#webapps">&larr; daverosenman.com</a>
+    <a class="back" href="orbitr-anime.html">Episode 1</a>
+    <b>Episode 2</b>
+  </div>
+  <header class="head">
+    <span class="eyebrow">オービター · 第2話 · Episode 2</span>
+    <h1>A Planet with Two Suns</h1>
+  </header>
+
+  <div class="stage" id="stage" tabindex="0" role="img" aria-label="Animated short: a student builds the Kepler-16 system, two stars orbiting their shared centre of mass with a planet circling both, then tests how close a planet can orbit a binary and survive.">
+    <canvas id="cv" width="1280" height="720"></canvas>
+    <div class="sub" aria-live="off"><span class="who" id="who"></span><span class="say" id="say"></span></div>
+  </div>
+
+  <div class="bar">
+    <button class="btn" id="play" type="button">Pause</button>
+    <button class="btn ghost" id="restart" type="button">Restart</button>
+    <input type="range" id="seek" min="0" max="900" value="0" step="1" aria-label="Seek">
+    <span class="clock" id="clock">0:00 / 1:30</span>
+  </div>
+  <nav class="chips" id="chips" aria-label="Scenes"></nav>
+
+  <section class="guide">
+    <div>
+      <h2>Cast</h2>
+      <ul class="cast">
+        <li><i style="color:var(--pink)">MIRA</i><b>Mira Vey.</b> Still on the roof. Tonight she is thinking about a sky with two sunsets.</li>
+        <li><i style="color:#ffb86b">KAY</i><b>Kepler-16A.</b> The heavy twin, 0.69 solar masses. Makes the small circle.</li>
+        <li><i style="color:#ff7a66">EM</i><b>Kepler-16B.</b> The light twin, 0.20 solar masses. Runs the big one.</li>
+        <li><i style="color:var(--red)">EULER</i><b>The fox.</b> Thinks the planet would be cosier a little closer in.</li>
+      </ul>
+      <p style="margin-top:18px">Every orbit on screen is integrated in your browser as it plays, in SI units, with Velocity Verlet. The stars and planet use the Kepler-16 values from Chapter 9 of the book, and the periods and survival results shown are measured from the run, not typed in. They match the book's own output.</p>
+      <p>Docs at <a href="https://orbit-r.com">orbit-r.com</a>. The book is free at <a href="https://book.orbit-r.com">book.orbit-r.com</a>.</p>
+    </div>
+    <div>
+      <h2>Scene guide</h2>
+      <ol class="eps" id="eps"></ol>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=1280,H=720;
+const css=getComputedStyle(document.documentElement),tk=n=>css.getPropertyValue(n).trim();
+const C={ink:tk('--ink'),night:tk('--night'),panel:tk('--panel'),line:tk('--line'),moon:tk('--moon'),dim:tk('--dim'),
+  pink:tk('--pink'),teal:tk('--teal'),red:tk('--red'),gold:tk('--gold'),hair:'#2a1c4d',coat:'#121838',skin:'#f3cdb8'};
+const F={d:s=>`${s}px "Dela Gothic One","Arial Black",sans-serif`,
+  m:(s,w=400)=>`${w} ${s}px "JetBrains Mono",ui-monospace,Consolas,monospace`,
+  b:(s,w=500)=>`${w} ${s}px "Zen Kaku Gothic New","Segoe UI",sans-serif`};
+
+/* ---------- helpers ---------- */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=cl(t);return t*t*(3-2*t)},eo=t=>1-Math.pow(1-cl(t),3),seg=(t,a,b)=>cl((t-a)/(b-a));
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const STARS=Array.from({length:230},()=>({x:rnd()*W,y:rnd()*H,r:rnd()*1.6+.3,p:rnd()*6.28,s:rnd()*1.5+.5}));
+const SKY=Array.from({length:26},()=>({w:30+rnd()*50,h:40+rnd()*120,l:rnd()}));
+function sky(a,b,c){const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,a);if(c)q.addColorStop(.62,c);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(0,0,W,H)}
+function stars(t,a=1,dx=0){g.fillStyle=C.moon;for(const s of STARS){g.globalAlpha=a*(.4+.6*Math.sin(t*s.s+s.p)**2);g.beginPath();g.arc(((s.x+dx*s.r)%W+W)%W,s.y,s.r,0,7);g.fill()}g.globalAlpha=1}
+function txt(s,x,y,font,col,al='left',a=1){g.globalAlpha=a;g.font=font;g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y);g.globalAlpha=1}
+function glow(x,y,r,col,a=1){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=a;g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}
+function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function speed(cx,cy,a,col,t){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=col;const k=Math.floor(t*12);
+  for(let i=0;i<72;i++){const an=i/72*6.283+Math.sin(i*12.9)*.05,r0=250+(Math.sin(i*78.2+k*3.1)+1)*90,w=.01+.012*Math.sin(i*5.3)**2;
+    g.beginPath();g.moveTo(cx+Math.cos(an)*r0,cy+Math.sin(an)*r0*.6);g.lineTo(cx+Math.cos(an-w)*1600,cy+Math.sin(an-w)*1600);g.lineTo(cx+Math.cos(an+w)*1600,cy+Math.sin(an+w)*1600);g.fill()}
+  g.restore()}
+function flash(a,col='#fff'){if(a<=0)return;g.globalAlpha=a;g.fillStyle=col;g.fillRect(0,0,W,H);g.globalAlpha=1}
+function tag(s){g.font=F.m(15,700);const w=g.measureText(s).width;g.fillStyle='rgba(7,9,20,.7)';g.fillRect(36,34,w+34,32);g.fillStyle=C.gold;g.fillRect(36,34,4,32);txt(s,54,56,F.m(15,700),C.moon)}
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function sci(x){if(x<1e3)return x.toFixed(x<10?1:0)+' m';const e=Math.floor(Math.log10(x));return (x/10**e).toFixed(1)+' × 10'+String(e).split('').map(d=>SUP[d]).join('')+' m'}
+
+/* ---------- physics: Kepler-16, Chapter 9 values, Velocity Verlet ---------- */
+const G=6.6743e-11,MS=1.98847e30,AU=1.495978707e11,MJ=1.89813e27,DAY=86400,YR=31557600;
+const mA=.69*MS,mB=.2*MS,M=mA+mB,aB=.2243*AU,eB=.159,mP=.333*MJ,KAYC='#ffb86b',EMC='#ff7a66';
+function nbody(big,tests,dt,N,K){
+  const nb=big.length,n=nb+tests.length,S=N/K,m=big.map(b=>b.m);
+  const x=new Float64Array(n),y=new Float64Array(n),u=new Float64Array(n),w=new Float64Array(n),ax=new Float64Array(n),ay=new Float64Array(n);
+  [...big,...tests].forEach((b,i)=>{x[i]=b.x;w[i]=b.vy});
+  const P=new Float64Array((S+1)*n*2),V=new Float64Array((S+1)*n*2);
+  const acc=()=>{ax.fill(0);ay.fill(0);
+    for(let i=0;i<nb;i++)for(let j=i+1;j<nb;j++){const dx=x[j]-x[i],dy=y[j]-y[i],d2=dx*dx+dy*dy,k=G/(d2*Math.sqrt(d2));ax[i]+=k*m[j]*dx;ay[i]+=k*m[j]*dy;ax[j]-=k*m[i]*dx;ay[j]-=k*m[i]*dy}
+    for(let i=nb;i<n;i++)for(let j=0;j<nb;j++){const dx=x[j]-x[i],dy=y[j]-y[i],d2=dx*dx+dy*dy,k=G*m[j]/(d2*Math.sqrt(d2));ax[i]+=k*dx;ay[i]+=k*dy}};
+  acc();
+  for(let s=0;s<=N;s++){if(s%K===0){const o=(s/K)*n*2;for(let i=0;i<n;i++){P[o+2*i]=x[i];P[o+2*i+1]=y[i];V[o+2*i]=u[i];V[o+2*i+1]=w[i]}}
+    for(let i=0;i<n;i++){u[i]+=ax[i]*dt/2;w[i]+=ay[i]*dt/2;x[i]+=u[i]*dt;y[i]+=w[i]*dt}acc();for(let i=0;i<n;i++){u[i]+=ax[i]*dt/2;w[i]+=ay[i]*dt/2}}
+  return{P,V,n,S,dt:dt*K};
+}
+function lap(ang,dt){let tot=0;for(let s=1;s<ang.length;s++){let d=ang[s]-ang[s-1];if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;tot+=d;
+  if(Math.abs(tot)>=2*Math.PI)return(s-(Math.abs(tot)-2*Math.PI)/Math.abs(d))*dt}return NaN}
+const dp=aB*(1-eB),up=Math.sqrt(G*M/aB*(1+eB)/(1-eB)),rP=.7048*AU;
+const starA={m:mA,x:dp*mB/M,vy:up*mB/M},starB={m:mB,x:-dp*mA/M,vy:-up*mA/M};
+const BIN=nbody([starA,starB],[],3600,2952,1);                                   // the pair alone, 123 days
+const PB=lap(Array.from({length:BIN.S+1},(_,s)=>Math.atan2(BIN.P[s*4+3]-BIN.P[s*4+1],BIN.P[s*4+2]-BIN.P[s*4])),BIN.dt)/DAY;
+const K16=nbody([starA,starB,{m:mP,x:rP,vy:Math.sqrt(G*M/rP)}],[],3600,17532,6); // two years, hourly
+const KX=new Float64Array((K16.S+1)*6),RP=new Float64Array(K16.S+1);let rpMin=9,rpMax=0;
+for(let s=0;s<=K16.S;s++){const o=s*6,P=K16.P,cx=(mA*P[o]+mB*P[o+2]+mP*P[o+4])/(M+mP),cy=(mA*P[o+1]+mB*P[o+3]+mP*P[o+5])/(M+mP);
+  for(let b=0;b<3;b++){KX[o+2*b]=P[o+2*b]-cx;KX[o+2*b+1]=P[o+2*b+1]-cy}RP[s]=Math.hypot(KX[o+4],KX[o+5])/AU;rpMin=Math.min(rpMin,RP[s]);rpMax=Math.max(rpMax,RP[s])}
+const PP=lap(Array.from({length:K16.S+1},(_,s)=>Math.atan2(KX[s*6+5],KX[s*6+4])),K16.dt)/DAY;
+const RAT=[1.5,2,2.5,2.8,3.1,3.5,4];                                             // test planets, fifteen years, 3-hour steps
+const TRY=nbody([starA,starB],RAT.map(q=>({x:q*aB,vy:Math.sqrt(G*M/(q*aB))})),10800,43830,10);
+const LOST=RAT.map((_,i)=>{for(let s=0;s<=TRY.S;s++){const o=s*TRY.n*2+2*(i+2),r=Math.hypot(TRY.P[o],TRY.P[o+1]),v2=TRY.V[o]**2+TRY.V[o+1]**2;if(v2/2-G*M/r>=0||r>12*aB)return s}return Infinity});
+const qB=mB/M,ACRIT=1.60+5.10*eB-2.22*eB*eB+4.12*qB-4.27*eB*qB-5.09*qB*qB+4.61*eB*eB*qB*qB;
+const WAND=RAT.map((q,i)=>{for(let s=0;s<=TRY.S;s++){const o=s*TRY.n*2+2*(i+2),r=Math.hypot(TRY.P[o],TRY.P[o+1])/aB;if(r<.75*q||r>1.25*q)return s}return Infinity});
+
+/* ---------- sets ---------- */
+function strip(code,hi,col){g.fillStyle='rgba(7,9,20,.82)';g.fillRect(300,34,944,32);g.fillStyle=col;g.fillRect(300,34,4,32);
+  txt(code,318,56,F.m(15),C.moon);g.font=F.m(15);const w=g.measureText(code).width;txt(hi,318+w,56,F.m(15,700),col)}
+function sun(x,y,r,col,t){g.save();g.translate(x,y+Math.sin(t*1.5+r)*5);glow(0,0,r*2.6,col,.45);g.fillStyle=col;
+  for(let i=0;i<12;i++){const a=i/12*6.283+t*.4;g.beginPath();g.moveTo(Math.cos(a-.12)*r*1.08,Math.sin(a-.12)*r*1.08);g.lineTo(Math.cos(a)*r*1.42,Math.sin(a)*r*1.42);g.lineTo(Math.cos(a+.12)*r*1.08,Math.sin(a+.12)*r*1.08);g.fill()}
+  dot(0,0,r,col);dot(-r*.25,-r*.3,r*.5,'rgba(255,255,255,.2)');
+  g.strokeStyle='#3a1420';g.lineWidth=Math.max(2.5,r*.07);g.lineCap='round';
+  for(const m of[-1,1]){g.beginPath();g.arc(m*r*.36,-r*.02,r*.16,Math.PI*1.1,Math.PI*1.9);g.stroke()}
+  g.beginPath();g.arc(0,r*.2,r*.28,Math.PI*.15,Math.PI*.85);g.stroke();
+  g.fillStyle=C.pink;g.globalAlpha=.45;g.beginPath();g.ellipse(-r*.58,r*.24,r*.16,r*.1,0,0,7);g.ellipse(r*.58,r*.24,r*.16,r*.1,0,0,7);g.fill();g.restore()}
+function sunset(t,sink){
+  sky('#1a1440','#ffa05c','#8a3f7a');stars(t,.45,-t*2);
+  const y0=418+sink;glow(420,y0,380,'rgba(255,180,100,.6)');dot(420,y0,76,KAYC);dot(398,y0-22,40,'rgba(255,255,255,.14)');
+  glow(640,y0-64,210,'rgba(255,110,90,.55)');dot(640,y0-64,34,EMC);
+  g.fillStyle='#3a1846';g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=20)g.lineTo(x,508+34*Math.sin(x*.004+1)+12*Math.sin(x*.013));g.lineTo(W,H);g.fill();
+  g.fillStyle='#1f0d2c';g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=20)g.lineTo(x,566+26*Math.sin(x*.006+3)+8*Math.sin(x*.021));g.lineTo(W,H);g.fill();
+  g.fillStyle='#0c0612';g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=20)g.lineTo(x,622+14*Math.sin(x*.005+5));g.lineTo(W,H);g.fill();
+  mira(930,626,1.25,t)}
+function space(t){sky('#150a24','#090612','#1c0f2c');stars(t,.6)}
+function star(x,y,r,col){glow(x,y,r*3.2,col,.7);dot(x,y,r,col);dot(x-r*.25,y-r*.25,r*.45,'rgba(255,255,255,.35)')}
+function cross(x,y,lab){g.strokeStyle=C.moon;g.lineWidth=2;g.beginPath();g.moveTo(x-9,y);g.lineTo(x+9,y);g.moveTo(x,y-9);g.lineTo(x,y+9);g.stroke();if(lab)txt(lab,x+14,y+22,F.m(13),C.dim)}
+function path(A,n,b,s0,s1,cx,cy,k,col,a,w){g.strokeStyle=col;g.lineWidth=w||2.2;g.globalAlpha=a;g.lineJoin='round';g.beginPath();
+  for(let i=s0;i<=s1;i++){const o=i*n*2+2*b,X=cx+A[o]*k,Y=cy-A[o+1]*k;i>s0?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();g.globalAlpha=1}
+
+/* ---------- scenes ---------- */
+const TAG='CH. 9 · BINARY STARS';
+const S=[
+{name:'Title',dur:6,draw(t){
+  sky(C.ink,'#3a1846','#1a1440');stars(t,1,-t*8);
+  const a=t*1.3;glow(640+Math.cos(a)*70,330+Math.sin(a)*24,150,KAYC,.5);dot(640+Math.cos(a)*70,330+Math.sin(a)*24,26,KAYC);dot(640-Math.cos(a)*240,330-Math.sin(a)*82,12,EMC);glow(640-Math.cos(a)*240,330-Math.sin(a)*82,70,EMC,.5);
+  g.save();g.translate(640,340);g.rotate(-.18);g.strokeStyle=C.teal;g.lineWidth=2;g.globalAlpha=.7;g.beginPath();g.ellipse(0,0,540*eo(t/1.6+.3),170*eo(t/1.6+.3),0,0,7);g.stroke();g.globalAlpha=1;
+  dot(Math.cos(t*.5+2)*540,Math.sin(t*.5+2)*170,9,C.teal);g.restore();
+  const k=lerp(1.14,1,eo(t/1.1));g.save();g.translate(640,372);g.scale(k,k);
+  txt('オービター',0,-128,F.d(34),C.pink,'center',.6+.4*seg(t,0,.8));
+  g.lineWidth=14;g.strokeStyle=C.ink;g.font=F.d(168);g.textAlign='center';g.lineJoin='round';g.strokeText('ORBITR',0,34);txt('ORBITR',0,34,F.d(168),C.moon,'center');g.restore();
+  const b=seg(t,1.2,2);g.fillStyle=C.pink;g.fillRect(640-190*eo(b),452,380*eo(b),3);
+  txt('第2話',640,502,F.d(26),C.gold,'center',b);txt('A Planet with Two Suns',640,546,F.b(30,700),C.moon,'center',seg(t,1.6,2.4));
+  flash(1-seg(t,0,.5));flash(seg(t,5.4,6),'#000')}},
+{name:'Two sunsets',dur:12,tag:TAG,note:'Kepler-16b, found by the Kepler spacecraft in 2011, was the first planet confirmed to orbit two stars. It is a Saturn-mass world, so the horizon here is imagined.',
+ subs:[[.5,3.6,'MIRA','Kepler-16b. Found in 2011. The first planet confirmed to orbit two stars.'],[4,7.4,'MIRA','It’s a Saturn-mass world, so there’s no ground to stand on. But imagine the sky.'],[7.8,11.6,'MIRA','Two suns. So which one does the planet go around?']],
+ draw(t){sunset(t,t*4)}},
+{name:'Two stars',dur:16,tag:TAG,note:'The binary alone: 0.69 and 0.20 solar masses, semi-major axis 0.2243 AU, eccentricity 0.159, started at periapsis. Both stars orbit the barycentre with equal and opposite momentum. The period readout is measured from the run.',
+ subs:[[.4,3.2,'KAY','Neither of us is the centre. I’m the heavy one, so I make the small circle.'],[3.6,6.4,'EM','I’m the light one. I run the big one.'],
+  [6.8,10.4,'MIRA','Their momenta are equal and opposite. The only thing that stays put is the point between them.'],[10.8,15.6,'MIRA','And they have to share one period. They’re always on opposite sides.']],
+ draw(t){space(t);
+  const run=seg(t,1.6,15.4),s=Math.round(run*BIN.S),o=s*4,cx=470,cy=392,k=255/aB,P=BIN.P,V=BIN.V;
+  path(P,2,0,0,s,cx,cy,k,KAYC,.85);path(P,2,1,0,s,cx,cy,k,EMC,.85);
+  const A=[cx+P[o]*k,cy-P[o+1]*k],B=[cx+P[o+2]*k,cy-P[o+3]*k];
+  g.strokeStyle=C.dim;g.setLineDash([4,6]);g.lineWidth=1.3;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();g.setLineDash([]);
+  cross(cx,cy,'barycentre');star(A[0],A[1],20,KAYC);star(B[0],B[1],11,EMC);
+  txt('0.69 M☉',A[0],A[1]-34,F.m(14,700),KAYC,'center');txt('0.20 M☉',B[0],B[1]-26,F.m(14,700),EMC,'center');
+  const day=s*BIN.dt/DAY;txt(`day ${day.toFixed(1).padStart(5,' ')}`,cx-150,650,F.m(17,700),C.gold,'center');
+  txt(day>=PB?`measured period ${PB.toFixed(1)} days`:'measured period …',cx+110,650,F.m(17,700),day>=PB?C.teal:C.dim,'center');
+  g.fillStyle='rgba(20,26,63,.85)';g.fillRect(850,372,380,196);g.fillStyle=C.gold;g.fillRect(850,372,4,196);
+  txt('r_A = d · m_B / M',874,408,F.m(18),C.moon);txt('r_B = d · m_A / M',874,440,F.m(18),C.moon);txt('m_A · v_A = m_B · v_B',874,484,F.m(18,700),C.gold);
+  const pa=mA*Math.hypot(V[o],V[o+1]),pb=mB*Math.hypot(V[o+2],V[o+3]);
+  txt('p_A = '+pa.toExponential(3)+' kg·m/s',874,522,F.m(14),KAYC);txt('p_B = '+pb.toExponential(3)+' kg·m/s',874,546,F.m(14),EMC);
+  strip('add_eccentric_binary(m_A = 0.69 * mass_sun, m_B = 0.20 * mass_sun, ','a_bin = 0.2243 * AU, e = 0.159)',C.gold);
+  const en=eo(seg(t,0,.8));sun(960+(1-en)*500,220,62,KAYC,t);sun(1130+(1-en)*500,262,36,EMC,t+2);
+  flash(.5*(1-seg(t,0,.35)),KAYC)}},
+{name:'The planet',dur:18,tag:TAG,note:'Add Kepler-16b at 0.7048 AU with the circular speed for the stars’ combined mass, then run two years at one-hour steps. The stars’ measured period matches the published 41 days. The planet’s comes out near 221 days against the published 229, because this simple start sends it dipping inside 0.7048 AU. The inset is the planet’s distance from the barycentre, which wobbles at the binary’s period.',
+ subs:[[.4,3.8,'MIRA','Far enough out, two stars pull almost like one star sitting at the barycentre.'],[4.2,7.6,'MIRA','So give the planet the circular speed for their combined mass.'],
+  [8,11.4,'MIRA','Forty-one days for the stars. About 221 for the planet in this run. The published figure is 229.'],[11.8,14.6,'MIRA','But it isn’t quite a circle. Look at the wobble.'],[15,17.7,'MIRA','That wobble is real. It’s how the orbit was pinned down from transit timing.']],
+ draw(t){space(t);
+  const run=seg(t,1.4,17),s=Math.round(run*K16.S),o=s*6,cx=450,cy=388,k=270/(.76*AU),day=s*K16.dt/DAY;
+  path(KX,3,0,Math.max(0,s-400),s,cx,cy,k,KAYC,.6);path(KX,3,1,Math.max(0,s-400),s,cx,cy,k,EMC,.6);path(KX,3,2,0,s,cx,cy,k,C.teal,.9,2.6);
+  cross(cx,cy);star(cx+KX[o]*k,cy-KX[o+1]*k,15,KAYC);star(cx+KX[o+2]*k,cy-KX[o+3]*k,8,EMC);
+  const px=cx+KX[o+4]*k,py=cy-KX[o+5]*k;glow(px,py,30,C.teal,.6);dot(px,py,8,'#bfeee2');g.strokeStyle=C.moon;g.lineWidth=1.6;g.beginPath();g.ellipse(px,py,15,5,-.4,0,7);g.stroke();
+  txt('Kepler-16b',px,py-22,F.m(13,700),C.teal,'center');
+  txt(`day ${day.toFixed(0).padStart(3,' ')} / 730`,cx-170,668,F.m(16,700),C.gold,'center');
+  txt('stars '+(day>=PB?PB.toFixed(1)+' d':'…')+'   planet '+(day>=PP?PP.toFixed(1)+' d':'…'),cx+90,668,F.m(16,700),day>=PP?C.teal:C.dim,'center');
+  const x0=850,x1=1220,y0=300,y1=470,pad=(rpMax-rpMin)*.15,lo=rpMin-pad,hi=rpMax+pad;
+  g.fillStyle='rgba(20,26,63,.85)';g.fillRect(x0-56,y0-48,x1-x0+76,y1-y0+92);
+  txt('planet’s distance from the barycentre (AU)',x0-40,y0-20,F.m(13,700),C.moon);
+  g.strokeStyle=C.line;g.lineWidth=1;for(const v of[lo+pad,(lo+hi)/2,hi-pad]){const Y=y1-(v-lo)/(hi-lo)*(y1-y0);g.beginPath();g.moveTo(x0,Y);g.lineTo(x1,Y);g.stroke();txt(v.toFixed(3),x0-8,Y+4,F.m(12),C.dim,'right')}
+  txt('0',x0,y1+22,F.m(12),C.dim,'center');txt('730 days',x1,y1+22,F.m(12),C.dim,'right');
+  g.strokeStyle=C.teal;g.lineWidth=2;g.beginPath();for(let i=0;i<=s;i+=2){const X=x0+(x1-x0)*i/K16.S,Y=y1-(RP[i]-lo)/(hi-lo)*(y1-y0);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();
+  strip('add_body("Kepler-16b", mass = m_p, x = r_planet, ','vy = sqrt(G * (m_A + m_B) / r_planet))',C.teal);
+  flash(.5*(1-seg(t,0,.35)),C.teal)}},
+{name:'Too close',dur:24,tag:TAG,note:'Seven test planets around the real stars, from 1.5 to 4 binary separations, for fifteen years at three-hour steps. The dashed ring is the Holman and Wiegert (1999) stability limit, about 2.9 separations here. Each planet’s status is computed from the run as it plays: in these fifteen years the two closest are thrown out, the one at 2.5 wanders, and 2.8 and beyond hold steady.',
+ subs:[[.4,3.2,'EULER','Why so far out? Move the planet in! Closer is cosier!'],[3.6,7,'MIRA','Let’s test it. Seven planets, from one and a half to four binary separations. Fifteen years.'],
+  [7.4,11.4,'MIRA','Too close, and the stars take turns pulling. Energy gets pumped into the orbit.'],[11.8,16,'MIRA','Holman and Wiegert, 1999: over ten thousand binary orbits, the edge for this pair is about 2.9 separations.'],
+  [16.4,20,'MIRA','Kepler-16b sits at 3.1. Nine percent outside the line.'],[20.4,23.7,'EULER','…Fine. It can stay where it is.']],
+ draw(t){space(t);
+  const run=seg(t,3.4,22),s=Math.round(run*TRY.S),n=TRY.n,cx=430,cy=372,k=228/(4.3*aB),P=TRY.P,o=s*n*2;
+  g.strokeStyle=C.pink;g.setLineDash([7,7]);g.lineWidth=2;g.beginPath();g.arc(cx,cy,ACRIT*aB*k,0,7);g.stroke();g.setLineDash([]);
+  txt('stability limit ≈ '+ACRIT.toFixed(1)+' × a_bin',cx,cy-ACRIT*aB*k-10,F.m(13,700),C.pink,'center');
+  path(P,n,0,Math.max(0,s-40),s,cx,cy,k,KAYC,.7);path(P,n,1,Math.max(0,s-40),s,cx,cy,k,EMC,.7);
+  star(cx+P[o]*k,cy-P[o+1]*k,9,KAYC);star(cx+P[o+2]*k,cy-P[o+3]*k,5,EMC);
+  g.fillStyle='rgba(20,26,63,.85)';g.fillRect(800,150,440,400);
+  txt('start',826,184,F.m(13,700),C.dim);txt('now',930,184,F.m(13,700),C.dim);txt('status',1030,184,F.m(13,700),C.dim);
+  RAT.forEach((q,i)=>{const b=i+2,gone=s>=LOST[i],wan=!gone&&s>=WAND[i],col=gone?C.red:wan?C.pink:(q===3.1?C.gold:C.teal),r=Math.hypot(P[o+2*b],P[o+2*b+1])/aB;
+    path(P,n,b,Math.max(0,s-70),s,cx,cy,k,col,gone?.5:.85,1.8);const X=cx+P[o+2*b]*k,Y=cy-P[o+2*b+1]*k;dot(X,Y,q===3.1?6:4.5,col);
+    if(q===3.1&&!gone){g.strokeStyle=C.gold;g.lineWidth=1.5;g.beginPath();g.arc(X,Y,11,0,7);g.stroke()}
+    const y=220+i*46;txt(q.toFixed(1)+' ×',826,y,F.m(17,700),col);txt(r>99?'far':r.toFixed(2),930,y,F.m(17),C.moon);
+    txt(gone?'lost · year '+(LOST[i]*TRY.dt/YR).toFixed(1):wan?'wandering':'steady',1030,y,F.m(16,700),gone?C.red:wan?C.pink:C.teal);
+    if(q===3.1)txt('← Kepler-16b',1118,y,F.m(13,700),C.gold)});
+  txt(`year ${(s*TRY.dt/YR).toFixed(1).padStart(4,' ')} / 15`,cx,668,F.m(17,700),C.gold,'center');
+  strip('add_body("planet", mass = 1e20, x = ratio * a_bin, ','vy = sqrt(G * (m_A + m_B) / r))',C.pink);
+  const en=eo(seg(t,0,.7)),ex=eo(seg(t,20.2,21));speed(150,190,.3*(1-seg(t,.9,1.6)),C.red,t);fox(120-(1-en)*400,200,.62,t);
+  flash(.5*(1-seg(t,0,.35)),C.red)}},
+{name:'The edge',dur:14,note:'The chapter’s conclusion: there is a hard inner edge to where planets can live around a binary, and Kepler-16b lives right at it. Next episode: Mars going retrograde in a geocentric frame, from Chapter 10.',
+ subs:[[.5,3.6,'MIRA','There’s a hard inner edge to where a planet can live around two stars.'],[4,6.8,'MIRA','And this one lives right at it.']],
+ draw(t){
+  if(t<7.4){sunset(t,48+t*5);flash(seg(t,6.9,7.4),'#000');return}
+  sky(C.ink,'#3a1846','#1a1440');stars(t,1,-t*6);const u=t-7.4;
+  txt('つづく',1150,420,F.d(150),C.pink,'right',eo(u/.8));txt('TO BE CONTINUED',1146,470,F.m(16,700),C.moon,'right',seg(u,.5,1.1));
+  txt('次回予告 · NEXT EPISODE',110,250,F.m(16,700),C.gold,'left',seg(u,.9,1.5));
+  txt('Mars Walks',110,318,F.d(52),C.moon,'left',seg(u,1.1,1.8));txt('Backwards',110,384,F.d(52),C.moon,'left',seg(u,1.3,2));
+  const a=seg(u,1.9,2.6);g.globalAlpha=a;g.fillStyle='rgba(20,26,63,.9)';g.fillRect(110,430,400,50);g.fillStyle=C.teal;g.fillRect(110,430,4,50);g.globalAlpha=1;
+  txt('install.packages("orbitr")',130,462,F.m(19,700),C.teal,'left',a);txt('orbit-r.com  ·  book.orbit-r.com',110,522,F.b(20,700),C.moon,'left',seg(u,2.3,3));
+  g.save();g.translate(310,610);g.globalAlpha=seg(u,1.1,2);const b=u*.9;g.strokeStyle=C.dim;g.lineWidth=1.2;g.beginPath();g.ellipse(0,0,90,26,0,0,7);g.stroke();g.beginPath();g.ellipse(0,0,150,44,0,0,7);g.stroke();
+  dot(0,0,9,C.gold);dot(Math.cos(b*1.9)*90,Math.sin(b*1.9)*26,5,'#5a96ff');dot(Math.cos(b)*150,Math.sin(b)*44,5,C.red);g.restore();g.globalAlpha=1}}
+];
+
+/* ---------- characters ---------- */
+function mira(x,y,s,t){g.save();g.translate(x,y);g.scale(s,s);
+  g.fillStyle=C.pink;g.beginPath();g.moveTo(20,-100);                                   // scarf tail
+  for(let i=0;i<=10;i++){const u=i/10;g.lineTo(20+u*120,-100+u*18+Math.sin(t*2.2+u*5)*10*u)}
+  for(let i=10;i>=0;i--){const u=i/10;g.lineTo(20+u*120,-84+u*26+Math.sin(t*2.2+u*5+.5)*10*u)}g.fill();
+  g.fillStyle=C.coat;g.beginPath();g.moveTo(-56,6);g.quadraticCurveTo(-52,-96,-28,-104);g.lineTo(28,-104);g.quadraticCurveTo(52,-96,56,6);g.closePath();g.fill();
+  g.strokeStyle=C.moon;g.globalAlpha=.55;g.lineWidth=3;g.beginPath();g.moveTo(-55,2);g.quadraticCurveTo(-52,-94,-28,-103);g.stroke();g.globalAlpha=1;
+  g.fillStyle=C.pink;g.beginPath();g.ellipse(0,-102,34,13,0,0,7);g.fill();
+  g.save();g.translate(0,-140);g.rotate(-.12+Math.sin(t*.6)*.03);
+  g.fillStyle=C.hair;g.beginPath();g.ellipse(0,0,42,40,0,0,7);g.fill();
+  g.beginPath();g.moveTo(-42,0);for(let i=0;i<=6;i++){g.lineTo(-42+i*14,34+(i%2?10:0))}g.lineTo(42,0);g.fill();
+  g.strokeStyle=C.moon;g.globalAlpha=.6;g.lineWidth=3;g.beginPath();g.arc(0,0,41,Math.PI*.75,Math.PI*1.35);g.stroke();
+  g.strokeStyle=C.pink;g.globalAlpha=.35;g.lineWidth=5;g.beginPath();g.arc(0,2,30,Math.PI*1.15,Math.PI*1.75);g.stroke();g.globalAlpha=1;
+  g.strokeStyle=C.hair;g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(2,-38);g.quadraticCurveTo(14+Math.sin(t*1.7)*4,-66,30+Math.sin(t*1.7)*6,-52);g.stroke();
+  g.restore();g.restore()}
+function fox(x,y,s,t){g.save();g.translate(x,y+Math.sin(t*3)*8);g.scale(s,s);
+  for(let i=7;i>0;i--){const u=i/7;glow(40+u*150+Math.sin(t*5+i)*8,-20-u*70+Math.cos(t*4+i)*8,60-u*30,i%2?C.red:C.gold,.5*(1-u)+.1)}
+  for(const m of[-1,1]){g.fillStyle=C.moon;g.beginPath();g.moveTo(m*64,-38);g.lineTo(m*50,-116);g.lineTo(m*12,-62);g.fill();
+    g.fillStyle=C.red;g.beginPath();g.moveTo(m*54,-50);g.lineTo(m*47,-96);g.lineTo(m*26,-64);g.fill()}
+  g.fillStyle=C.moon;g.beginPath();g.moveTo(-72,-40);g.quadraticCurveTo(0,-84,72,-40);g.quadraticCurveTo(62,32,0,80);g.quadraticCurveTo(-62,32,-72,-40);g.fill();
+  g.fillStyle=C.red;for(const m of[-1,1]){g.beginPath();g.moveTo(m*50,-16);g.quadraticCurveTo(m*28,-34,m*10,-4);g.quadraticCurveTo(m*30,0,m*50,-16);g.fill();
+    g.fillRect(m*44-(m>0?0:16),14,16,4);g.fillRect(m*40-(m>0?0:14),24,14,4)}
+  g.beginPath();g.moveTo(0,-62);g.lineTo(8,-48);g.lineTo(0,-34);g.lineTo(-8,-48);g.fill();
+  g.fillStyle='#1a0d14';g.beginPath();g.moveTo(-7,50);g.lineTo(7,50);g.lineTo(0,60);g.fill();
+  g.strokeStyle='#1a0d14';g.lineWidth=2.5;g.beginPath();g.moveTo(-18,62);g.quadraticCurveTo(0,72,18,62);g.stroke();
+  g.restore()}
+function rabbit(x,y,s,t){g.save();g.translate(x,y+Math.sin(t*1.2)*6);g.scale(s,s);
+  glow(0,-10,170,C.teal,.28);
+  for(const m of[-1,1]){g.save();g.translate(m*26,-96);g.rotate(m*.16+Math.sin(t*.9)*.03*m);g.fillStyle=C.moon;g.beginPath();g.ellipse(0,0,17,54,0,0,7);g.fill();
+    g.fillStyle=C.teal;g.globalAlpha=.45;g.beginPath();g.ellipse(0,4,7,36,0,0,7);g.fill();g.globalAlpha=1;g.restore()}
+  dot(0,0,64,C.moon);
+  g.strokeStyle='#0c4a48';g.lineWidth=4;g.lineCap='round';for(const m of[-1,1]){g.beginPath();g.arc(m*25,-6,12,Math.PI*.12,Math.PI*.88);g.stroke()}
+  g.beginPath();g.moveTo(-5,16);g.lineTo(0,21);g.lineTo(5,16);g.stroke();
+  g.strokeStyle=C.teal;g.lineWidth=2.5;g.beginPath();g.ellipse(0,-36,15,6,0,0,7);g.stroke();dot(Math.cos(t*2)*15,-36+Math.sin(t*2)*6,3.5,'#0c4a48');
+  g.fillStyle=C.pink;g.globalAlpha=.35;g.beginPath();g.ellipse(-40,14,10,6,0,0,7);g.ellipse(40,14,10,6,0,0,7);g.fill();g.globalAlpha=1;
+  g.restore()}
+function eyes(a,shock,t){if(a<=0)return;const bh=250,y0=360-bh/2;
+  g.save();g.translate((1-eo(a))*W,0);g.fillStyle='#000';g.fillRect(0,y0-12,W,bh+24);g.fillStyle=C.pink;g.fillRect(0,y0-5,W,3);g.fillRect(0,y0+bh+2,W,3);
+  g.beginPath();g.rect(0,y0,W,bh);g.clip();g.fillStyle=C.skin;g.fillRect(0,y0,W,bh);
+  const sh=g.createLinearGradient(0,y0,0,y0+bh);sh.addColorStop(0,'rgba(110,50,110,.6)');sh.addColorStop(.5,'rgba(110,50,110,0)');g.fillStyle=sh;g.fillRect(0,y0,W,bh);
+  g.fillStyle=C.hair;for(let i=0;i<9;i++){const bx=i*160-40;g.beginPath();g.moveTo(bx,y0);g.lineTo(bx+170,y0);g.lineTo(bx+70+Math.sin(i*2.3)*30,y0+44+Math.sin(i*1.7)**2*34);g.fill()}
+  for(const sx of[-1,1]){g.save();g.translate(640+sx*220,382);g.scale(sx,1);
+    const ry=shock?66:56,k=shock?.55:1,jx=shock?Math.sin(t*70)*2.5:0;
+    g.fillStyle=C.pink;g.globalAlpha=.3;g.beginPath();g.ellipse(20,ry+26,70,16,0,0,7);g.fill();g.globalAlpha=1;
+    g.fillStyle='#fffaf2';g.beginPath();g.ellipse(0,0,98,ry,0,0,7);g.fill();
+    g.save();g.beginPath();g.ellipse(0,0,98,ry,0,0,7);g.clip();
+    const ig=g.createLinearGradient(0,-60,0,60);ig.addColorStop(0,'#2b1659');ig.addColorStop(.55,'#8a3fa0');ig.addColorStop(1,C.pink);
+    g.fillStyle=ig;g.beginPath();g.ellipse(jx,4,52*k,60*k,0,0,7);g.fill();
+    g.fillStyle='#120a2a';g.beginPath();g.ellipse(jx,4,20*k,26*k,0,0,7);g.fill();
+    g.strokeStyle=C.teal;g.lineWidth=2.5;g.beginPath();g.ellipse(jx,24*k,32*k,11*k,0,0,7);g.stroke();
+    dot(jx+Math.cos(t*3)*32*k,24*k+Math.sin(t*3)*11*k*sx,4,C.moon);
+    g.fillStyle='#fff';g.beginPath();g.ellipse(jx-20*sx*k,-20*k,13*k,15*k,0,0,7);g.fill();g.beginPath();g.arc(jx+16*sx*k,24*k,5*k,0,7);g.fill();
+    g.fillStyle='rgba(60,30,90,.25)';g.fillRect(-100,-ry,200,16);
+    g.restore();
+    g.strokeStyle=C.hair;g.lineCap='round';g.lineWidth=14;g.beginPath();g.moveTo(-106,-2);g.quadraticCurveTo(-8,-(ry+40),104,-16);g.stroke();
+    g.lineWidth=8;g.beginPath();g.moveTo(100,-20);g.lineTo(128,-38);g.stroke();
+    g.lineWidth=3;g.beginPath();g.moveTo(-64,ry-6);g.quadraticCurveTo(10,ry+8,84,ry-22);g.stroke();
+    g.lineWidth=8;g.beginPath();g.moveTo(-84,-(ry+30)-(shock?8:0));g.quadraticCurveTo(10,-(ry+52)-(shock?12:0),116,-(ry+26));g.stroke();
+    g.restore()}
+  g.restore()}
+
+/* ---------- timeline ---------- */
+let acc=0;for(const s of S){s.t0=acc;acc+=s.dur}const TOTAL=acc;
+const $=id=>document.getElementById(id),who=$('who'),say=$('say'),playB=$('play'),seek=$('seek'),clock=$('clock'),chips=$('chips'),eps=$('eps');
+const mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+seek.max=Math.round(TOTAL*10);
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=s.name;b.onclick=()=>{T=s.t0+.01;play(true)};chips.appendChild(b);s.chip=b;
+  if(s.note){const li=document.createElement('li'),tm=document.createElement('time'),d=document.createElement('div'),h=document.createElement('b'),p=document.createElement('span');
+    tm.textContent=mmss(s.t0);h.textContent=s.name;p.textContent=s.note;d.append(h,p);li.append(tm,d);eps.appendChild(li)}});
+let T=0,playing=false,last=0,cur=-1,curSub='';
+function fit(){const d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth||W,k=cl(w*d/W,.5,2);cv.width=Math.round(W*k);cv.height=Math.round(H*k);render()}
+function render(){
+  let i=S.length-1;while(i>0&&T<S[i].t0)i--;const sc=S[i],lt=T-sc.t0;
+  g.setTransform(cv.width/W,0,0,cv.height/H,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.setLineDash([]);g.textBaseline='alphabetic';
+  g.save();sc.draw(lt);g.restore();
+  if(i>0)flash(1-seg(lt,0,.3),'#000');
+  const v=g.createRadialGradient(640,360,330,640,360,800);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
+  if(sc.tag&&lt>.3)tag(sc.tag);
+  let w='',s='';if(sc.subs)for(const u of sc.subs)if(lt>=u[0]&&lt<u[1]){w=u[2];s=u[3]}
+  if(s!==curSub){curSub=s;who.textContent=w;who.dataset.w=w;say.textContent=s}
+  if(i!==cur){cur=i;S.forEach((x,j)=>x.chip.setAttribute('aria-current',j===i?'true':'false'))}
+  if(document.activeElement!==seek)seek.value=Math.round(T*10);clock.textContent=mmss(T)+' / '+mmss(TOTAL);
+}
+function label(){playB.textContent=playing?'Pause':(T>=TOTAL-.05?'Replay':'Play')}
+function frame(now){if(!playing)return;T+=Math.min(.1,(now-last)/1000);last=now;if(T>=TOTAL){T=TOTAL-.02;playing=false;label()}render();if(playing)requestAnimationFrame(frame)}
+function play(on){if(on&&T>=TOTAL-.05)T=0;playing=on;label();render();if(on){last=performance.now();requestAnimationFrame(frame)}}
+playB.onclick=()=>play(!playing);$('restart').onclick=()=>{T=0;play(true)};
+seek.oninput=()=>{T=cl(seek.value/10,0,TOTAL-.02);render();label()};
+const stage=$('stage');stage.onclick=()=>play(!playing);
+stage.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();play(!playing)}};
+window.addEventListener('resize',fit);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function start(){fit();if(still){T=3.5;play(false)}else play(true)}
+T=still?3.5:0;fit();label();
+const ready=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('40px "Dela Gothic One"','ORBITRオービター第1話つづく次回予告'),document.fonts.load('16px "JetBrains Mono"'),document.fonts.load('700 16px "Zen Kaku Gothic New"')]):Promise.resolve();
+Promise.race([ready,new Promise(r=>setTimeout(r,2500))]).then(start,start);
+})();
+</script>
+</body>
+</html>
