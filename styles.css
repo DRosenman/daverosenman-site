@@ -26,63 +26,264 @@ body {
   line-height: 1.7;
 }
 
-/* NAV */
-nav {
+/* NAV: dark app-style navbar */
+.site-nav {
   position: sticky;
   top: 0;
   z-index: 100;
   display: flex;
   align-items: center;
-  gap: 2rem;
-  padding: 0.75rem 2.5rem;
-  min-height: 60px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  gap: 1.5rem;
+  height: 60px;
+  padding: 0 1.75rem;
+  background: rgba(17, 24, 39, 0.96);
+  backdrop-filter: saturate(160%) blur(10px);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 4px 18px rgba(0,0,0,0.18);
 }
 
-.nav-name {
+.site-nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
   font-weight: 700;
   font-size: 1.05rem;
-  margin-right: auto;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-nav ul {
+.site-nav .brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+  font-size: 0.95rem;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset;
+}
+
+.nav-collapse {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 1rem;
+}
+
+.nav-menu {
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  column-gap: 1.5rem;
-  row-gap: 0.25rem;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0 auto;
 }
 
-nav ul a {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 0.95rem;
+.nav-group {
+  position: relative;
+}
+
+.nav-link,
+.nav-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  color: rgba(255,255,255,0.72);
+  font: inherit;
+  font-size: 0.92rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: color 0.2s;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
 }
 
-nav ul a:hover {
-  color: var(--accent);
+.nav-link:hover,
+.nav-toggle:hover,
+.nav-group.open > .nav-toggle {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.nav-link.active,
+.nav-group.has-active > .nav-toggle {
+  color: #fff;
+  background: rgba(59,130,246,0.28);
+}
+
+/* Chevron that flips when the menu opens */
+.nav-toggle::after {
+  content: "";
+  width: 0.38em;
+  height: 0.38em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.nav-group.open > .nav-toggle::after {
+  transform: translateY(20%) rotate(-135deg);
+}
+
+.nav-dropdown {
+  list-style: none;
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  min-width: 12rem;
+  padding: 0.4rem;
+  background: #111827;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+}
+
+.nav-group.open > .nav-dropdown {
+  display: block;
+}
+
+/* Without JavaScript, hover and keyboard focus still open the menu */
+.site-nav:not(.nav-js) .nav-group:hover > .nav-dropdown,
+.site-nav:not(.nav-js) .nav-group:focus-within > .nav-dropdown {
+  display: block;
+}
+
+.nav-dropdown a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  color: rgba(255,255,255,0.78);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.nav-dropdown a:hover,
+.nav-dropdown a.active {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
 }
 
 .nav-icons {
   display: flex;
-  gap: 1rem;
   align-items: center;
+  gap: 0.25rem;
 }
 
 .nav-icons a {
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  transition: color 0.2s;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: rgba(255,255,255,0.72);
+  transition: color 0.15s, background 0.15s;
 }
 
 .nav-icons a:hover {
-  color: var(--accent);
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.nav-icons svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Hamburger, shown only on narrow screens */
+.nav-burger {
+  display: none;
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-burger span,
+.nav-burger span::before,
+.nav-burger span::after {
+  position: absolute;
+  left: 10px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav-burger span { top: 19px; }
+.nav-burger span::before { content: ""; left: 0; top: -6px; }
+.nav-burger span::after { content: ""; left: 0; top: 6px; }
+
+.site-nav.menu-open .nav-burger span { background: transparent; }
+.site-nav.menu-open .nav-burger span::before { transform: translateY(6px) rotate(45deg); }
+.site-nav.menu-open .nav-burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 1080px) {
+  .site-nav {
+    padding: 0 1rem;
+  }
+
+  .nav-burger {
+    display: block;
+  }
+
+  .nav-collapse {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    padding: 0.75rem 1rem 1rem;
+    background: #111827;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+  }
+
+  .site-nav.menu-open .nav-collapse,
+  .site-nav:not(.nav-js) .nav-collapse:focus-within {
+    display: flex;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+  }
+
+  .nav-link,
+  .nav-toggle {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    justify-content: space-between;
+  }
+
+  .nav-dropdown {
+    position: static;
+    min-width: 0;
+    margin: 0.1rem 0 0.3rem 0.75rem;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav-icons {
+    padding: 0.5rem 0.3rem 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
 }
 
 /* SECTIONS */
@@ -273,6 +474,15 @@ footer {
   border-top: 1px solid var(--border);
 }
 
+.footer-logo {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 0 auto 0.85rem;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+
 /* FAMILY PAGE */
 a.nav-name {
   color: var(--text);
@@ -322,6 +532,15 @@ a.nav-name {
   display: block;
 }
 
+/* SHOP */
+.shop-logo {
+  width: 280px;
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  display: block;
+}
+
 /* RESPONSIVE */
 @media (max-width: 640px) {
   .about-inner {
@@ -339,13 +558,6 @@ a.nav-name {
     justify-content: center;
   }
 
-  nav ul {
-    gap: 1rem;
-  }
-
-  .nav-name {
-    display: none;
-  }
 }
 
 /* ARTICLE PAGES (AI ethics, CV) */
