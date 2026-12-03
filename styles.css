@@ -541,6 +541,75 @@ a.nav-name {
   display: block;
 }
 
+/* TRAINING VIDEOS */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.video-card h3 {
+  font-size: 1rem;
+  margin-top: 0.6rem;
+  line-height: 1.35;
+}
+
+.video-card time {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.video-thumb,
+.video-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.video-thumb {
+  position: relative;
+  padding: 0;
+  background: #000;
+  cursor: pointer;
+}
+
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.video-thumb:hover img {
+  transform: scale(1.04);
+  opacity: 0.85;
+}
+
+.play-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.92);
+}
+
+.play-icon::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 14px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent #fff;
+}
+
 /* RESPONSIVE */
 @media (max-width: 640px) {
   .about-inner {
