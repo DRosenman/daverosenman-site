@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-12-03",
+    "tag": "Games",
+    "title": "New Games section: Pong vs. the Computer (2017)",
+    "summary": "My 2017 p5.js Pong game is back and playable in the browser, with a computer opponent whose strategy I wrote by hand.",
+    "link": "pong.html"
+  },
+  {
+    "date": "2026-12-03",
     "tag": "Site",
     "title": "Business inquiries: book me to speak",
     "summary": "A new inquiries page for speaking requests on computational physics, plus workshops, consulting, collaborations and media.",

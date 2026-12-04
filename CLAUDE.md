@@ -13,7 +13,7 @@ package, video section, book update, etc.), add a news entry in the same change:
    `summary` (one sentence) and `link` (a site-relative path like `athletics.html` or
    `index.html#physics`, or a full URL for external items).
 2. Use an existing tag when one fits: Site, Software, Physics, Chemistry, Mathematics,
-   Geophysics, Books, Athletics. A new tag works but has no color until one is added to
+   Geophysics, Books, Athletics, Games. A new tag works but has no color until one is added to
    the `.tag-*` rules in `styles.css` and `KNOWN_TAGS` in `scripts/build_news.py`.
 3. Run `python scripts/build_news.py` to regenerate `news.html` and `feed.xml`.
    Never edit `news.html` or `feed.xml` by hand; they are overwritten.
@@ -29,8 +29,8 @@ Small fixes (typos, styling, link updates) don't need an entry.
 
 ## Navbar
 
-The same navbar markup appears in `index.html`, `cv.html`, `ai.html`, `family.html` and
-`inquiries.html` (sub-pages link to `index.html#section`). Change all of them together.
+The same navbar markup appears in `index.html`, `cv.html`, `ai.html`, `family.html`,
+`inquiries.html` and `pong.html` (sub-pages link to `index.html#section`). Change all of them together.
 
 ## Business inquiries
 

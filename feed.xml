@@ -6,7 +6,15 @@
     <atom:link href="https://daverosenman.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Everything new on daverosenman.com: software, science writing, books and athletics.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 00:59:11 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 01:35:31 +0000</lastBuildDate>
+    <item>
+      <title>New Games section: Pong vs. the Computer (2017)</title>
+      <link>https://daverosenman.com/pong.html</link>
+      <guid isPermaLink="false">2026-12-03:New Games section: Pong vs. the Computer (2017)</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Games</category>
+      <description>My 2017 p5.js Pong game is back and playable in the browser, with a computer opponent whose strategy I wrote by hand.</description>
+    </item>
     <item>
       <title>Business inquiries: book me to speak</title>
       <link>https://daverosenman.com/inquiries.html</link>

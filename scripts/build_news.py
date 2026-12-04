@@ -38,7 +38,7 @@ NAV_SOURCE = SITE / "family.html"  # any sub-page whose navbar links point at in
 
 # Topic colors for the tags; a new tag falls back to the default style
 KNOWN_TAGS = ["Site", "Software", "Physics", "Chemistry", "Mathematics",
-              "Geophysics", "Books", "Athletics"]
+              "Geophysics", "Books", "Athletics", "Games"]
 
 
 def load():

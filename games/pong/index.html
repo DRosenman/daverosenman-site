@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pong (2017) | Dave Rosenman</title>
+  <style>
+    /* Center the original 800x600 canvas and scale it down to fit small windows */
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    body { display: flex; align-items: center; justify-content: center; }
+    canvas { width: min(100vw, 133.33vh) !important; height: auto !important; cursor: none; }
+  </style>
+  <!-- Original 2017 code, unchanged: p5.js 0.5.2, p5.play, and sketch.js.
+       scale-fix.js is the one 2026 addition, so the canvas can shrink to fit. -->
+  <script src="lib/p5.js"></script>
+  <script src="scale-fix.js"></script>
+  <script src="lib/p5.play.js"></script>
+  <script src="sketch.js"></script>
+</head>
+<body>
+</body>
+</html>
