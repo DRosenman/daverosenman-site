@@ -1,0 +1,114 @@
+[
+  {
+    "date": "2026-12-03",
+    "tag": "Site",
+    "title": "Business inquiries: book me to speak",
+    "summary": "A new inquiries page for speaking requests on computational physics, plus workshops, consulting, collaborations and media.",
+    "link": "inquiries.html"
+  },
+  {
+    "date": "2026-12-03",
+    "tag": "Athletics",
+    "title": "New Athletics page",
+    "summary": "Workouts, drills and highlights from my YouTube channel, newest first, all playable right on the site.",
+    "link": "athletics.html"
+  },
+  {
+    "date": "2026-12-03",
+    "tag": "Site",
+    "title": "The official relaunch: Rosenman Industries",
+    "summary": "daverosenman.com relaunches as the home of Rosenman Industries, with a new navbar, a Shop section linking to my eBay store, and an official Instagram.",
+    "link": "index.html#shop"
+  },
+  {
+    "date": "2026-12-02",
+    "tag": "Software",
+    "title": "orbitr: The Anime, Episode 2",
+    "summary": "The second episode of the orbitr anime series, an animated introduction to orbital mechanics.",
+    "link": "orbitr-anime-2.html"
+  },
+  {
+    "date": "2026-12-02",
+    "tag": "Site",
+    "title": "Resume page",
+    "summary": "My full resume now has its own page on the site.",
+    "link": "cv.html"
+  },
+  {
+    "date": "2026-12-01",
+    "tag": "Software",
+    "title": "orbitr: The Anime, Episode 1",
+    "summary": "orbitr meets anime: the first episode of an animated introduction to N-body orbital simulation.",
+    "link": "orbitr-anime.html"
+  },
+  {
+    "date": "2026-11-27",
+    "tag": "Physics",
+    "title": "Absurd Physics: Sixty-One Yards at the Linc",
+    "summary": "How far could Jake Elliott kick a field goal with perfect wind and launch angle? About 80 yards.",
+    "link": "index.html#physics"
+  },
+  {
+    "date": "2026-11-23",
+    "tag": "Software",
+    "title": "pyorbiter: orbitr for Python",
+    "summary": "pyorbiter brings the orbitr N-body simulator to Python.",
+    "link": "https://pyorbiter.com/"
+  },
+  {
+    "date": "2026-11-21",
+    "tag": "Site",
+    "title": "Kerry & Me",
+    "summary": "A page for my wife Kerry, the brilliant mind who motivates everything I build.",
+    "link": "family.html"
+  },
+  {
+    "date": "2026-11-21",
+    "tag": "Chemistry",
+    "title": "One Sulfur Atom, Two Drugs",
+    "summary": "A paper on the chemistry of modafinil and armodafinil, and how one stereocenter changes how long a drug lasts.",
+    "link": "https://doi.org/10.6084/m9.figshare.35083744"
+  },
+  {
+    "date": "2026-11-21",
+    "tag": "Books",
+    "title": "Orbital Mechanics with R: free PDF",
+    "summary": "The full book is now a free direct download from daverosenman.com.",
+    "link": "orbital-mechanics-with-r.pdf"
+  },
+  {
+    "date": "2026-10-17",
+    "tag": "Software",
+    "title": "orbitr and Orbital Mechanics with R",
+    "summary": "My tidy N-body physics engine for R and its companion book arrive on the site.",
+    "link": "index.html#books"
+  },
+  {
+    "date": "2026-07-17",
+    "tag": "Geophysics",
+    "title": "New Geophysics section",
+    "summary": "Articles on radioactive decay, dating Moon rocks, and radiocarbon dating.",
+    "link": "index.html#geophysics"
+  },
+  {
+    "date": "2026-07-03",
+    "tag": "Physics",
+    "title": "Absurd Physics: The Many Lives of Lithium",
+    "summary": "How one element with three protons can be a fiery metal, a calm ion, a medication and a battery.",
+    "link": "index.html#physics"
+  },
+  {
+    "date": "2026-07-03",
+    "tag": "Mathematics",
+    "title": "A Deep Dive into the Dot Product",
+    "summary": "The simple formula that quietly underpins geometry, physics and machine learning.",
+    "link": "index.html#mathematics"
+  },
+  {
+    "date": "2026-06-20",
+    "tag": "Site",
+    "title": "daverosenman.com goes live",
+    "summary": "The first version of the site launches.",
+    "link": "index.html"
+  }
+]

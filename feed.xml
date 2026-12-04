@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rosenman Industries News</title>
+    <link>https://daverosenman.com/news.html</link>
+    <atom:link href="https://daverosenman.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Everything new on daverosenman.com: software, science writing, books and athletics.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 04 Dec 2026 00:59:11 +0000</lastBuildDate>
+    <item>
+      <title>Business inquiries: book me to speak</title>
+      <link>https://daverosenman.com/inquiries.html</link>
+      <guid isPermaLink="false">2026-12-03:Business inquiries: book me to speak</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>A new inquiries page for speaking requests on computational physics, plus workshops, consulting, collaborations and media.</description>
+    </item>
+    <item>
+      <title>New Athletics page</title>
+      <link>https://daverosenman.com/athletics.html</link>
+      <guid isPermaLink="false">2026-12-03:New Athletics page</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Athletics</category>
+      <description>Workouts, drills and highlights from my YouTube channel, newest first, all playable right on the site.</description>
+    </item>
+    <item>
+      <title>The official relaunch: Rosenman Industries</title>
+      <link>https://daverosenman.com/index.html#shop</link>
+      <guid isPermaLink="false">2026-12-03:The official relaunch: Rosenman Industries</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>daverosenman.com relaunches as the home of Rosenman Industries, with a new navbar, a Shop section linking to my eBay store, and an official Instagram.</description>
+    </item>
+    <item>
+      <title>orbitr: The Anime, Episode 2</title>
+      <link>https://daverosenman.com/orbitr-anime-2.html</link>
+      <guid isPermaLink="false">2026-12-02:orbitr: The Anime, Episode 2</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Software</category>
+      <description>The second episode of the orbitr anime series, an animated introduction to orbital mechanics.</description>
+    </item>
+    <item>
+      <title>Resume page</title>
+      <link>https://daverosenman.com/cv.html</link>
+      <guid isPermaLink="false">2026-12-02:Resume page</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>My full resume now has its own page on the site.</description>
+    </item>
+    <item>
+      <title>orbitr: The Anime, Episode 1</title>
+      <link>https://daverosenman.com/orbitr-anime.html</link>
+      <guid isPermaLink="false">2026-12-01:orbitr: The Anime, Episode 1</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Software</category>
+      <description>orbitr meets anime: the first episode of an animated introduction to N-body orbital simulation.</description>
+    </item>
+    <item>
+      <title>Absurd Physics: Sixty-One Yards at the Linc</title>
+      <link>https://daverosenman.com/index.html#physics</link>
+      <guid isPermaLink="false">2026-11-27:Absurd Physics: Sixty-One Yards at the Linc</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Physics</category>
+      <description>How far could Jake Elliott kick a field goal with perfect wind and launch angle? About 80 yards.</description>
+    </item>
+    <item>
+      <title>pyorbiter: orbitr for Python</title>
+      <link>https://pyorbiter.com/</link>
+      <guid isPermaLink="false">2026-11-23:pyorbiter: orbitr for Python</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Software</category>
+      <description>pyorbiter brings the orbitr N-body simulator to Python.</description>
+    </item>
+    <item>
+      <title>Kerry &amp; Me</title>
+      <link>https://daverosenman.com/family.html</link>
+      <guid isPermaLink="false">2026-11-21:Kerry &amp; Me</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>A page for my wife Kerry, the brilliant mind who motivates everything I build.</description>
+    </item>
+    <item>
+      <title>One Sulfur Atom, Two Drugs</title>
+      <link>https://doi.org/10.6084/m9.figshare.35083744</link>
+      <guid isPermaLink="false">2026-11-21:One Sulfur Atom, Two Drugs</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Chemistry</category>
+      <description>A paper on the chemistry of modafinil and armodafinil, and how one stereocenter changes how long a drug lasts.</description>
+    </item>
+    <item>
+      <title>Orbital Mechanics with R: free PDF</title>
+      <link>https://daverosenman.com/orbital-mechanics-with-r.pdf</link>
+      <guid isPermaLink="false">2026-11-21:Orbital Mechanics with R: free PDF</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Books</category>
+      <description>The full book is now a free direct download from daverosenman.com.</description>
+    </item>
+    <item>
+      <title>orbitr and Orbital Mechanics with R</title>
+      <link>https://daverosenman.com/index.html#books</link>
+      <guid isPermaLink="false">2026-10-17:orbitr and Orbital Mechanics with R</guid>
+      <pubDate>Sat, 17 Oct 2026 00:00:00 +0000</pubDate>
+      <category>Software</category>
+      <description>My tidy N-body physics engine for R and its companion book arrive on the site.</description>
+    </item>
+    <item>
+      <title>New Geophysics section</title>
+      <link>https://daverosenman.com/index.html#geophysics</link>
+      <guid isPermaLink="false">2026-07-17:New Geophysics section</guid>
+      <pubDate>Fri, 17 Jul 2026 00:00:00 +0000</pubDate>
+      <category>Geophysics</category>
+      <description>Articles on radioactive decay, dating Moon rocks, and radiocarbon dating.</description>
+    </item>
+    <item>
+      <title>Absurd Physics: The Many Lives of Lithium</title>
+      <link>https://daverosenman.com/index.html#physics</link>
+      <guid isPermaLink="false">2026-07-03:Absurd Physics: The Many Lives of Lithium</guid>
+      <pubDate>Fri, 03 Jul 2026 00:00:00 +0000</pubDate>
+      <category>Physics</category>
+      <description>How one element with three protons can be a fiery metal, a calm ion, a medication and a battery.</description>
+    </item>
+    <item>
+      <title>A Deep Dive into the Dot Product</title>
+      <link>https://daverosenman.com/index.html#mathematics</link>
+      <guid isPermaLink="false">2026-07-03:A Deep Dive into the Dot Product</guid>
+      <pubDate>Fri, 03 Jul 2026 00:00:00 +0000</pubDate>
+      <category>Mathematics</category>
+      <description>The simple formula that quietly underpins geometry, physics and machine learning.</description>
+    </item>
+    <item>
+      <title>daverosenman.com goes live</title>
+      <link>https://daverosenman.com/index.html</link>
+      <guid isPermaLink="false">2026-06-20:daverosenman.com goes live</guid>
+      <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>The first version of the site launches.</description>
+    </item>
+  </channel>
+</rss>
