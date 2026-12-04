@@ -1044,3 +1044,6 @@ a.nav-name {
 /* PODCAST */
 .podcast-embed { max-width: 760px; margin: 0 auto; text-align: center; }
 .podcast-embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; margin-top: 1.25rem; }
+.kerry-music { margin-bottom: 2.5rem; }
+.kerry-music h2 { margin-bottom: 0.5rem; }
+.kerry-copyright { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; }

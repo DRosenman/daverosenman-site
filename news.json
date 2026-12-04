@@ -2,6 +2,13 @@
   {
     "date": "2026-12-04",
     "tag": "Site",
+    "title": "Kerry's album: Aardvark Noises",
+    "summary": "Kerry's 2017 album Aardvark Noises now plays on the Kerry & Me page, with links to Spotify, Apple Music and Amazon Music.",
+    "link": "family.html"
+  },
+  {
+    "date": "2026-12-04",
+    "tag": "Site",
     "title": "The Dave Rosenman Podcast",
     "summary": "My podcast is now on the site: listen to every episode in a Spotify player on the home page, starting with the intro episode.",
     "link": "index.html#podcast"
