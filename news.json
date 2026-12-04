@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-12-04",
+    "tag": "Site",
+    "title": "A full scientific CV",
+    "summary": "The resume page is now an exhaustive CV: research interests, scientific software, every article and preprint, professional coverage, and speaking topics.",
+    "link": "cv.html"
+  },
+  {
+    "date": "2026-12-04",
     "tag": "Athletics",
     "title": "Box scores from my senior basketball season",
     "summary": "Four newspaper box scores from my senior year at Calvary Christian, with the story behind each game.",

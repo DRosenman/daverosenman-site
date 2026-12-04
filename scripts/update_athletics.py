@@ -52,12 +52,12 @@ def existing_videos():
 def navbar():
     src = NAV_SOURCE.read_text(encoding="utf-8")
     nav = re.search(r'  <nav class="site-nav".*?</nav>', src, re.S).group(0)
-    # Add an Athletics entry before Resume, if the source navbar lacks one
+    # Add an Athletics entry before CV, if the source navbar lacks one
     if 'href="athletics.html"' not in nav:
         nav = nav.replace(
-            '        <li><a class="nav-link" href="cv.html">Resume</a></li>',
+            '        <li><a class="nav-link" href="cv.html">CV</a></li>',
             '        <li><a class="nav-link" href="athletics.html">Athletics</a></li>\n'
-            '        <li><a class="nav-link" href="cv.html">Resume</a></li>')
+            '        <li><a class="nav-link" href="cv.html">CV</a></li>')
     return nav
 
 

@@ -6,7 +6,23 @@
     <atom:link href="https://daverosenman.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Everything new on daverosenman.com: software, science writing, books and athletics.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 01:38:28 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>A full scientific CV</title>
+      <link>https://daverosenman.com/cv.html</link>
+      <guid isPermaLink="false">2026-12-04:A full scientific CV</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>The resume page is now an exhaustive CV: research interests, scientific software, every article and preprint, professional coverage, and speaking topics.</description>
+    </item>
+    <item>
+      <title>Box scores from my senior basketball season</title>
+      <link>https://daverosenman.com/boxscores.html</link>
+      <guid isPermaLink="false">2026-12-04:Box scores from my senior basketball season</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Athletics</category>
+      <description>Four newspaper box scores from my senior year at Calvary Christian, with the story behind each game.</description>
+    </item>
     <item>
       <title>New Games section: Pong vs. the Computer (2017)</title>
       <link>https://daverosenman.com/pong.html</link>

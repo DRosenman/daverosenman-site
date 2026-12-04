@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume | Dave Rosenman</title>
-  <meta name="description" content="Resume of Dave Rosenman: computational physicist and data analytics engineer." />
+  <title>CV | Dave Rosenman</title>
+  <meta name="description" content="Curriculum vitae of Dave Rosenman: computational physicist and data analytics engineer." />
   <link rel="stylesheet" href="styles.css" />
   <script src="nav.js" defer></script>
 </head>
@@ -31,7 +31,7 @@
         </li>
         <li><a class="nav-link" href="index.html#shop">Shop</a></li>
         <li><a class="nav-link" href="athletics.html">Athletics</a></li>
-        <li><a class="nav-link" href="cv.html">Resume</a></li>
+        <li><a class="nav-link" href="cv.html">CV</a></li>
         <li><a class="nav-link" href="inquiries.html">Inquiries</a></li>
         <li><a class="nav-link" href="family.html">Kerry &amp; Me</a></li>
         <li><a class="nav-link" href="index.html#games">Games</a></li>
@@ -80,9 +80,34 @@
       </header>
 
       <h2>Summary</h2>
-      <p>Data analytics engineer in healthcare and environmental science who turns fragmented, manual workflows into automated pipelines and applications. Author of the orbitr and pyorbiter N-body simulators and of the free book <em>Orbital Mechanics with R</em>.</p>
+      <p>Data analytics engineer in healthcare and environmental science who turns fragmented, manual workflows into automated pipelines and applications. Author of the orbitr and pyorbiter N-body simulators and of the free book <em>Orbital Mechanics with R</em>, which derives the physics and then checks it against simulations the reader can run.</p>
 
-      <h2>Experience</h2>
+      <h2>Research and Technical Interests</h2>
+      <ul class="resume-bullets">
+        <li><strong>Computational physics:</strong> N-body gravitational simulation, orbital mechanics, the three-body problem, chaotic systems.</li>
+        <li><strong>Numerical methods:</strong> symplectic integration (Velocity Verlet), comparison with Euler's method, numerical verification of analytic results.</li>
+        <li><strong>Scientific software:</strong> package design for R and Python, compiled C++ engines via Rcpp, documentation and reproducible examples.</li>
+        <li><strong>Data engineering:</strong> SQL Server database design, automated pipelines, analytical web applications.</li>
+        <li><strong>Science communication:</strong> expository writing in physics, mathematics, chemistry, geophysics and web security.</li>
+      </ul>
+
+      <h2>Education</h2>
+      <ul class="cv-list">
+        <li>
+          <div><strong>Master of Science, Computer Science (AI specialization)</strong><span>Georgia Institute of Technology</span></div>
+          <span class="cv-when">In progress</span>
+        </li>
+        <li>
+          <div><strong>Bachelor of Science, Physics</strong><span>The College of New Jersey</span></div>
+          <span class="cv-when">Class of 2017</span>
+        </li>
+        <li>
+          <div><strong>Bachelor of Arts, Political Science</strong><span>Temple University</span></div>
+          <span class="cv-when">Class of 2011</span>
+        </li>
+      </ul>
+
+      <h2>Professional Experience</h2>
       <ul class="cv-list">
         <li>
           <div><strong>Infrastructure and Operations (I&amp;O) Engineer</strong><span>Optum</span></div>
@@ -110,55 +135,115 @@
           </ul>
         </li>
         <li>
-          <div><strong>Data Engineer</strong><span>NJ Department of Environmental Protection · Trenton, NJ</span></div>
+          <div><strong>Data Engineer</strong><span>NJ Department of Environmental Protection, Division of Water Monitoring &amp; Standards · Trenton, NJ</span></div>
           <span class="cv-when">Sep 2017 – May 2019</span>
           <ul>
             <li>Designed R Shiny applications to manage, analyze, and visualize environmental datasets containing tens of millions of measurements.</li>
             <li>Built an automated reporting system for the biennial statewide surface water integrated report, reducing manual effort and improving accuracy and consistency.</li>
-            <li>Led full-stack development of a Shiny application for the Upper Passaic River analysis, with automated data ingestion and interactive visualizations to identify nitrate impairment sources.</li>
+            <li>Led full-stack development of a Shiny application for the Upper Passaic River analysis, with automated data ingestion and interactive visualizations to identify nitrate impairment sources. The application combined live data from the Water Quality Portal, US EPA WASP model output and NJDEP discrete and continuous monitoring data, and supported the Department's 2018 Passaic River nitrate study.</li>
             <li>Developed an internal Python package to automate generation of TMDL (Total Maximum Daily Load) public web pages.</li>
           </ul>
         </li>
       </ul>
 
-      <h2>Education</h2>
-      <ul class="cv-list">
-        <li>
-          <div><strong>Master of Science, Computer Science (AI specialization)</strong><span>Georgia Institute of Technology</span></div>
-          <span class="cv-when">In progress</span>
-        </li>
-        <li>
-          <div><strong>Bachelor of Science, Physics</strong><span>The College of New Jersey</span></div>
-          <span class="cv-when">Class of 2017</span>
-        </li>
-        <li>
-          <div><strong>Bachelor of Arts, Political Science</strong><span>Temple University</span></div>
-          <span class="cv-when">Class of 2011</span>
-        </li>
+      <h2>Scientific Software</h2>
+      <ul class="resume-bullets">
+        <li><strong><a href="https://orbit-r.com/" target="_blank">orbitr</a></strong> (R, C++; published on CRAN). A lightweight N-body gravitational simulator: planetary orbits, binary star systems and chaotic three-body problems in a few lines of pipe-friendly code. Compiled C++ engine via Rcpp with a pure-R fallback.</li>
+        <li><strong><a href="https://pyorbiter.com/" target="_blank">pyorbiter</a></strong> (Python). The Python sibling of orbitr. Systems are built with chained method calls and returned as pandas or Polars DataFrames, with matplotlib plots and interactive 3D plotly figures.</li>
+        <li><strong><a href="https://drosenman.github.io/chemhelper/" target="_blank">chemhelper</a></strong> (Python). Solves general chemistry problems (molar mass, percent composition, mole and molarity conversions, the ideal gas law) and prints the step-by-step solution. First written in college to support chemistry tutoring.</li>
+        <li><strong><a href="https://drosenman.github.io/sqlserverconnect/" target="_blank">sqlserverconnect</a></strong> (R). A minimal interface for connecting to Microsoft SQL Server.</li>
+        <li><strong><a href="https://github.com/drosenman/polars_mssql" target="_blank">polars_mssql</a></strong> (Python). Imports and exports tables between Polars and Microsoft SQL Server.</li>
       </ul>
 
-      <h2>Skills</h2>
+      <h2>Books</h2>
       <ul class="resume-bullets">
-        <li><strong>Languages:</strong> R, Python, C++ (Rcpp), SQL</li>
-        <li><strong>Data:</strong> Microsoft SQL Server, dplyr, pandas, Polars, automated data pipelines</li>
-        <li><strong>Applications and visualization:</strong> Shiny, ggplot2, matplotlib, plotly</li>
+        <li>Rosenman, D. <a href="https://book.orbit-r.com/" target="_blank"><em>Orbital Mechanics with R: Simulating Planets, Binary Stars, Chaotic Systems, and the N-Body Problem with orbitr</em></a>. Free to read online and as a <a href="orbital-mechanics-with-r.pdf">full PDF</a>. Covers where the numerical and physical methods come from, such as Velocity Verlet, alongside the code that runs them; includes a worked treatment of the Kepler-16 circumbinary system (Chapter 9).</li>
+      </ul>
+
+      <h2>Preprints</h2>
+      <ul class="resume-bullets">
+        <li>Rosenman, D. <a href="https://osf.io/preprints/edarxiv/ycjx3_v1" target="_blank">orbitr: A Tidy N-Body Engine for R, from Kepler Orbits to the Three-Body Problem</a>. EdArXiv. Not peer-reviewed. Describes the package design and applies the same workflow to the figure-eight three-body choreography, Lagrange points, the precession of the Moon's orbit, and chaos in a Jupiter-crossing orbit.</li>
+      </ul>
+
+      <h2>Articles and Expository Papers</h2>
+      <p>Self-published and not peer-reviewed unless stated otherwise.</p>
+
+      <h3>Physics: the <em>Absurd Physics</em> series</h3>
+      <ul class="resume-bullets">
+        <li><a href="https://doi.org/10.6084/m9.figshare.35144908" target="_blank">Sixty-One Yards at the Linc</a>. Projectile motion with air drag applied to a long field goal: why the best launch angle is about 42° rather than 45°, and how crosswinds affect long kicks.</li>
+        <li><a href="https://figshare.com/articles/online_resource/Absurd_Physics_The_Many_Lives_of_Lithium/32897063?file=66301088" target="_blank">The Many Lives of Lithium</a>. How a single loosely held electron explains lithium as a reactive metal, an ion, a medication and a battery material.</li>
+        <li><a href="https://figshare.com/articles/online_resource/Absurd_Physics_What_Gravity_Would_Be_Like_on_an_Infinite_Flat_World/32667084" target="_blank">Gravity on an Infinite Flat World</a>. Symmetry arguments and a Newtonian derivation showing that gravity above an infinite slab is constant with altitude.</li>
+        <li><a href="https://figshare.com/articles/online_resource/Absurd_Physics_What_Would_an_Atmosphere_Be_Like_on_a_World_with_Constant_Gravity_/32667090?file=65527080" target="_blank">An Atmosphere with Constant Gravity</a>. Hydrostatic equilibrium and the ideal gas law give an atmosphere that thins exponentially without ending.</li>
+        <li><a href="https://figshare.com/articles/online_resource/Absurd_Physics_What_Happens_When_You_Put_the_Internet_in_a_Microwave_/32667096?file=65527095" target="_blank">What Happens When You Put the Internet in a Microwave?</a> Wi-Fi speed tests at 2.4 GHz and 5 GHz connected to shielding, waveguide cutoff, evanescent decay and attenuation.</li>
+        <li><a href="https://figshare.com/articles/online_resource/Absurd_Physics_How_Does_the_Internet_Get_in_Your_House/32678418?file=65562720" target="_blank">How Does the Internet Get in Your House?</a> From Wi-Fi radio waves to buried cable: fiber versus coaxial, and total internal reflection in glass.</li>
+      </ul>
+
+      <h3>Mathematics</h3>
+      <ul class="resume-bullets">
+        <li><a href="https://figshare.com/articles/online_resource/A_Deep_Dive_into_the_Dot_Product/32748333?file=65723994" target="_blank">A Deep Dive into the Dot Product</a>. Connects the algebraic and geometric definitions and explains the dot product as projection and alignment.</li>
+        <li><a href="https://figshare.com/articles/online_resource/Informal_Derivation_of_Euler_s_Identity/32746095" target="_blank">Informal Derivation of Euler's Identity</a>. From the Taylor series of the exponential, sine and cosine functions.</li>
+      </ul>
+
+      <h3>Chemistry</h3>
+      <ul class="resume-bullets">
+        <li><a href="https://doi.org/10.6084/m9.figshare.35083744" target="_blank">One Sulfur Atom, Two Drugs: The Chemistry of Modafinil and Armodafinil</a>. Why a sulfoxide sulfur can be a stereocenter, why its mirror-image forms do not interconvert at body temperature, and how that produces a threefold difference in how long each form survives in the body.</li>
+      </ul>
+
+      <h3>Geophysics</h3>
+      <ul class="resume-bullets">
+        <li><a href="https://figshare.com/articles/online_resource/Radioactive_Decay_And_Isochron_Dating_of_Moon_Rocks/32746077" target="_blank">Radioactive Decay and Isochron Dating of Moon Rocks</a>. The physics of radioactive decay and its use in dating lunar samples.</li>
+        <li><a href="https://doi.org/10.6084/m9.figshare.33011591" target="_blank">Radiocarbon Dating</a>. How carbon-14 decay dates once-living material, and what sets the method's range and limits.</li>
+      </ul>
+
+      <h3>Computing and web security</h3>
+      <ul class="resume-bullets">
+        <li><a href="publications/http-vs-https.pdf">One Letter: Why the Difference Between HTTP and HTTPS Matters</a> (December 2026). Secrecy, integrity and identity; key agreement in public; certificates; and what the padlock does not mean.</li>
+        <li><a href="publications/iframes-a-window-in-the-wall.pdf">A Window in the Wall: How Iframes Work and How They Get Companies Hacked</a> (December 2026). The same-origin policy and five ways around it (clickjacking, injected frames, careless messaging, hostile third parties, fake payment forms), each with its defense.</li>
+      </ul>
+
+      <h3>Scientific practice</h3>
+      <ul class="resume-bullets">
+        <li><a href="publications/how-to-spot-a-physics-fraud.pdf">All Hat, No Lagrangian: How to Spot a Physics Fraud. A Field Guide and an Opinion, with Eric Weinstein's Geometric Unity as the Worked Example</a> (December 2026). Nine warning signs about conduct and evidence, applied to a public record. An opinion piece.</li>
+      </ul>
+
+      <h2>Professional Coverage</h2>
+      <ul class="resume-bullets">
+        <li>“Another Useful Application Developed Using R.” <a href="publications/rosenman-2018-national-water-monitoring-news.pdf"><em>National Water Monitoring News</em></a>, National Water Quality Monitoring Council, Fall 2018, p. 9. Describes the NJDEP water quality dashboard built in R, which integrates precipitation, water quality, permitted discharger and flow data with WASP model output; lists David Rosenman as a project contact.</li>
+      </ul>
+
+      <h2>Web Applications and Interactive Work</h2>
+      <ul class="resume-bullets">
+        <li><strong><a href="https://daverosenman.shinyapps.io/orbitr/" target="_blank">orbitr Simulator</a>.</strong> Shiny app for building a system of bodies and watching the orbits unfold, with no R installation required.</li>
+        <li><strong><a href="https://daverosenman.shinyapps.io/passaic_nitrate_app/" target="_blank">Passaic Nitrate App</a>.</strong> Shiny app built at NJDEP to compare nitrate concentrations across stations, seasons and flow conditions in the non-tidal Passaic River basin.</li>
+        <li><strong>orbitr: The Anime</strong> (<a href="orbitr-anime.html">Episode 1, “Four Lines to an Orbit”</a>; <a href="orbitr-anime-2.html">Episode 2, “A Planet with Two Suns”</a>). Animated shorts in which every orbit is integrated live in the browser, in SI units, with Velocity Verlet. Made with an AI assistant; the package, physics and book behind them are my own work.</li>
+        <li><strong><a href="pong.html">Pong vs. the Computer</a></strong> (2017). Browser game in JavaScript with p5.js and p5.play, with a hand-written computer opponent, scoring and automatic restarts. <a href="https://github.com/DRosenman/pong" target="_blank">Source</a>.</li>
+      </ul>
+
+      <h2>Teaching, Speaking and Consulting</h2>
+      <ul class="resume-bullets">
+        <li><strong>Teaching:</strong> chemistry tutor in college; author of a free textbook and open teaching software for orbital mechanics.</li>
+        <li><strong>Speaking topics:</strong> computational physics; orbital mechanics and N-body simulation; scientific computing in R and Python; numerical methods (Verlet, integrators, chaos); data engineering and analytics; open source software development; physics education and outreach.</li>
+        <li><strong>Formats:</strong> keynotes, talks and lectures, panels, guest class lectures, podcasts and workshops.</li>
+        <li><strong>Consulting areas:</strong> data engineering and pipelines, scientific simulation, analytics and dashboards (Shiny, Python), databases and SQL Server.</li>
+        <li><a href="inquiries.html">Send an inquiry →</a></li>
+      </ul>
+
+      <h2>Technical Skills</h2>
+      <ul class="resume-bullets">
+        <li><strong>Languages:</strong> R, Python, C++ (Rcpp), SQL, JavaScript</li>
+        <li><strong>Data:</strong> Microsoft SQL Server (stored procedures, views, audit trails), SSIS, dplyr, pandas, Polars, automated data pipelines</li>
+        <li><strong>Applications and reporting:</strong> Shiny, Power BI, SSRS, ggplot2, matplotlib, plotly</li>
         <li><strong>Scientific computing:</strong> N-body simulation, numerical integration, package development and documentation</li>
+        <li><strong>Writing and publishing:</strong> LaTeX, CRAN package release, figshare and EdArXiv</li>
       </ul>
 
-      <h2>Open Source Software</h2>
-      <ul class="resume-bullets">
-        <li><strong><a href="https://orbit-r.com/" target="_blank">orbitr</a>:</strong> N-body gravitational simulator for R with a compiled C++ engine, published on CRAN.</li>
-        <li><strong><a href="https://pyorbiter.com/" target="_blank">pyorbiter</a>:</strong> the Python sibling of orbitr, returning pandas or Polars DataFrames.</li>
-        <li><strong><a href="https://drosenman.github.io/sqlserverconnect/" target="_blank">sqlserverconnect</a>:</strong> R interface for connecting to Microsoft SQL Server.</li>
-        <li><strong><a href="https://github.com/drosenman/polars_mssql" target="_blank">polars_mssql</a>:</strong> Python package for moving tables between Polars and Microsoft SQL Server.</li>
-        <li><strong><a href="https://drosenman.github.io/chemhelper/" target="_blank">chemhelper</a>:</strong> Python package that solves general chemistry problems step by step.</li>
-      </ul>
+      <h2>Statement on AI Use</h2>
+      <p>I use AI as a tool, say plainly which work is AI-assisted and which is not, and answer for everything published under my name. <a href="ai.html">Read the full statement →</a></p>
 
-      <h2>Publications</h2>
+      <h2>Other Activities</h2>
       <ul class="resume-bullets">
-        <li><a href="https://book.orbit-r.com/" target="_blank"><em>Orbital Mechanics with R</em></a>: a free book on simulating planets, binary stars, chaotic systems, and the N-body problem with orbitr.</li>
-        <li><a href="https://osf.io/preprints/edarxiv/ycjx3_v1" target="_blank">orbitr: A Tidy N-Body Engine for R, from Kepler Orbits to the Three-Body Problem</a>: preprint on EdArXiv, not peer-reviewed.</li>
-        <li>Articles in <a href="index.html#physics">physics</a>, <a href="index.html#mathematics">mathematics</a>, <a href="index.html#chemistry">chemistry</a>, and <a href="index.html#geophysics">geophysics</a>, including the <em>Absurd Physics</em> series.</li>
+        <li><strong>Rosenman Industries:</strong> owner of a small business selling on <a href="https://www.ebay.com/usr/RosenmanIndustries" target="_blank">eBay</a>.</li>
+        <li><strong>Athletics:</strong> high school basketball at Calvary Christian (Bicentennial League), with <a href="boxscores.html">newspaper box scores</a> from senior year; basketball, baseball, speed work and training videos on <a href="athletics.html">the Athletics page</a>.</li>
       </ul>
     </div>
   </section>

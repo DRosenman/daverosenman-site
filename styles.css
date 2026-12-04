@@ -1038,3 +1038,5 @@ a.nav-name {
 .linescore th:first-child { text-align: left; font-weight: 600; }
 .linescore thead th { color: var(--muted); font-weight: 500; }
 .linescore .total { font-weight: 700; }
+
+.resume h3 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
