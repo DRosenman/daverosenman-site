@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\title{A Window in the Wall:\\[0.2em] How Iframes Work and How They Get Companies Hacked}
+\author{Dave Rosenman}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An iframe is a web page inside a web page. It is how a small shop takes card payments, how a news site shows a video, and how an ad network puts an ad on a million pages at once. It is also one of the oldest ways to attack a company through its own website. This article explains what an iframe is, the rule that keeps the two pages apart (the same-origin policy), and the five main ways that rule is worked around: clickjacking, injected frames, careless messaging, hostile third parties, and fake payment forms. Each attack comes with the defense that stops it. The aim is to help the people who build and run websites, so the attacks are described at the level of how and why, with no working exploit code.
+\end{abstract}
+
+\section{What an iframe is}
+
+Here is the whole thing:
+
+\begin{verbatim}
+    <iframe src="https://example.com/map.html"></iframe>
+\end{verbatim}
+
+That one line tells the browser to cut a rectangle out of the current page and load a second, complete web page inside it. The second page has its own HTML, its own scripts, its own cookies and its own address. The name is short for \emph{inline frame}. The HTML standard calls the outer page the \emph{parent} and the inner one a \emph{child navigable} \cite{html}.
+
+Think of it as a window in a wall. You are standing in one building (the page you visited) and looking through the window into another (the framed page). The glass is the important part. You can see through it, but you should not be able to reach through it.
+
+Iframes are everywhere because they solve a real problem: how to put somebody else's working software on your page without copying it. A YouTube embed is an iframe. So is a Google Map, a ``Sign in with'' button, a support chat bubble, most display ads, and the card-number box on a great many checkout pages.
+
+\section{The glass: the same-origin policy}
+
+The rule that makes the glass solid is the \emph{same-origin policy}. An \emph{origin} is three things taken together \cite{rfc6454}:
+\[
+\text{origin} = (\text{scheme},\ \text{host},\ \text{port}).
+\]
+So \url{https://shop.example.com} and \url{https://pay.example.net} are different origins. So are \url{http://example.com} and \url{https://example.com}, because the scheme differs.
+
+The policy says a script running in one origin cannot read or change a document from another origin. If my page frames your bank, my JavaScript cannot read your balance out of the frame, cannot read what you type into it, and cannot press its buttons. All it can do is decide where the frame sits, how big it is, and how it is styled from the outside.
+
+That last sentence is where the trouble starts. The parent cannot see into the frame, but it has full control of the frame's \emph{presentation}. And the user cannot always tell where one page ends and the other begins.
+
+There are two official holes in the glass, both useful and both dangerous:
+
+\begin{itemize}[leftmargin=*,itemsep=0.3em]
+\item \textbf{\texttt{postMessage}.} A page and its frame can pass messages to each other on purpose, even across origins. Each message arrives stamped with the origin of the sender. It is up to the receiver to look at the stamp.
+\item \textbf{Navigation.} By default a framed page is allowed to navigate the top-level window, that is, to send the whole tab somewhere else.
+\end{itemize}
+
+\section{Five ways through}
+
+\subsection{Clickjacking: the frame you cannot see}
+
+The attacker builds a page with something tempting on it: a game, a prize, a ``play video'' button. On top of it they place an iframe containing the real site they want to attack, and they use ordinary CSS to make that frame fully transparent. The victim sees the bait. The browser sees the frame on top. When the victim clicks ``play,'' the click lands on whatever button of the real site was lined up underneath the cursor.
+
+If the victim is logged in to the real site, the frame loads with their session, so the click is a real, authenticated action: change a setting, grant a permission, confirm a transfer, delete a repository. The same-origin policy is never broken. The attacker never reads anything. They only borrow one click.
+
+The name was coined by Jeremiah Grossman and Robert Hansen in 2008. The following February a ``Don't Click'' link spread across Twitter by exactly this method, each click posting the link again from the victim's account, and in 2010 the same trick applied to Facebook's Like button got its own name, ``likejacking.'' The stakes rise with the power of the button. For a company the valuable targets are internal ones: an admin console with a one-click ``add user'' or ``disable two-factor'' control is worth far more than a Like.
+
+Early sites tried to defend themselves with ``frame-busting'' JavaScript that checked whether the page was on top and broke out if not. A 2010 Stanford study looked at the frame-busting code on the Alexa Top 500 sites and found a way around every one \cite{busting}. The fix had to come from the browser.
+
+\textbf{Defense.} The site being framed tells the browser who may frame it, in a response header. The modern form is a Content Security Policy directive \cite{csp}; the older one is \texttt{X-Frame-Options} \cite{rfc7034}. Send both:
+
+\begin{verbatim}
+    Content-Security-Policy: frame-ancestors 'none'
+    X-Frame-Options: DENY
+\end{verbatim}
+
+Use \texttt{frame-ancestors 'self'} (and \texttt{SAMEORIGIN}) if the site frames its own pages, or list the specific origins that are allowed. A second layer is the \texttt{SameSite} cookie attribute. A session cookie marked \texttt{SameSite=Lax} or \texttt{Strict} is not sent when the site is loaded inside a frame on another site, so the framed page comes up logged out and there is nothing worth clicking \cite{owasp}.
+
+\subsection{Injected frames: when the attacker can write to your page}
+
+Every page that shows text supplied by someone else has to make sure that text cannot become HTML. When that fails, the bug is called HTML injection or cross-site scripting. An attacker who can get one \texttt{<iframe>} tag into a page that other people view has put their own page inside your site, under your address bar and your padlock.
+
+There are two classic uses. The first is the drive-by. In 2008 automated SQL injection attacks wrote hidden, zero-sized iframes into hundreds of thousands of pages on legitimate sites, many of them belonging to companies and governments. Visitors saw nothing unusual. Their browsers quietly loaded the hidden frame, which pointed at a server that tried a list of browser and plugin exploits. The company's site became the delivery truck for malware aimed at its own customers.
+
+The second is the fake login. The injected frame is sized to cover the page and shows a copy of the site's own sign-in form: ``Your session has expired.'' The address bar still shows the real site, because it \emph{is} the real site. Password managers and careful users both look at the address bar, and both are fooled.
+
+\textbf{Defense.} Encode output so user text is never treated as markup, use parameterized database queries, and add a Content Security Policy that limits what the page may load at all:
+
+\begin{verbatim}
+    Content-Security-Policy: frame-src 'self' https://www.youtube.com
+\end{verbatim}
+
+With that header, an injected frame pointing anywhere else simply does not load. \texttt{frame-src} controls what \emph{your page} may frame. \texttt{frame-ancestors} controls who may frame \emph{you}. A site needs both.
+
+\subsection{Careless messaging: the unchecked stamp}
+
+Modern web applications are often built from frames that talk to each other with \texttt{postMessage}: a login widget tells the parent ``here is the token,'' a payment frame says ``the card was accepted.'' Every message carries the sender's origin. The mistake is not reading it.
+
+It fails in two directions. A page that \emph{receives} messages without checking where they came from can be framed, or opened in a new window, by an attacker's page and fed forged messages: ``login succeeded,'' ``set the redirect address to this.'' If the handler writes the message into the page, it becomes cross-site scripting. A page that \emph{sends} a secret with the target origin set to the wildcard \texttt{"*"} hands that secret to whoever happens to be on the other side of the glass. Bugs of both kinds have been found, repeatedly, in the single sign-on flows of very large companies, and the usual result is account takeover.
+
+\textbf{Defense.} Check the stamp on the way in, and address the envelope on the way out:
+
+\begin{verbatim}
+    window.addEventListener("message", function (event) {
+      if (event.origin !== "https://pay.example.net") return;
+      // only now look at event.data, and still treat it as untrusted
+    });
+
+    frame.contentWindow.postMessage(data, "https://pay.example.net");
+\end{verbatim}
+
+Compare origins exactly. Checks that ask whether the origin \emph{contains} or \emph{ends with} the company's name are a common bug: \texttt{pay.example.net.evil.com} contains it too.
+
+\subsection{Hostile third parties: the frame you invited}
+
+A company that embeds an ad, a chat widget or an analytics panel is running someone else's page inside its own. If that third party is compromised, or sells its ad slots to someone dishonest, every site that embeds it is affected at once. This is a supply-chain attack, and it is the main reason the frame's remaining powers matter. A hostile frame cannot read the parent page, but by default it can redirect the whole tab to a phishing site or a fake ``your computer is infected'' page, open pop-ups, and start downloads. Malicious ads (``malvertising'') have done all of these on major news sites.
+
+\textbf{Defense.} The \texttt{sandbox} attribute takes away everything and lets the embedding page hand back only what is needed \cite{html}:
+
+\begin{verbatim}
+    <iframe src="https://widgets.example.org/chat"
+            sandbox="allow-scripts allow-forms"></iframe>
+\end{verbatim}
+
+With \texttt{sandbox} present the frame cannot navigate the top window, open pop-ups, or submit forms unless the matching \texttt{allow-} keyword is listed. One combination needs care. A frame from your \emph{own} origin given both \texttt{allow-scripts} and \texttt{allow-same-origin} can reach up into the parent and remove its own sandbox, so the attribute does nothing. Serve untrusted content from a separate origin.
+
+\subsection{Fake payment forms: swapping the window}
+
+Many online shops never touch a card number. The checkout page frames a form hosted by the payment processor, and the number goes straight from the customer to the processor. This is a good design. It also means that the security of the payment rests on the page \emph{around} the frame, which the shop still controls and which is usually much less well defended.
+
+Card-skimming groups, known collectively as Magecart, learned to exploit this. They get a script onto the shop's page, through a hacked plugin, a stolen admin password, or a compromised third-party library. The script does not attack the processor's frame. It hides it, or draws over it, and shows its own card form in the same place. The customer types the card number into the fake. The script sends it to the attackers and then, often, shows an error and reveals the real form, so the second attempt goes through and nobody notices. The shop's logs show a normal sale.
+
+\textbf{Defense.} Guard the parent page as if it handled the card itself. Keep an inventory of every script the checkout page loads, pin each one with Subresource Integrity hashes where possible, restrict them with a Content Security Policy, and monitor the live page for changes. Since 31 March 2025 the payment card industry's standard, PCI DSS version 4, has required exactly this of merchants: requirement 6.4.3 covers authorizing and checking the integrity of every payment-page script, and 11.6.1 covers detecting unauthorized changes to the page as the customer's browser receives it \cite{pci}.
+
+\section{A short checklist}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Attack & What the attacker needs & Main defense \\
+\midrule
+Clickjacking & You allow framing & \texttt{frame-ancestors}, \texttt{SameSite} cookies \\
+Injected frame & An injection bug on your site & Output encoding, \texttt{frame-src} \\
+Message forgery & A handler that trusts any sender & Exact origin checks \\
+Hostile third party & You embed their frame & \texttt{sandbox}, separate origins \\
+Fake payment form & A script on your checkout page & Script inventory, SRI, monitoring \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three questions cover most of it. Who is allowed to frame my pages? What are my pages allowed to frame? And for each frame I talk to, do I check who is speaking?
+
+\section{The pattern}
+
+None of these attacks breaks the browser. The same-origin policy holds in every one. What fails each time is an assumption a person made: that a click means consent, that everything under my address bar is mine, that a message came from the frame I expected, that a vendor's page is as safe as my own, that the box on the screen is the box I put there.
+
+An iframe is a window between two buildings owned by different people. The browser makes good glass. It is the site's job to decide which windows exist, and to say so in headers the browser can enforce.
+
+\begin{thebibliography}{9}\raggedright
+
+\bibitem{html} WHATWG, \emph{HTML Living Standard}, ``The iframe element.'' \url{https://html.spec.whatwg.org/multipage/iframe-embed-object.html}
+
+\bibitem{rfc6454} A.~Barth, ``The Web Origin Concept,'' RFC~6454, December 2011. \url{https://www.rfc-editor.org/rfc/rfc6454}
+
+\bibitem{busting} G.~Rydstedt, E.~Bursztein, D.~Boneh and C.~Jackson, ``Busting Frame Busting: A Study of Clickjacking Vulnerabilities on Popular Sites,'' \emph{IEEE Web~2.0 Security and Privacy Workshop}, 2010.
+
+\bibitem{csp} W3C, \emph{Content Security Policy Level~3}. \url{https://www.w3.org/TR/CSP3/}
+
+\bibitem{rfc7034} D.~Ross and T.~Gondrom, ``HTTP Header Field X-Frame-Options,'' RFC~7034, October 2013. \url{https://www.rfc-editor.org/rfc/rfc7034}
+
+\bibitem{owasp} OWASP, ``Clickjacking Defense Cheat Sheet.'' \url{https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html}
+
+\bibitem{pci} PCI Security Standards Council, \emph{Payment Card Industry Data Security Standard}, version~4.0.1, 2024, requirements 6.4.3 and 11.6.1. \url{https://www.pcisecuritystandards.org/}
+
+\end{thebibliography}
+
+\end{document}

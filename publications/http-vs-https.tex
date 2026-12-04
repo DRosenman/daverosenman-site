@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\title{One Letter:\\[0.2em] Why the Difference Between HTTP and HTTPS Matters}
+\author{Dave Rosenman}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+HTTP sends a web page across the internet the way a postcard crosses the country: anyone who handles it can read it and anyone can write on it. HTTPS is the same conversation inside a sealed, tamper-evident envelope, addressed to a recipient whose identity has been checked. This article explains what the extra letter buys (secrecy, integrity and identity), how two computers that have never met agree on a secret key in public, what has actually happened to people on plain HTTP, and, just as important, what HTTPS does \emph{not} promise. A padlock means the connection is private. It does not mean the site is honest.
+\end{abstract}
+
+\section{The postcard}
+
+HTTP, the Hypertext Transfer Protocol, is the language browsers and web servers speak. A request is plain text:
+
+\begin{verbatim}
+    POST /login HTTP/1.1
+    Host: example.com
+    Cookie: session=8f3a2c...
+
+    username=dave&password=hunter2
+\end{verbatim}
+
+On an \texttt{http://} address that text travels exactly as written. Between your laptop and the server it passes through the Wi-Fi access point, the router, your internet provider, several backbone networks and the server's hosting company. Every one of those machines, and anyone who has broken into one, or who is simply sitting in the same coffee shop on the same open Wi-Fi, can do two things:
+
+\begin{itemize}[leftmargin=*,itemsep=0.3em]
+\item \textbf{Read it.} The password, the session cookie, the page you asked for and the page that came back.
+\item \textbf{Change it.} Replace the page, add a script to it, swap a download for a different file. Neither end can tell.
+\end{itemize}
+
+People tend to remember the first and forget the second. The second is worse.
+
+\section{The envelope}
+
+HTTPS is not a different language. It is the same HTTP carried inside an encrypted channel called TLS, Transport Layer Security \cite{rfc8446}. TLS gives three guarantees:
+
+\begin{enumerate}[leftmargin=*,itemsep=0.3em]
+\item \textbf{Confidentiality.} Nobody in the middle can read the contents.
+\item \textbf{Integrity.} Nobody in the middle can change the contents without the change being detected and the connection dropped.
+\item \textbf{Authentication.} The server has proved that it controls the domain name in the address bar.
+\end{enumerate}
+
+The third is the one that makes the other two worth having. Encryption with an impostor is a private conversation with the wrong person.
+
+\subsection{Agreeing on a secret in public}
+
+The two sides have never met, and everything they say can be overheard. They still need to end up sharing a secret key. The method, Diffie--Hellman key exchange, is one of the most surprising ideas in applied mathematics, and the classic version fits in three lines.
+
+Both sides agree, in the open, on a large prime $p$ and a base $g$. The browser picks a secret number $a$ and the server picks a secret number $b$. They exchange
+\begin{equation}
+A = g^{a} \bmod p \qquad\text{and}\qquad B = g^{b} \bmod p ,
+\end{equation}
+and each raises what it received to its own secret power:
+\begin{equation}
+B^{a} \bmod p \;=\; g^{ab} \bmod p \;=\; A^{b} \bmod p .
+\end{equation}
+Both now hold the same number, $g^{ab} \bmod p$. An eavesdropper has seen $p$, $g$, $A$ and $B$, and to get the key must recover $a$ from $g^{a} \bmod p$. That is the discrete logarithm problem, and for well-chosen parameters of sufficient size nobody knows how to solve it in a practical amount of time. Modern TLS does the same thing with points on an elliptic curve in place of powers modulo a prime, which gives the same security with much smaller numbers.
+
+Fresh secrets $a$ and $b$ are used for every connection and then thrown away. This is called \emph{forward secrecy}: someone who records your encrypted traffic today and steals the server's long-term key next year still cannot decrypt the recording.
+
+\subsection{Proving who is on the other end}
+
+Key exchange alone does not say who you exchanged keys with. A machine in the middle could run one exchange with you and another with the server, and pass messages between the two while reading all of them.
+
+Certificates close that gap. A certificate is a signed statement from a \emph{certificate authority} that a given public key belongs to a given domain name. Your browser and operating system ship with a list of authorities they trust. During the handshake the server sends its certificate and signs the handshake with the matching private key. The browser checks that the signature is valid, that the certificate chains to a trusted authority, that it has not expired, and that the name on it matches the address bar. If any check fails you get a full-page warning. That warning means the identity check failed, and it should be taken at its word.
+
+\section{What has actually happened on HTTP}
+
+None of this is theoretical.
+
+\begin{itemize}[leftmargin=*,itemsep=0.5em]
+\item \textbf{Stolen sessions.} In 2010 a Firefox extension called Firesheep showed a list of everyone on the local Wi-Fi who was logged into Facebook, Twitter and other sites, and let the user take over any of those accounts with a double-click. The sites encrypted the login page but sent the session cookie over plain HTTP afterwards. The cookie was the key to the account, and it was on a postcard.
+
+\item \textbf{Altered pages.} Internet providers have inserted their own advertisements and notices into web pages their customers requested. In 2014 a major US mobile carrier was found adding a unique tracking header to its customers' HTTP requests, which let any website identify the subscriber even after cookies were cleared. Neither is possible over HTTPS.
+
+\item \textbf{Weaponized traffic.} In 2015 researchers at the Citizen Lab documented a system they named the Great Cannon. It intercepted plain-HTTP requests for a widely used analytics script and replaced the reply with code that made visitors' browsers flood GitHub with traffic. Ordinary people, reading ordinary pages, became part of a denial-of-service attack without knowing it \cite{cannon}.
+
+\item \textbf{Stripped encryption.} In 2009 Moxie Marlinspike demonstrated ``SSL stripping'' \cite{strip}. Most people type \texttt{example.com}, not \texttt{https://example.com}, and the browser's first request went out over HTTP, expecting to be redirected. An attacker in the middle answers that first request, talks HTTPS to the real site, and talks HTTP to the victim. The victim sees a working site with no warning of any kind, only a missing padlock.
+\end{itemize}
+
+The last item is the reason it is not enough for a site merely to \emph{offer} HTTPS.
+
+\section{Closing the gap}
+
+For people who run websites:
+
+\begin{itemize}[leftmargin=*,itemsep=0.3em]
+\item \textbf{Redirect everything} from HTTP to HTTPS. There is no page too unimportant, because an attacker can inject a script into any page that is not protected.
+\item \textbf{Send HSTS.} The response header
+\begin{verbatim}
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+\end{verbatim}
+tells the browser never to use plain HTTP for this site for the next year \cite{rfc6797}. After the first visit, stripping no longer works. A site can also be added to the \emph{preload list} built into browsers, which covers the first visit as well.
+\item \textbf{Mark cookies \texttt{Secure}} so they are never sent over HTTP. This is the fix for Firesheep.
+\item \textbf{No mixed content.} An HTTPS page that loads a script over HTTP is only as safe as that script. Browsers now block this.
+\end{itemize}
+
+Cost is no longer an excuse. Since 2015 Let's Encrypt has issued certificates free and automatically, and most hosting services, including the GitHub Pages service this site runs on, provide HTTPS at no charge.
+
+For everyone else: turn on your browser's HTTPS-only mode, do not enter a password or a card number on an \texttt{http://} page, and never click through a certificate warning to reach a site that matters.
+
+\section{What the padlock does not mean}
+
+This is the half of the subject that gets left out, and it is the half that gets people robbed.
+
+\textbf{It does not mean the site is honest.} A certificate proves control of a domain name and nothing else. Anyone can register \texttt{paypa1-secure-login.com} and get a valid certificate for it in a minute, for free. Nearly all phishing sites now use HTTPS, because browsers flag the ones that do not. The connection to the thief is perfectly private. HTTPS answers the question ``am I really talking to the name in the address bar?'' It is still your job to read the name.
+
+Browsers have changed their design for this reason. In July 2018 Chrome began labelling every HTTP page ``Not secure,'' and in 2023 it replaced the padlock with a neutral icon, on the grounds that too many people read the padlock as a sign that the site could be trusted.
+
+\textbf{It does not hide where you went.} An observer on the network still sees the IP address you connected to, usually the site's hostname (it is sent in the open at the start of the handshake and often in the DNS lookup before it), and the timing and size of what was exchanged. They cannot see which page you read or what you typed.
+
+\textbf{It does not protect the two ends.} TLS covers the trip. Malware on your computer reads the page after it is decrypted. A site that stores your password carelessly can still lose it in a breach. A hacked server delivers its malicious script over a flawless encrypted connection, which is exactly how card skimmers reach checkout pages.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & HTTP & HTTPS \\
+\midrule
+Others on the network can read the page & Yes & No \\
+Others on the network can alter the page & Yes & No \\
+Server's control of the domain is verified & No & Yes \\
+Network can see which site you visited & Yes & Usually \\
+Site is run by honest people & Unknown & Unknown \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Summary}
+
+HTTP is a postcard. HTTPS is a sealed envelope delivered to a checked address. The envelope stops reading and tampering along the way, and that removes a whole class of attacks that were once routine. It says nothing about the character of the person who opens it.
+
+So the single letter is necessary and it is not sufficient. No \texttt{s}: stop, and type nothing you would mind a stranger reading. An \texttt{s}: good, now read the domain name.
+
+\begin{thebibliography}{9}\raggedright
+
+\bibitem{rfc8446} E.~Rescorla, ``The Transport Layer Security (TLS) Protocol Version~1.3,'' RFC~8446, August 2018. \url{https://www.rfc-editor.org/rfc/rfc8446}
+
+\bibitem{cannon} B.~Marczak et al., ``China's Great Cannon,'' The Citizen Lab, University of Toronto, April 2015. \url{https://citizenlab.ca/2015/04/chinas-great-cannon/}
+
+\bibitem{strip} M.~Marlinspike, ``New Tricks for Defeating SSL in Practice,'' Black Hat DC, February 2009.
+
+\bibitem{rfc6797} J.~Hodges, C.~Jackson and A.~Barth, ``HTTP Strict Transport Security (HSTS),'' RFC~6797, November 2012. \url{https://www.rfc-editor.org/rfc/rfc6797}
+
+\end{thebibliography}
+
+\end{document}

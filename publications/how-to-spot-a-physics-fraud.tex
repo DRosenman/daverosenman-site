@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\title{All Hat, No Lagrangian:\\[0.2em] How to Spot a Physics Fraud\\[0.4em]
+\large A Field Guide and an Opinion, with Eric Weinstein's Geometric Unity as the Worked Example}
+\author{Dave Rosenman}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+I define a ``physics fraud'' as a person who claims the standing of a contributor to physics on the strength of credentials, vocabulary and audience, and not on results that other physicists can check and have checked. The term is mine. It does not mean a crime or misconduct, and it does not mean a fake degree: Eric Weinstein's Harvard Ph.D. is real. I give nine warning signs about conduct and evidence, drawn where possible from Feynman, Langmuir, Baez, 't~Hooft and Aaronson, and apply them to the public record of Weinstein's Geometric Unity from 2013 on. In my opinion the record fits all nine.
+\end{abstract}
+
+\section{What I mean by a fraud}\label{sec:def}
+
+A \emph{physics fraud} is a person who claims the standing of a contributor to physics on the strength of credentials, vocabulary and audience, and not on the strength of results that other physicists can check and have checked.
+
+The term is mine. It does not mean a crime, academic misconduct, or lying about a degree. Eric Weinstein's degree is real: a Ph.D. in mathematics from Harvard, 1992, supervised by Raoul Bott \cite{mathgen}. I have no access to anyone's motives and I make no claim about his. The definition is about a gap anyone can observe from outside: between the standing claimed and the results delivered. Whether Weinstein fits it is my opinion. The facts are cited. You can check them and disagree.
+
+One disclosure. I have a B.S. in physics and I write computational physics software. I cannot referee a fourteen-dimensional gauge theory. That is part of the argument. The tests below do not ask whether the mathematics is right. They ask whether there is a paper, whether anyone checked it, and what the author did when they tried.
+
+\section{What a contribution to physics looks like}
+
+A contribution to physics is a result, written down, that other people can check, did check, and then used. A result can be a tested prediction, a proof, or a calculation that others have reproduced and built on. A new paper that nobody has checked yet is a candidate, not a fraud. The test is whether it is offered for checking.
+
+Credentials are not on the list. A credential gets your paper read. It is not the paper.
+
+In 1905 Albert Einstein was a patent examiner. He did not start with a newspaper. He sent papers to \emph{Annalen der Physik}. In November 1915 his general theory of relativity came with numbers attached \cite{einstein1916}. It says the perihelion of a planet advances, per orbit, by
+\begin{equation}
+\Delta\varphi = \frac{6\pi G M}{c^{2}\,a\,(1-e^{2})},
+\end{equation}
+where $M$ is the Sun's mass, $a$ the semi-major axis and $e$ the eccentricity. For Mercury ($a = 5.79\times10^{10}$~m, $e = 0.2056$, about 415 orbits per century) that is 43 seconds of arc per century, the anomaly astronomers had already measured and could not explain. The same theory says starlight grazing the Sun at radius $R$ is bent by
+\begin{equation}
+\delta = \frac{4 G M}{c^{2} R} \approx 1.75''.
+\end{equation}
+In 1919 two eclipse expeditions reported $1.98''\pm0.12''$ and $1.61''\pm0.30''$. A third instrument gave about $0.93''$; the authors discounted it for a focus problem and said so \cite{dyson1920}. A formula, a number, and somebody else's telescope.
+
+In April 2013 Yitang Zhang, a lecturer at the University of New Hampshire with almost no publication record, submitted a paper to the \emph{Annals of Mathematics} proving that
+\begin{equation}
+\liminf_{n\to\infty}\,(p_{n+1}-p_{n}) < 7\times10^{7},
+\end{equation}
+where $p_n$ is the $n$th prime. The journal accepted it the following month \cite{zhang2014}. Within about a year other mathematicians had confirmed the proof and cut the bound to 246 \cite{polymath}. Nobody asked what his job title was. An outsider with a correct, written, checkable result wins.
+
+\section{The field guide}
+
+Nine signs. None is proof on its own. Real scientists show one or two on a bad day, usually from signs 4 to 7, which are about temperament. Signs 1, 2, 3 and 9 are about whether there is anything to check, and they carry the weight.
+
+\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.},itemsep=0.5em]
+
+\item \textbf{The announcement arrives through the media, not through a paper.} John Baez's Crackpot Index awards 20 points ``for talking about how great your theory is, but never actually explaining it'' \cite{baez}.
+
+\item \textbf{Years pass between the announcement and anything written.} A result that exists can be written down. If the write-up is always coming, treat the result as not existing yet.
+
+\item \textbf{A theory of everything with no checked result.} No tested prediction, and no calculation that others have verified and used. Baez gives 50 points for ``claiming you have a revolutionary theory but giving no concrete testable predictions'' \cite{baez}.
+
+\item \textbf{Technical criticism is treated as persecution or bad faith.} A scientist answers the objection. A fraud, in the sense defined above, answers the objector. Irving Langmuir listed a related symptom of pathological science: ``Criticisms are met by ad hoc excuses thought up on the spur of the moment'' \cite{langmuir}. Gerard 't~Hooft's recipe for a bad theoretical physicist includes answering critics with ``JUST GIVE THEM HELL'' \cite{thooft}.
+
+\item \textbf{The lack of uptake is blamed on the institutions.} The simple explanation is that there is nothing to use yet. Baez prices the strong form, a ``conspiracy'' of the ``scientific establishment,'' at 40 points \cite{baez}.
+
+\item \textbf{Priority claims stand in for publications.} Priority in science is established by a dated document. A memory is not a citation.
+
+\item \textbf{Fluency in the vocabulary stands in for results.} Baez gives 10 points for each new term used without a proper definition \cite{baez}. Scott Aaronson's signs of a wrong breakthrough include a paper that ``doesn't build on (or in some cases even refer to) any previous work'' \cite{aaronson}. Vocabulary is the only part of physics you can acquire without being right.
+
+\item \textbf{The credential is the whole publication list.} A doctorate is a license to do research. The question is what came after it, in the field where the standing is claimed. When the answer is nothing, the degree is doing the work a paper should do.
+
+\item \textbf{The work asks to be judged by the rules and is exempted from them.} If it is praised, it is a theory. If it is criticized, it was only a draft, a first look, entertainment. Richard Feynman's standard is the opposite one: ``a kind of utter honesty,'' and first, ``you must not fool yourself'' \cite{feynman}.
+
+\end{enumerate}
+
+These signs do not condemn a string theorist, whose work has no tested prediction but is written down, refereed, checked and built on by others, and whose critics get answers in print. Sign 3 alone convicts nobody.
+
+\section{The worked example}
+
+Weinstein's 1992 thesis is titled ``Extension of Self-Dual Yang-Mills Equations across the 8th Dimension'' \cite{mathgen}. A 1998 paper in \emph{Communications in Mathematical Physics} by Baulieu, Kanno and Singer credits it: ``Weinstein constructed special instantons, computed the dimensions of the corresponding moduli space, and noted the importance of Spin(7) and SU(4).'' Singer says he learned about self-duality in eight dimensions from Weinstein in 1990 \cite{bks}. That is a genuine credit from serious people. Weinstein has also published outside physics: an article on immigration in the \emph{International Labour Review} \cite{ilr} and a co-authored article on hedge fund valuation in the trade journal \emph{Risk} \cite{risk}, both in 2002.
+
+None of that is Geometric Unity. The thesis is mathematics. The articles are economics and finance. The standing I am examining is the one attached to a claimed unification of physics. And it is claimed. The abstract of his second Oxford lecture says the ``seemingly baroque features of the standard model'' become natural once Yang-Mills and Dirac theory are unified with general relativity \cite{oxford2}. The draft rates its predictions ``considerably more explicit than many of the current contenders for a theory of everything on a relative basis'' \cite{gudraft}. That is a claim to standing, whatever the footnote on page one says.
+
+\textbf{Sign 1.} Geometric Unity was presented in a lecture at Oxford on 23 May 2013 \cite{oxford1}. By The Aperiodical's account, The Guardian ran two pieces that week, one by his Oxford host, Marcus du Sautoy, and one headed ``Roll over Einstein: meet Weinstein'' \cite{aperiodical}. He did not write the headlines. He did give the lecture without a paper. Jennifer Ouellette, in \emph{Scientific American}, the next day: ``there's no technical paper yet'' \cite{ouellette}. Peter Woit, who defended Weinstein as sincere in a comment on his own blog \cite{woit2013a}, wrote after the second Oxford talk: ``Still no paper or details available'' \cite{woit2013b}. The same month, Zhang's proof was accepted by the \emph{Annals}. One of these men had a newspaper. The other had a paper.
+
+\textbf{Sign 2.} The video of the lecture was posted on 2 April 2020, about seven years later. It ``appears to be the only publicly available material on GU from its author,'' in the words of the first technical response, by Timothy Nguyen and a co-author writing as Theo Polya, dated 23 February 2021 \cite{np}. The written draft is dated 1 April 2021 \cite{gudraft}: almost eight years from announcement to document. The first technical critique had to be written from a video. It appeared five weeks before the paper did.
+
+\textbf{Sign 3.} The draft does list expectations: two true generations of fermions plus an ``imposter,'' and new spin-$\tfrac32$ matter. It offers ``algebraic predictions'' of the quantum numbers of new particles, and says the author ``would need the help of Quantum Field Theorists'' to attach energy scales \cite{gudraft}. I find no mass, no cross-section and no number that an experiment has tested. Nguyen and Polya note that essential details are omitted, ``leaving many of the central claims unverifiable'' \cite{np}. The cosmologist Richard Easther told Vice the theory ``has had no visible impact'' \cite{vice}. Compare with $43''$ per century.
+
+\textbf{Sign 4.} Nguyen and Polya argue that the operator the theory depends on, which Weinstein calls the shiab operator, cannot be defined without a complexification the presentation omits; that on quantization the gauge group produces an anomaly; and that the claimed supersymmetry is inconsistent with that group \cite{np}. I cannot judge who is right. I can see that these are objections an author fixes or refutes on paper. On Joe Rogan's show in April 2021, according to an auto-generated transcript on a fan wiki, Weinstein said two of the criticisms were inferential and one was valid ``but it's something that I would have brought up anyway.'' Of the co-author: ``I refuse to deal with an anonymous coward who critiques me'' \cite{rogan}. I can find no written reply. Nguyen wrote on Twitter, as reported by Vice, that the draft ``addresses none of the technical gaps presented in our response'' \cite{vice}. In a 2025 debate Sean Carroll argued, per one summary, that podcasts do not replace papers and peer review \cite{dtg2025}, and, as quoted elsewhere, called the paper ``a dog-ate-my-homework kind of thing.'' Weinstein's reported reply began ``How dare you'' \cite{futurism}. An objection does not get weaker because its author is anonymous, or rude, or Sean Carroll.
+
+\textbf{Sign 5.} Weinstein has a name for what he says holds such work back. On his podcast in January 2020 he defined the DISC: ``the distributed idea suppression complex,'' which ``protects institutions from individuals who are making valid and reasonable points,'' and called peer review ``peer suppression'' \cite{ep18}. He calls it distributed, not a plot. For this sign the difference does not matter. Vice reports his remark about university physicists: ``I don't trust these people'' \cite{vice}. So, as I read him, the reason the theory was not submitted is the system, and the reason it has no uptake is also the system. That explanation works equally well for a theory that is wrong.
+
+\textbf{Sign 6.} In the same episode, by the wiki's transcript, Weinstein said of the Seiberg-Witten equations, introduced by Witten in 1994 out of his work with Seiberg \cite{witten1994}: ``Those are the equations that I put forward,'' around 1987 \cite{ep18}. I take no position on what happened in 1987. What is offered in the sources cited here is recollection, not a dated document.
+
+\textbf{Sign 7.} The central coined term is the shiab operator, and Nguyen and Polya argue that as presented it is not well defined \cite{np}. On its origin, the draft says the author ``has been unable to locate the notes from decades ago that originally picked out the operator of choice.'' It says he has worked ``in near total isolation from the community for over 25 years'' and ``does not know the current state of the literature'' \cite{gudraft}. The theory of everything rests on an operator, and the reason for the operator is in notes its author says he cannot find.
+
+\textbf{Sign 8.} The credential is a 1992 mathematics doctorate. His INET profile says he then held research positions in mathematics at MIT, physics at the Hebrew University and economics at Harvard \cite{inet}. I can find no physics or mathematics journal paper from those years or since. An INSPIRE-HEP author search returns one record, the thesis \cite{inspire}. An arXiv author query returns nothing \cite{arxivq}. I searched only those two. Searches do not prove absence, and I will correct this if someone sends me a paper.
+
+\textbf{Sign 9.} The first page of the draft carries this footnote: ``The Author is not a physicist and is no longer an active academician, but is an Entertainer and host of The Portal podcast. This work of entertainment is a draft of work in progress which is the property of the author and thus may not be built upon, renamed, or profited from without express permission of the author'' \cite{gudraft}. On the first sentence he and I agree. As for the rest: a contribution to physics that physicists may not build on without the author's permission is a new kind of contribution.
+
+Table~\ref{tab:score} collects the result.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}r p{4.3cm} l p{7.6cm}@{}}
+\toprule
+ & Sign & Present? & One-line basis \\
+\midrule
+1 & Media before paper & Yes & Lecture 23 May 2013, press that week; ``no technical paper yet'' \cite{oxford1,aperiodical,ouellette} \\
+2 & Years to a write-up & Yes & Draft dated 1 April 2021, almost eight years on \cite{gudraft} \\
+3 & No checked result & Yes & Many central claims ``unverifiable''; ``no visible impact'' \cite{np,vice} \\
+4 & Criticism as bad faith & Yes & ``Anonymous coward''; ``How dare you'' \cite{rogan,futurism} \\
+5 & Blame on institutions & Yes & The DISC; peer review as ``peer suppression'' \cite{ep18} \\
+6 & Priority over publication & Yes & ``Those are the equations that I put forward'' \cite{ep18} \\
+7 & Vocabulary over results & Yes & Shiab operator disputed as ill defined; its origin lost \cite{np,gudraft} \\
+8 & Credential is the whole list & Yes & One INSPIRE record, the 1992 thesis \cite{inspire} \\
+9 & Exempt from the rules & Yes & ``This work of entertainment'' \cite{gudraft} \\
+\bottomrule
+\end{tabular}
+\caption{The nine signs applied to Geometric Unity. The scoring is my opinion. The basis for each row is cited.}
+\label{tab:score}
+\end{table}
+
+\section{The steelman, and why it fails}
+
+The best case for Weinstein has four parts. All four are true.
+
+His training is real. A Harvard doctorate under Bott is not handed out, and Singer credited him by name \cite{bks}.
+
+Physics can be insular. Sabine Hossenfelder, as quoted in secondary coverage of a 2025 video, said physicists ``were not particularly impressed'' by the Geometric Unity notes, but argued that the same flaws are tolerated in others: ``The literature is full of papers without proper predictions, without Lagrangians, ill-defined operators'' \cite{hossenfelder}.
+
+String theory's leadership has earned criticism, and Weinstein says so. Posts archived on the fan wiki have him writing that its leaders ``created a cult called `The Only Game In Town',\,'' and that named physicists ``drove fundamental physics off a cliff'' \cite{togit}. That is the standard he applies to other people's work. I am applying it to his.
+
+And he did, in the end, show something. The lecture is online and the draft is public. The draft says it is a work in progress, and it is dated April 1, so the footnote may be a joke.
+
+Now the reply. Grant every word. What follows about Geometric Unity? Nothing. A bad paper by someone else does not repair yours. ``Others also lack predictions'' is a confession with company. And a critic whose complaint is that physics tolerates unfalsifiable theories has, in my view, an unusually clear duty to produce a falsifiable one and hand it to the referees.
+
+The footnote does not help. If it is a joke, the theory is offered as physics and the rules apply. If it is not, the author has told us it is not physics. The claim cannot have both the standing and the exemption.
+
+Nor was he shut out. Zhang, with no reputation, got through the referees of the \emph{Annals} in five weeks. From 2013 on the critics asked Weinstein for one thing: the paper. When the lecture video finally appeared, two people watched it carefully, wrote down what they thought was wrong, and asked again for a technical paper \cite{np}. That is not suppression. That is peer review, done for free.
+
+So, by the standard in Section~\ref{sec:def}, my judgment is this. He presents Geometric Unity as a candidate unification of physics \cite{oxford2,gudraft}. The record shows a draft that its own author labels entertainment, with technical objections that, as far as I can find, he has never answered in writing, no prediction that I can find tested by any experiment, and no peer-reviewed work that I can find building on it. In my view the standing rests on the degree, the vocabulary and the microphone. That is the definition.
+
+\section{Why it matters, and what to do instead}
+
+It matters because trust is finite. People told for years that peer review is ``peer suppression'' \cite{ep18} will not believe a physicist when it counts. I do not blame listeners. Deference to a confident expert is a reasonable habit. My objection is to what the habit is being given to rest on: a credential and a story where a result should be. It is also unfair to the outsiders who do the work. Every real one had to write it down.
+
+So the next time someone arrives with a doctorate, a podcast and a theory of everything, ask four questions.
+
+Where is the paper?
+
+What does it predict or prove that someone else can check?
+
+Who checked it, and what did they find?
+
+When they found a problem, did the author fix the problem or attack the person?
+
+If the paper exists and survives, I will be wrong, and the fix is simple. He publishes, someone measures, and I write the correction.
+
+Until then, a theory of everything with no tested prediction, no written answer to its critics and a notice that it may not be built upon without permission is, in my opinion, not physics. Its author wrote on page one that he is not a physicist and that the work is entertainment. Believe him.
+
+\section*{Note on method and corrections}
+
+Facts are cited; I mark secondary sources, fan archives and database searches. The judgments, including the term ``physics fraud'' as defined in Section~\ref{sec:def}, are my opinion. Send corrections and I will make them.
+
+\begin{thebibliography}{99}\small\raggedright
+
+\bibitem{mathgen} Mathematics Genealogy Project, ``Eric Ross Weinstein.'' \url{https://mathgenealogy.org/id.php?id=86697}
+
+\bibitem{einstein1916} A.~Einstein, ``Die Grundlage der allgemeinen Relativit\"atstheorie,'' \emph{Annalen der Physik} 49, 769--822 (1916). \url{https://doi.org/10.1002/andp.19163540702}
+
+\bibitem{dyson1920} F.~W.~Dyson, A.~S.~Eddington and C.~Davidson, ``A determination of the deflection of light by the Sun's gravitational field, from observations made at the total eclipse of May 29, 1919,'' \emph{Phil.\ Trans.\ R.\ Soc.\ A} 220, 291--333 (1920). \url{https://doi.org/10.1098/rsta.1920.0009}
+
+\bibitem{zhang2014} Y.~Zhang, ``Bounded gaps between primes,'' \emph{Annals of Mathematics} 179, 1121--1174 (2014). \url{https://doi.org/10.4007/annals.2014.179.3.7}
+
+\bibitem{polymath} D.~H.~J.~Polymath, ``Variants of the Selberg sieve, and bounded intervals containing many primes,'' \emph{Research in the Mathematical Sciences} 1:12 (2014). \url{https://doi.org/10.1186/s40687-014-0012-7}
+
+\bibitem{baez} J.~Baez, ``The Crackpot Index'' (1998). \url{https://math.ucr.edu/home/baez/crackpot.html}
+
+\bibitem{langmuir} I.~Langmuir, ``Pathological Science,'' colloquium of 18 December 1953, transcribed and edited by R.~N.~Hall (General Electric report 68-C-035, 1968). \url{https://www.cs.princeton.edu/~ken/Langmuir/langB.htm}
+
+\bibitem{thooft} G.~'t~Hooft, ``How to become a bad theoretical physicist'' (last revised 6 April 2017). \url{https://webspace.science.uu.nl/~hooft101/theoristbad.html}
+
+\bibitem{aaronson} S.~Aaronson, ``Ten Signs a Claimed Mathematical Breakthrough is Wrong,'' \emph{Shtetl-Optimized}, 5 January 2008. \url{https://scottaaronson.blog/?p=304}
+
+\bibitem{feynman} R.~P.~Feynman, ``Cargo Cult Science,'' Caltech commencement address, 1974. \url{https://calteches.library.caltech.edu/51/2/CargoCult.htm}
+
+\bibitem{bks} L.~Baulieu, H.~Kanno and I.~M.~Singer, ``Special Quantum Field Theories in Eight and Other Dimensions,'' \emph{Commun.\ Math.\ Phys.} 194, 149--175 (1998), arXiv:hep-th/9704167. \url{https://arxiv.org/pdf/hep-th/9704167}
+
+\bibitem{ilr} E.~Weinstein, ``Migration for the benefit of all: Towards a new paradigm for economic immigration,'' \emph{International Labour Review} 141(3), 225--252 (2002). \url{https://ideas.repec.org/a/bla/intlab/v141y2002i3p225-252.html}
+
+\bibitem{risk} E.~Weinstein and A.~Abdulali, ``Hedge fund transparency: quantifying valuation bias for illiquid assets,'' \emph{Risk}, 6 June 2002. \url{https://www.risk.net/derivatives/structured-products/1514529/hedge-fund-transparency-quantifying-valuation-bias-for-illiquid-assets}
+
+\bibitem{oxford1} Mathematical Institute, University of Oxford, seminar listing, ``Geometric Unity,'' 23 May 2013. \url{https://www.maths.ox.ac.uk/node/10511}
+
+\bibitem{oxford2} Mathematical Institute, University of Oxford, seminar listing, ``Geometric Unity,'' 31 May 2013. \url{https://www.maths.ox.ac.uk/node/10560}
+
+\bibitem{aperiodical} The Aperiodical, ``Geometric Unity: phenomenal advance or crazy theory?'' May 2013. \url{https://aperiodical.com/2013/05/geometric-unity-phenomenal-advance-or-crazy-theory/}
+
+\bibitem{ouellette} J.~Ouellette, ``Dear Guardian: You've Been Played,'' \emph{Scientific American} (Cocktail Party Physics blog), 24 May 2013. \url{https://www.scientificamerican.com/blog/cocktail-party-physics/dear-guardian-youve-been-played/}
+
+\bibitem{woit2013a} P.~Woit, ``Eric Weinstein on Geometric Unity,'' \emph{Not Even Wrong}, 23 May 2013, with updates and comments. \url{https://www.math.columbia.edu/~woit/wordpress/?p=5927}
+
+\bibitem{woit2013b} P.~Woit, ``A Tale of Two Oxford Talks,'' \emph{Not Even Wrong}, 28 May 2013. \url{https://www.math.columbia.edu/~woit/wordpress/?p=5966}
+
+\bibitem{np} T.~Nguyen and T.~Polya, ``A Response to Geometric Unity,'' 23 February 2021. \url{https://files.timothynguyen.org/geometric_unity.pdf}
+
+\bibitem{gudraft} E.~Weinstein, ``Geometric Unity: Author's Working Draft, v~1.0,'' 1 April 2021. \url{https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf}
+
+\bibitem{vice} E.~Ongweso Jr., ``Eric Weinstein Says He Solved the Universe's Mysteries. Scientists Disagree,'' \emph{Vice}, 12 April 2021. \url{https://www.vice.com/en/article/eric-weinstein-says-he-solved-the-universes-mysteries-scientists-disagree/}
+
+\bibitem{rogan} The Portal Wiki (fan-maintained), auto-generated transcript of \emph{The Joe Rogan Experience} \#1628, April 2021. \url{https://theportal.wiki/wiki/Eric_Weinstein_and_Geometric_Unity_on_the_Joe_Rogan_Experience_April_2021}
+
+\bibitem{futurism} F.~Landymore, ``Fringe Movement Claims the Entirety of Modern Physics Is Wrong,'' \emph{Futurism}, 14 September 2025. \url{https://futurism.com/fringe-physics-wrong}
+
+\bibitem{ep18} The Portal Wiki (fan-maintained), transcript of \emph{The Portal}, episode 18, released 15 January 2020. \url{https://theportal.wiki/wiki/Ep18}
+
+\bibitem{dtg2025} Decoding the Gurus, ``Eric Weinstein vs.\ Sean Carroll: Pomp \& Fury,'' show notes, 30 May 2025. \url{https://player.captivate.fm/episode/4015555a-8f55-4d7f-8bda-a1fcf24e10e3}
+
+\bibitem{witten1994} E.~Witten, ``Monopoles and four-manifolds,'' \emph{Math.\ Res.\ Lett.} 1, 769--796 (1994).
+
+\bibitem{inet} Institute for New Economic Thinking, expert profile, ``Eric Weinstein.'' \url{https://ineteconomics.org/research/experts/eweinstein}
+
+\bibitem{inspire} INSPIRE-HEP literature search, author ``Weinstein, Eric R.'' \url{https://inspirehep.net/api/literature?q=a%20Weinstein%2C%20Eric%20R&size=25&fields=titles,authors.full_name,publication_info,arxiv_eprints,citation_count}
+
+\bibitem{arxivq} arXiv API author query. \url{https://export.arxiv.org/api/query?search_query=au:%22Weinstein_Eric%22&max_results=50}
+
+\bibitem{hossenfelder} D.~O'Leary, ``Exposed: The Flakiness and Groupthink That Plague Physics,'' \emph{Science and Culture Today}, 26 August 2025 (secondary source for the Hossenfelder quotations). \url{https://scienceandculture.com/2025/08/exposed-the-flakiness-and-groupthink-that-plague-physics/}
+
+\bibitem{togit} The Portal Wiki (fan-maintained), ``The Only Game in Town (TOGIT),'' archive of posts. \url{https://theportal.wiki/wiki/TOGIT}
+
+\end{thebibliography}
+
+\end{document}

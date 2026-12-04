@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 600" width="520" height="600" role="img" aria-labelledby="omt">
+  <title id="omt">Orbital Mechanics with R hex logo: three planets orbiting a glowing sun</title>
+  <defs>
+    <linearGradient id="ombg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050a1f"/>
+      <stop offset="1" stop-color="#0f2350"/>
+    </linearGradient>
+    <radialGradient id="omsun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6c9"/>
+      <stop offset="0.45" stop-color="#ffc233"/>
+      <stop offset="1" stop-color="#ff8a1f"/>
+    </radialGradient>
+    <radialGradient id="omcorona" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#ff8a1f" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="omnebula" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2f6bff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2f6bff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="omglow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="omhex">
+      <polygon points="260,10 511,155 511,445 260,590 9,445 9,155"/>
+    </clipPath>
+  </defs>
+
+  <polygon points="260,10 511,155 511,445 260,590 9,445 9,155" fill="url(#ombg)"/>
+
+  <g clip-path="url(#omhex)">
+    <!-- stars -->
+    <g fill="#ffffff">
+      <circle cx="90" cy="180" r="1.8" opacity="0.8"/>
+      <circle cx="140" cy="118" r="1.2" opacity="0.6"/>
+      <circle cx="205" cy="70" r="1.5" opacity="0.7"/>
+      <circle cx="262" cy="42" r="1.1" opacity="0.5"/>
+      <circle cx="322" cy="84" r="1.6" opacity="0.7"/>
+      <circle cx="398" cy="128" r="1.2" opacity="0.6"/>
+      <circle cx="452" cy="196" r="1.8" opacity="0.8"/>
+      <circle cx="478" cy="318" r="1.2" opacity="0.5"/>
+      <circle cx="44" cy="300" r="1.4" opacity="0.6"/>
+      <circle cx="70" cy="392" r="1.1" opacity="0.5"/>
+      <circle cx="455" cy="420" r="1.5" opacity="0.6"/>
+      <circle cx="120" cy="330" r="1" opacity="0.5"/>
+      <circle cx="405" cy="330" r="1" opacity="0.5"/>
+      <circle cx="180" cy="530" r="1.3" opacity="0.5"/>
+      <circle cx="345" cy="538" r="1.2" opacity="0.5"/>
+    </g>
+
+    <circle cx="260" cy="222" r="230" fill="url(#omnebula)"/>
+
+    <!-- orbits, tilted -->
+    <g transform="translate(260 222) rotate(-12)" fill="none" stroke-linecap="round">
+      <ellipse rx="72" ry="27" stroke="#7fd4ff" stroke-opacity="0.55" stroke-width="2.5"/>
+      <ellipse rx="128" ry="48" stroke="#7fd4ff" stroke-opacity="0.45" stroke-width="2.5"/>
+      <ellipse rx="188" ry="71" stroke="#7fd4ff" stroke-opacity="0.35" stroke-width="2.5"/>
+      <!-- bright arcs trailing each planet -->
+      <path d="M -62.4,-13.5 A 72,27 0 0 1 0,-27" stroke="#4fc3f7" stroke-width="5"/>
+      <path d="M 90.5,-33.9 A 128,48 0 0 1 128,0" stroke="#ff7a59" stroke-width="5"/>
+      <path d="M 94,61.5 A 188,71 0 0 1 -94,61.5" stroke="#5be38a" stroke-width="5" stroke-opacity="0.9"/>
+    </g>
+
+    <!-- sun -->
+    <circle cx="260" cy="222" r="70" fill="url(#omcorona)"/>
+    <circle cx="260" cy="222" r="25" fill="url(#omsun)" filter="url(#omglow)"/>
+
+    <!-- planets -->
+    <g transform="translate(260 222) rotate(-12)" filter="url(#omglow)">
+      <circle cx="-62.4" cy="-13.5" r="9" fill="#4fc3f7"/>
+      <circle cx="128" cy="0" r="10" fill="#ff7a59"/>
+      <circle cx="-94" cy="61.5" r="12" fill="#5be38a"/>
+    </g>
+
+    <!-- wordmark -->
+    <g text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700">
+      <text x="260" y="388" font-size="49" fill="#ffffff">Orbital Mechanics</text>
+      <text x="260" y="442" font-size="46" fill="#7fd4ff">with R</text>
+    </g>
+    <text x="260" y="500" text-anchor="middle" font-family="Consolas, 'Courier New', monospace"
+          font-size="26" fill="#ffffff" letter-spacing="5">orbitr</text>
+  </g>
+
+  <polygon points="260,10 511,155 511,445 260,590 9,445 9,155" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linejoin="round"/>
+</svg>

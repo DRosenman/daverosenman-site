@@ -96,6 +96,7 @@ def build(videos):
       <h1>Athletics</h1>
       <p class="tagline">Workouts, drills and highlights</p>
       <p>Every video from my <a href="{CHANNEL_URL}" target="_blank">YouTube channel</a>, newest first. Click a video to play it here.</p>
+      <p>From the newspaper archives: <a href="boxscores.html">box scores from my senior basketball season</a>.</p>
     </div>
 
     <div class="video-grid">

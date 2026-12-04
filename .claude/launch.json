@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "r-for-physics-book",
+      "runtimeExecutable": "C:/Program Files/R/R-4.6.1/bin/Rscript.exe",
+      "runtimeArgs": [
+        "-e",
+        "httpuv::runServer('127.0.0.1', 4321, list(staticPaths = list('/' = 'C:/Users/daver/OneDrive/Documents/Github/r-for-physics/_book')))"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "daverosenman-site",
+      "runtimeExecutable": "C:/Program Files/R/R-4.6.1/bin/Rscript.exe",
+      "runtimeArgs": [
+        "-e",
+        "httpuv::runServer('127.0.0.1', 4322, list(staticPaths = list('/' = httpuv::staticPath('C:/Users/daver/OneDrive/Documents/Github/daverosenman-site', indexhtml = TRUE))))"
+      ],
+      "port": 4322
+    }
+  ]
+}

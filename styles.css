@@ -1007,3 +1007,34 @@ a.nav-name {
 .resume .resume-bullets li {
   margin-bottom: 0.35rem;
 }
+
+/* ---------- Box scores page ---------- */
+.box-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 2rem auto 0;
+}
+.box-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  padding: 1.25rem;
+  text-align: left;
+}
+.box-card h2 { font-size: 1.15rem; margin: 0.5rem 0 0; }
+.box-card p { margin: 0.75rem 0 0; }
+.box-card img { width: 100%; height: auto; margin-top: 1rem; border: 1px solid var(--border); border-radius: 6px; }
+.box-result { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.box-w { background: #dcfce7; color: #166534; }
+.box-l { background: #fee2e2; color: #991b1b; }
+.box-line { color: var(--muted); }
+.box-line strong { color: var(--text); }
+.box-note { color: var(--muted); font-style: italic; }
+.linescore { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.linescore th, .linescore td { padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--border); text-align: center; }
+.linescore th:first-child { text-align: left; font-weight: 600; }
+.linescore thead th { color: var(--muted); font-weight: 500; }
+.linescore .total { font-weight: 700; }
