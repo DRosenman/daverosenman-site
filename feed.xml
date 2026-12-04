@@ -8,6 +8,22 @@
     <language>en-us</language>
     <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>The Dave Rosenman Podcast</title>
+      <link>https://daverosenman.com/index.html#podcast</link>
+      <guid isPermaLink="false">2026-12-04:The Dave Rosenman Podcast</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>My podcast is now on the site: listen to every episode in a Spotify player on the home page, starting with the intro episode.</description>
+    </item>
+    <item>
+      <title>New book: R for Physics</title>
+      <link>https://rforphysics.daverosenman.com</link>
+      <guid isPermaLink="false">2026-12-04:New book: R for Physics</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Books</category>
+      <description>A Whirlwind Tour of R for Physics Students: a free book that takes a physics undergraduate from installing R to fitting lab data, simulating motion and writing lab reports.</description>
+    </item>
+    <item>
       <title>A full scientific CV</title>
       <link>https://daverosenman.com/cv.html</link>
       <guid isPermaLink="false">2026-12-04:A full scientific CV</guid>

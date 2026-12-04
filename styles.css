@@ -1040,3 +1040,7 @@ a.nav-name {
 .linescore .total { font-weight: 700; }
 
 .resume h3 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+/* PODCAST */
+.podcast-embed { max-width: 760px; margin: 0 auto; text-align: center; }
+.podcast-embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; margin-top: 1.25rem; }

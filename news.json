@@ -2,6 +2,20 @@
   {
     "date": "2026-12-04",
     "tag": "Site",
+    "title": "The Dave Rosenman Podcast",
+    "summary": "My podcast is now on the site: listen to every episode in a Spotify player on the home page, starting with the intro episode.",
+    "link": "index.html#podcast"
+  },
+  {
+    "date": "2026-12-04",
+    "tag": "Books",
+    "title": "New book: R for Physics",
+    "summary": "A Whirlwind Tour of R for Physics Students: a free book that takes a physics undergraduate from installing R to fitting lab data, simulating motion and writing lab reports.",
+    "link": "https://rforphysics.daverosenman.com"
+  },
+  {
+    "date": "2026-12-04",
+    "tag": "Site",
     "title": "A full scientific CV",
     "summary": "The resume page is now an exhaustive CV: research interests, scientific software, every article and preprint, professional coverage, and speaking topics.",
     "link": "cv.html"
