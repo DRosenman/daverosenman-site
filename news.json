@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-05",
+    "tag": "Books",
+    "title": "New book: Advanced R for Physics",
+    "summary": "Advanced R for Physics: Tidy Data, Compression, and Tools That Last, a free book that shows working physicists the tidyverse way to do physics with big data in R, from Huffman coding to Parquet, Arrow and DuckDB.",
+    "link": "https://advancedrforphysics.daverosenman.com"
+  },
+  {
+    "date": "2026-12-05",
+    "tag": "Site",
+    "title": "Podcast Episode 3 is out",
+    "summary": "The third episode of The Dave Rosenman Podcast, “Physics And Mental Health!”, a quick late-night solo episode, is live: listen in the player on the home page or on Spotify.",
+    "link": "index.html#podcast"
+  },
+  {
+    "date": "2026-12-05",
+    "tag": "Site",
+    "title": "A homepage built around R and Python",
+    "summary": "The homepage now leads with my books, packages and apps, each labeled R or Python, and gathers my papers, reports and essays, Absurd Physics included, into one Research & Writing section.",
+    "link": "index.html"
+  },
+  {
     "date": "2026-12-04",
     "tag": "Site",
     "title": "Environmental Science record",

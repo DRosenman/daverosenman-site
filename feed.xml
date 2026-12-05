@@ -6,7 +6,31 @@
     <atom:link href="https://daverosenman.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Everything new on daverosenman.com: software, science writing, books and athletics.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>New book: Advanced R for Physics</title>
+      <link>https://advancedrforphysics.daverosenman.com</link>
+      <guid isPermaLink="false">2026-12-05:New book: Advanced R for Physics</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Books</category>
+      <description>Advanced R for Physics: Tidy Data, Compression, and Tools That Last, a free book that shows working physicists the tidyverse way to do physics with big data in R, from Huffman coding to Parquet, Arrow and DuckDB.</description>
+    </item>
+    <item>
+      <title>Podcast Episode 3 is out</title>
+      <link>https://daverosenman.com/index.html#podcast</link>
+      <guid isPermaLink="false">2026-12-05:Podcast Episode 3 is out</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>The third episode of The Dave Rosenman Podcast, “Physics And Mental Health!”, a quick late-night solo episode, is live: listen in the player on the home page or on Spotify.</description>
+    </item>
+    <item>
+      <title>A homepage built around R and Python</title>
+      <link>https://daverosenman.com/index.html</link>
+      <guid isPermaLink="false">2026-12-05:A homepage built around R and Python</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>The homepage now leads with my books, packages and apps, each labeled R or Python, and gathers my papers, reports and essays, Absurd Physics included, into one Research &amp; Writing section.</description>
+    </item>
     <item>
       <title>Environmental Science record</title>
       <link>https://daverosenman.com/index.html#environmental</link>
