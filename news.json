@@ -2,6 +2,20 @@
   {
     "date": "2026-12-04",
     "tag": "Site",
+    "title": "Environmental Science record",
+    "summary": "A new Environmental Science section covers my work on NJDEP's 2016 Integrated Water Quality Report, the 2018 Passaic River Nitrate Study, and my Fall 2018 National Water Monitoring News article.",
+    "link": "index.html#environmental"
+  },
+  {
+    "date": "2026-12-04",
+    "tag": "Site",
+    "title": "Podcast Episode 2 is out",
+    "summary": "The second episode of The Dave Rosenman Podcast is live: listen in the player on the home page or on Spotify.",
+    "link": "index.html#podcast"
+  },
+  {
+    "date": "2026-12-04",
+    "tag": "Site",
     "title": "Kerry's album: Aardvark Noises",
     "summary": "Kerry's 2017 album Aardvark Noises now plays on the Kerry & Me page, with links to Spotify, Apple Music and Amazon Music.",
     "link": "family.html"
