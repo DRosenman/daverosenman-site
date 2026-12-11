@@ -1,8 +1,13 @@
 # daverosenman.com
 
-Static site for Dave Rosenman / Rosenman Industries, hosted from GitHub (`main`) on
-Cloudflare (custom domain in `CNAME`). Plain HTML + `styles.css` + `nav.js`. No build
-step and no Python: every change is a direct edit to the static files.
+Static site for Dave Rosenman / Rosenman Industries, served by Cloudflare at
+daverosenman.com. Dave puts changes live himself: `make-upload.ps1` copies only the
+site's own files to `..\daverosenman-site-upload`, and he uploads that folder to
+Cloudflare. Never upload this repo folder itself: it also holds `.git`, editor settings
+and private drafts (`autobiography/`), and Cloudflare would publish all of it. GitHub
+(`DRosenman/daverosenman-site`, `main`) is only the source backup: pushing there does
+not change the live site. Plain HTML + `styles.css` + `nav.js`. No build step and no
+Python: every change is a direct edit to the static files.
 
 ## Keep the News page current
 
