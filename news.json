@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-12-12",
+    "tag": "Athletics",
+    "title": "Five new soccer videos",
+    "summary": "My first pair of cleats since my 20s, juggling, Soccer god mode and more: five new videos are up on the Athletics page.",
+    "link": "athletics.html"
+  },
+  {
+    "date": "2026-12-12",
     "tag": "Site",
     "title": "Every podcast episode, playable on the home page",
     "summary": "The Podcast section now loads every episode straight from the show's RSS feed, with a play button for each one and YouTube as the main place to watch.",
