@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-12-13",
+    "tag": "Books",
+    "title": "R for Physics gets a deep dive",
+    "summary": "R for Physics is now two books in one: the original weekend tour, plus a deep dive for physics majors on R itself, real lab data, uncertainty and fitting, computational physics, and guides for MATLAB, Mathematica and Python users.",
+    "link": "https://rforphysics.daverosenman.com"
+  },
+  {
+    "date": "2026-12-13",
     "tag": "Athletics",
     "title": "Sunday field goal training",
     "summary": "New on the Athletics page: a preview of my Sunday field goal training. Jake Elliott, I'm coming for your job!",
@@ -26,13 +33,6 @@
     "title": "Podcast now on Apple, Amazon and YouTube",
     "summary": "The Dave Rosenman Podcast is now on Apple Podcasts, Amazon Music and YouTube as well as Spotify, with links to every platform on the home page.",
     "link": "index.html#podcast"
-  },
-  {
-    "date": "2026-12-05",
-    "tag": "Books",
-    "title": "New book: Advanced R for Physics",
-    "summary": "Advanced R for Physics: Tidy Data, Compression, and Tools That Last, a free book that shows working physicists the tidyverse way to do physics with big data in R, from Huffman coding to Parquet, Arrow and DuckDB.",
-    "link": "https://advancedrforphysics.daverosenman.com"
   },
   {
     "date": "2026-12-05",

@@ -8,6 +8,14 @@
     <language>en-us</language>
     <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
     <item>
+      <title>R for Physics gets a deep dive</title>
+      <link>https://rforphysics.daverosenman.com</link>
+      <guid isPermaLink="false">2026-12-13:R for Physics gets a deep dive</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Books</category>
+      <description>R for Physics is now two books in one: the original weekend tour, plus a deep dive for physics majors on R itself, real lab data, uncertainty and fitting, computational physics, and guides for MATLAB, Mathematica and Python users.</description>
+    </item>
+    <item>
       <title>Sunday field goal training</title>
       <link>https://daverosenman.com/athletics.html</link>
       <guid isPermaLink="false">2026-12-13:Sunday field goal training</guid>
@@ -38,14 +46,6 @@
       <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
       <category>Site</category>
       <description>The Dave Rosenman Podcast is now on Apple Podcasts, Amazon Music and YouTube as well as Spotify, with links to every platform on the home page.</description>
-    </item>
-    <item>
-      <title>New book: Advanced R for Physics</title>
-      <link>https://advancedrforphysics.daverosenman.com</link>
-      <guid isPermaLink="false">2026-12-05:New book: Advanced R for Physics</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Books</category>
-      <description>Advanced R for Physics: Tidy Data, Compression, and Tools That Last, a free book that shows working physicists the tidyverse way to do physics with big data in R, from Huffman coding to Parquet, Arrow and DuckDB.</description>
     </item>
     <item>
       <title>Podcast Episode 3 is out</title>

@@ -18,7 +18,6 @@
       <ul class="nav-menu">
         <li><a class="nav-link" href="#about">About</a></li>
         <li><a class="nav-link" href="news.html">News</a></li>
-        <li><a class="nav-link" href="#podcast">Podcast</a></li>
         <li><a class="nav-link" href="#books">Books</a></li>
         <li><a class="nav-link" href="#packages">Open Source</a></li>
         <li><a class="nav-link" href="#webapps">Web Apps</a></li>
@@ -26,6 +25,7 @@
         <li><a class="nav-link" href="athletics.html">Athletics</a></li>
         <li><a class="nav-link" href="#games">Games</a></li>
         <li><a class="nav-link" href="#shop">Shop</a></li>
+        <li><a class="nav-link" href="#podcast">Podcast</a></li>
         <li><a class="nav-link" href="cv.html">CV</a></li>
         <li><a class="nav-link" href="inquiries.html">Inquiries</a></li>
         <li><a class="nav-link" href="family.html">Kerry &amp; Me</a></li>
@@ -87,39 +87,12 @@
         <h1>Hi, I'm Dave Rosenman</h1>
         <p class="tagline">Computational Physicist &amp; Data Analytics Engineer</p>
         <p>R and physics are my thing. I build data systems for a living, and the rest of the time I write free books and open source software so physicists can spend less time fighting code and more time doing physics.</p>
-        <p>New to R? Start with <a href="https://rforphysics.daverosenman.com" target="_blank"><em>R for Physics</em></a>, my free book for undergraduates. Already a working physicist? <a href="https://advancedrforphysics.daverosenman.com" target="_blank"><em>Advanced R for Physics</em></a> picks up where it stops.</p>
+        <p>New to R? Start with <a href="https://rforphysics.daverosenman.com" target="_blank"><em>R for Physics</em></a>, my free book for undergraduates.</p>
         <p>I also love humor and having fun. Physics is serious business, but physicists don't have to be.</p>
         <p>I hold degrees in Physics (B.S.) and Political Science (B.A.); <a href="cv.html">see my CV</a>. I use AI as a tool and try to be honest about where: <a href="ai.html">my views on AI →</a> Everything I do, I do with my wife Kerry in mind. <a href="family.html">Meet her here →</a></p>
         <a href="inquiries.html" class="btn">Get in touch</a>
       </div>
     </div>
-  </section>
-
-  <section id="podcast">
-    <h2>Podcast</h2>
-    <div class="podcast-card">
-      <img class="podcast-cover" src="podcast-cover.png" alt="The Dave Rosenman Podcast cover art" width="351" height="352">
-      <div class="podcast-body">
-        <p class="podcast-eyebrow">The Dave Rosenman Podcast</p>
-        <p class="podcast-latest-label" id="pod-latest-label">Latest episode</p>
-        <h3 class="podcast-title" id="pod-latest-title">Parody Mitch McConnell Podcast!</h3>
-        <p class="podcast-blurb">Computational physics, environmental science, healthcare math and any questions you have about physics, math and computers, from a physics nerd.</p>
-        <p class="podcast-platforms">
-          <a class="pf-youtube pf-primary" href="https://www.youtube.com/drosenman87" target="_blank">Watch on YouTube</a>
-          <a class="pf-spotify" href="https://open.spotify.com/show/1JAGpgb9CCEkbHcNKV0aLF" target="_blank">Spotify</a>
-          <a class="pf-apple" href="https://podcasts.apple.com/us/podcast/the-dave-rosenman-podcast/id6846121051" target="_blank">Apple Podcasts</a>
-          <a class="pf-amazon" href="https://music.amazon.com/podcasts/77003f34-b1d2-4f63-9a2c-7ca2260cf142/the-dave-rosenman-podcast" target="_blank">Amazon Music</a>
-          <a class="pf-rss" href="https://anchor.fm/s/11afc3918/podcast/rss" target="_blank">RSS</a>
-        </p>
-      </div>
-    </div>
-    <div class="podcast-list-wrap">
-      <div class="podcast-list-head"><span>All episodes</span><span id="pod-count"></span></div>
-      <ol class="podcast-episodes" id="pod-episodes" data-feed="https://anchor.fm/s/11afc3918/podcast/rss">
-        <li class="ep-fallback">Episodes are loading. You can also listen on <a href="https://www.youtube.com/drosenman87" target="_blank">YouTube</a> or <a href="https://open.spotify.com/show/1JAGpgb9CCEkbHcNKV0aLF" target="_blank">Spotify</a>.</li>
-      </ol>
-    </div>
-    <script src="podcast.js" defer></script>
   </section>
 
   <section id="books">
@@ -130,23 +103,10 @@
       </a>
       <div class="book-text">
         <h3>R for Physics <span class="lang-badge lang-r">R</span></h3>
-        <p><em>A Whirlwind Tour of R for Physics Students.</em> The R a physics student needs, and not much more, meant to be read in an afternoon or two with RStudio open next to it. Load lab measurements, plot them with error bars, fit a model and report the slope with its uncertainty, simulate a system you cannot solve on paper, and turn it all into a lab report. Free to read online.</p>
+        <p><em>A Whirlwind Tour and a Deep Dive for Physics Students.</em> Two books in one. The weekend tour is thirteen short chapters that take you from installing R to a finished lab report: plot measurements with error bars, fit a model and report the slope with its uncertainty, and simulate a system you cannot solve on paper. The deep dive is for physics majors who want to really learn R, with an eye on graduate work: how the language works, real instrument data, uncertainty and fitting, computational physics from differential equations and quantum mechanics to Fourier analysis and Monte Carlo, reproducible papers and theses, and guides for MATLAB, Mathematica, and Python users. Free to read online.</p>
         <div class="card-links">
           <a href="https://rforphysics.daverosenman.com" target="_blank">Read free online →</a>
           <a href="https://github.com/DRosenman/r-for-physics" target="_blank">Source on GitHub →</a>
-        </div>
-      </div>
-    </div>
-    <div class="book-feature">
-      <a href="https://advancedrforphysics.daverosenman.com" target="_blank" class="book-cover-link">
-        <img src="advanced-r-for-physics-logo.svg" alt="Advanced R for Physics hex logo: an electron-positron pair spiralling out of one point, as in a bubble chamber, behind a teal R" class="book-cover" />
-      </a>
-      <div class="book-text">
-        <h3>Advanced R for Physics <span class="lang-badge lang-r">R</span></h3>
-        <p><em>Tidy Data, Compression, and Tools That Last.</em> Physicists have always had to program. This book shows working physicists the tidyverse way to do it without becoming computer scientists: the same few dplyr verbs run on a table in memory, on compressed Parquet files bigger than your computer's memory, and on DuckDB. Along the way it explains the time-tested compression algorithms behind big physics data and sticks to tools that will last. The follow-up to <em>R for Physics</em>. Free to read online.</p>
-        <div class="card-links">
-          <a href="https://advancedrforphysics.daverosenman.com" target="_blank">Read free online →</a>
-          <a href="https://github.com/DRosenman/advanced-r-for-physics" target="_blank">Source on GitHub →</a>
         </div>
       </div>
     </div>
@@ -156,7 +116,7 @@
       </a>
       <div class="book-text">
         <h3>Orbital Mechanics with R <span class="lang-badge lang-r">R</span></h3>
-        <p><em>Simulating Planets, Binary Stars, Chaotic Systems, and the N-Body Problem with orbitr.</em> A hands-on guide to the orbitr package for physics students and anyone serious about orbital dynamics, covering where the numerical and physical methods come from, such as Velocity Verlet, alongside the code that runs them. Free to read online.</p>
+        <p><em>Simulating Planets, Binary Stars, Chaotic Systems, and the N-Body Problem with orbitr.</em> A physics book that uses the orbitr package the way a lab course uses a bench: every result is derived on paper, then checked against a simulation you can run yourself. It builds the N-body equations from Newton's law, solves the two-body problem by hand, and shows why Velocity Verlet, a method that goes back to a 1907 study of the aurora, keeps orbits stable while Euler's method lets them spiral away. Then it does real astrophysics: weighing the Sun with Kepler's third law, building a binary star with a planet around it, watching Mars go retrograde, following Halley's Comet through perihelion, and measuring chaos in the three-body problem. Written for undergraduates, with no R experience needed. Free to read online and as a PDF.</p>
         <div class="card-links">
           <a href="https://book.orbit-r.com/" target="_blank">Read free online →</a>
           <a href="orbital-mechanics-with-r.pdf" download>Download the full PDF (free) →</a>
@@ -328,12 +288,39 @@
       </a>
       <div class="book-text">
         <h3>Rosenman Industries</h3>
-        <p>My small business. Browse what I currently have for sale on eBay.</p>
+        <p>My small business. The goal is to sell cool old books and electronics at a fair price, mostly books that currently occupy space in my house. In the future I plan to sell homemade robotics and used tech equipment, also at a very fair price. Before you buy anything, do yourself a favor and see if you can get it cheaper on <a href="https://www.amazon.com" target="_blank">Amazon</a> or <a href="https://www.abebooks.com" target="_blank">AbeBooks</a>.</p>
         <div class="card-links">
           <a href="https://www.ebay.com/usr/RosenmanIndustries" target="_blank">Visit my eBay store →</a>
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="podcast">
+    <h2>Podcast</h2>
+    <div class="podcast-card">
+      <img class="podcast-cover" src="podcast-cover.png" alt="The Dave Rosenman Podcast cover art" width="351" height="352">
+      <div class="podcast-body">
+        <p class="podcast-eyebrow">The Dave Rosenman Podcast</p>
+        <p class="podcast-latest-label" id="pod-latest-label">Latest episode</p>
+        <h3 class="podcast-title" id="pod-latest-title">Parody Mitch McConnell Podcast!</h3>
+        <p class="podcast-blurb">Computational physics, environmental science, healthcare math and any questions you have about physics, math and computers, from a physics nerd.</p>
+        <p class="podcast-platforms">
+          <a class="pf-youtube pf-primary" href="https://www.youtube.com/drosenman87" target="_blank">Watch on YouTube</a>
+          <a class="pf-spotify" href="https://open.spotify.com/show/1JAGpgb9CCEkbHcNKV0aLF" target="_blank">Spotify</a>
+          <a class="pf-apple" href="https://podcasts.apple.com/us/podcast/the-dave-rosenman-podcast/id6846121051" target="_blank">Apple Podcasts</a>
+          <a class="pf-amazon" href="https://music.amazon.com/podcasts/77003f34-b1d2-4f63-9a2c-7ca2260cf142/the-dave-rosenman-podcast" target="_blank">Amazon Music</a>
+          <a class="pf-rss" href="https://anchor.fm/s/11afc3918/podcast/rss" target="_blank">RSS</a>
+        </p>
+      </div>
+    </div>
+    <div class="podcast-list-wrap">
+      <div class="podcast-list-head"><span>All episodes</span><span id="pod-count"></span></div>
+      <ol class="podcast-episodes" id="pod-episodes" data-feed="https://anchor.fm/s/11afc3918/podcast/rss">
+        <li class="ep-fallback">Episodes are loading. You can also listen on <a href="https://www.youtube.com/drosenman87" target="_blank">YouTube</a> or <a href="https://open.spotify.com/show/1JAGpgb9CCEkbHcNKV0aLF" target="_blank">Spotify</a>.</li>
+      </ol>
+    </div>
+    <script src="podcast.js" defer></script>
   </section>
 
   <footer>
