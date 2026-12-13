@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-12",
+    "tag": "Site",
+    "title": "Every podcast episode, playable on the home page",
+    "summary": "The Podcast section now loads every episode straight from the show's RSS feed, with a play button for each one and YouTube as the main place to watch.",
+    "link": "index.html#podcast"
+  },
+  {
+    "date": "2026-12-12",
+    "tag": "Site",
+    "title": "Podcast now on Apple, Amazon and YouTube",
+    "summary": "The Dave Rosenman Podcast is now on Apple Podcasts, Amazon Music and YouTube as well as Spotify, with links to every platform on the home page.",
+    "link": "index.html#podcast"
+  },
+  {
     "date": "2026-12-05",
     "tag": "Books",
     "title": "New book: Advanced R for Physics",

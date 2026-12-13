@@ -6,7 +6,23 @@
     <atom:link href="https://daverosenman.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Everything new on daverosenman.com: software, science writing, books and athletics.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Every podcast episode, playable on the home page</title>
+      <link>https://daverosenman.com/index.html#podcast</link>
+      <guid isPermaLink="false">2026-12-12:Every podcast episode, playable on the home page</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>The Podcast section now loads every episode straight from the show's RSS feed, with a play button for each one and YouTube as the main place to watch.</description>
+    </item>
+    <item>
+      <title>Podcast now on Apple, Amazon and YouTube</title>
+      <link>https://daverosenman.com/index.html#podcast</link>
+      <guid isPermaLink="false">2026-12-12:Podcast now on Apple, Amazon and YouTube</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>The Dave Rosenman Podcast is now on Apple Podcasts, Amazon Music and YouTube as well as Spotify, with links to every platform on the home page.</description>
+    </item>
     <item>
       <title>New book: Advanced R for Physics</title>
       <link>https://advancedrforphysics.daverosenman.com</link>
