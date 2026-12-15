@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-14",
+    "tag": "Site",
+    "title": "Ask Dave: a chatbot in my voice",
+    "summary": "Ask Dave answers your questions about physics, mathematics and life, in my voice and with my sense of humor. It's an AI, so double-check anything important.",
+    "link": "ask.html"
+  },
+  {
     "date": "2026-12-13",
     "tag": "Books",
     "title": "R for Physics gets a deep dive",

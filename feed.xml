@@ -6,7 +6,15 @@
     <atom:link href="https://daverosenman.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Everything new on daverosenman.com: software, science writing, books and athletics.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Ask Dave: a chatbot in my voice</title>
+      <link>https://daverosenman.com/ask.html</link>
+      <guid isPermaLink="false">2026-12-14:Ask Dave: a chatbot in my voice</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Site</category>
+      <description>Ask Dave answers your questions about physics, mathematics and life, in my voice and with my sense of humor. It's an AI, so double-check anything important.</description>
+    </item>
     <item>
       <title>R for Physics gets a deep dive</title>
       <link>https://rforphysics.daverosenman.com</link>
