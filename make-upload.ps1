@@ -18,6 +18,7 @@ $dest = Join-Path (Split-Path $repo -Parent) 'daverosenman-site-upload'
 $skip  = @('CLAUDE.md', 'CNAME', 'make-upload.ps1')
 $files = git -C $repo -c core.quotepath=false ls-files --cached --others --exclude-standard |
   Where-Object { $_ -notmatch '(^|/)\.' -and $skip -notcontains $_ } |
+  Where-Object { $_ -notlike 'chatbot-local/*' } |   # Ask Dave Worker source + local test server
   Sort-Object -Unique
 
 if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }

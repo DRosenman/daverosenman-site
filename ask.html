@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask Dave | Dave Rosenman</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .chat-wrap { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    .chat-log { min-height: 300px; display: flex; flex-direction: column; gap: .8rem; margin: 1.2rem 0; }
+    .msg { padding: .8rem 1rem; border-radius: 12px; line-height: 1.55; white-space: pre-wrap; max-width: 88%; }
+    .msg.user { align-self: flex-end; background: #2b6cb0; color: #fff; }
+    .msg.bot  { align-self: flex-start; background: rgba(127,127,127,.12); }
+    .chat-form { display: flex; gap: .5rem; }
+    .chat-form textarea { flex: 1; font: inherit; padding: .7rem; border-radius: 10px; border: 1px solid #999; resize: vertical; min-height: 3rem; }
+    .chat-form button { font: inherit; padding: 0 1rem; border-radius: 10px; border: 0; cursor: pointer; background: #2b6cb0; color: #fff; }
+    .chat-form button.alt { background: #555; }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .chips button { font: inherit; font-size: .9rem; padding: .3rem .7rem; border-radius: 999px; border: 1px solid #999; background: none; color: inherit; cursor: pointer; }
+    .note { opacity: .7; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main class="chat-wrap">
+  <p><a href="index.html">← daverosenman.com</a></p>
+  <h1>Ask Dave</h1>
+  <p>Physics, mathematics, and life. Ask me anything. (Well, anything family friendly.)</p>
+  <p class="note">An AI that writes in my voice. It's smart, but it isn't me: double-check anything important.</p>
+  <div class="chips">
+    <button>Why doesn't the Moon fall into the Earth?</button>
+    <button>What is e, really?</button>
+    <button>How do I stay curious as I get older?</button>
+    <button>Explain the three-body problem like I'm 12</button>
+  </div>
+  <div class="chat-log" id="log"></div>
+  <form class="chat-form" id="form">
+    <textarea id="q" placeholder="Ask a question…" required></textarea>
+    <button type="button" class="alt" id="mic" title="Speak your question">🎤</button>
+    <button type="submit">Ask</button>
+  </form>
+  <p class="note"><label><input type="checkbox" id="speak" /> Read answers aloud</label></p>
+</main>
+<script>
+const log = document.getElementById('log'), q = document.getElementById('q'), form = document.getElementById('form');
+const history = [];
+// Live: the ask-dave Cloudflare Worker. Local test: chatbot-local/server.ps1 on localhost.
+const API = location.hostname === 'localhost' ? '/api/chat' : 'https://ask-dave.daverosenman.workers.dev/api/chat';
+// Tiny, safe markdown: escape everything, then add code blocks, inline code, bold, italics.
+function md(t) {
+  const esc = t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return esc.split(/```\w*\n?/).map((part, i) => i % 2
+    ? '<pre style="background:rgba(127,127,127,.15);padding:.6rem;border-radius:8px;overflow-x:auto;white-space:pre"><code>' + part.trimEnd() + '</code></pre>'
+    : part.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')
+  ).join('');
+}
+function add(role, text) { const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'user' : 'bot'); d.textContent = text; log.appendChild(d); d.scrollIntoView({behavior:'smooth'}); return d; }
+async function ask(text) {
+  history.push({ role: 'user', content: text }); add('user', text);
+  const wait = add('bot', 'Thinking… (carrying the 1)');
+  try {
+    const r = await fetch(API, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ messages: history }) });
+    const { reply } = await r.json();
+    wait.innerHTML = md(reply);
+    if (r.ok) { history.push({ role: 'assistant', content: reply });
+      if (document.getElementById('speak').checked) speechSynthesis.speak(new SpeechSynthesisUtterance(reply)); }
+    else history.pop();
+  } catch (e) { wait.textContent = 'Could not reach Ask Dave. Please try again in a minute.'; history.pop(); }
+}
+form.onsubmit = e => { e.preventDefault(); const t = q.value.trim(); if (t) { q.value = ''; ask(t); } };
+q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } };
+document.querySelectorAll('.chips button').forEach(b => b.onclick = () => ask(b.textContent));
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = document.getElementById('mic');
+if (!SR) mic.style.display = 'none'; else mic.onclick = () => { const r = new SR(); r.lang = 'en-US';
+  r.onresult = ev => { q.value = ev.results[0][0].transcript; form.requestSubmit(); }; r.start(); };
+</script>
+</body>
+</html>
