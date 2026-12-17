@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kerry &amp; Dave</title>
   <meta name="description" content="Dave Rosenman and his wife Kerry: married August 17, 2021." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261217" />
   <script src="nav.js" defer></script>
 </head>
 <body>
@@ -92,8 +92,28 @@
 
     <div class="podcast-embed kerry-music">
       <h2>Aardvark Noises</h2>
-      <p>Kerry&rsquo;s musical masterpiece is her album <em>Aardvark Noises</em>, released under her name, Kerry Carduff. Listen right here, or on <a href="https://open.spotify.com/artist/4Adj5zJjC0hRqOlMeTe3xF" target="_blank">Spotify</a>, <a href="https://music.apple.com/us/album/aardvark-noises/1834001351" target="_blank">Apple Music</a> or <a href="https://music.amazon.com/albums/B0FMT2WND8" target="_blank">Amazon Music</a>.</p>
-      <iframe src="https://open.spotify.com/embed/artist/4Adj5zJjC0hRqOlMeTe3xF" title="Kerry Carduff on Spotify" height="352" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      <p>Kerry&rsquo;s musical masterpiece is her album <em>Aardvark Noises</em>, released under her name, Kerry Carduff. Listen right here, or on <a href="https://open.spotify.com/artist/4Adj5zJjC0hRqOlMeTe3xF" target="_blank">Spotify</a>, <a href="https://music.apple.com/us/album/aardvark-noises/1834001351" target="_blank">Apple Music</a>, <a href="https://music.amazon.com/albums/B0FMT2WND8" target="_blank">Amazon Music</a> or <a href="https://music.youtube.com/playlist?list=OLAK5uy_nmzJB2CcrviOoRel1nBEb_-7yMCh5WEDM" target="_blank">YouTube Music</a>. The album has its own site too: <a href="https://aardvarknoises.com" target="_blank" rel="noopener">aardvarknoises.com</a>.</p>
+      <iframe id="kerry-player" class="kerry-youtube" src="https://www.youtube-nocookie.com/embed/videoseries?list=OLAK5uy_nmzJB2CcrviOoRel1nBEb_-7yMCh5WEDM&amp;enablejsapi=1" title="Aardvark Noises full album on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+      <ol class="kerry-tracks" id="kerry-tracks">
+        <li><button type="button" data-i="0"><span>Soul Remembers</span><span>1:22</span></button></li>
+        <li><button type="button" data-i="1"><span>Size</span><span>6:01</span></button></li>
+        <li><button type="button" data-i="2"><span>Esperanto</span><span>3:40</span></button></li>
+        <li><button type="button" data-i="3"><span>Nym</span><span>1:57</span></button></li>
+        <li><button type="button" data-i="4"><span>How Strangers Stand</span><span>2:11</span></button></li>
+        <li><button type="button" data-i="5"><span>Redundant</span><span>2:30</span></button></li>
+        <li><button type="button" data-i="6"><span>If You Can&rsquo;t Trust Satan</span><span>2:42</span></button></li>
+        <li><button type="button" data-i="7"><span>Tricyclicity</span><span>3:56</span></button></li>
+        <li><button type="button" data-i="8"><span>Narcoleptrica</span><span>4:08</span></button></li>
+        <li><button type="button" data-i="9"><span>Chernobyl Response Effort</span><span>2:52</span></button></li>
+        <li><button type="button" data-i="10"><span>Ritalin</span><span>1:30</span></button></li>
+        <li><button type="button" data-i="11"><span>Electric Barn Mixer</span><span>3:12</span></button></li>
+        <li><button type="button" data-i="12"><span>Retrofits</span><span>2:27</span></button></li>
+        <li><button type="button" data-i="13"><span>Sunflowers Song</span><span>2:00</span></button></li>
+        <li><button type="button" data-i="14"><span>Tuesday</span><span>2:57</span></button></li>
+        <li><button type="button" data-i="15"><span>Mister Monk</span><span>1:36</span></button></li>
+        <li><button type="button" data-i="16"><span>Prior Eternity</span><span>4:36</span></button></li>
+        <li><button type="button" data-i="17"><span>Vintage Challenger</span><span>3:29</span></button></li>
+      </ol>
       <p class="kerry-copyright">&copy; 2017 Kerry Carduff</p>
     </div>
 
@@ -121,5 +141,32 @@
     <p class="footer-disclaimer">The views and opinions expressed on this site are my own and do not represent those of my employer or any organization I am affiliated with.</p>
   </footer>
 
+<script>
+  // Clicking a track in the list plays that track in the YouTube album player.
+  (function () {
+    var list = document.getElementById("kerry-tracks");
+    var buttons = list.querySelectorAll("button");
+    var player = null, pending = null;
+    function mark(i) {
+      buttons.forEach(function (b, j) { b.classList.toggle("playing", j === i); });
+    }
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player("kerry-player", { events: {
+        onReady: function () { if (pending !== null) { player.playVideoAt(pending); pending = null; } },
+        onStateChange: function () { if (player.getPlaylistIndex) mark(player.getPlaylistIndex()); }
+      }});
+    };
+    var api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(api);
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var i = Number(b.dataset.i);
+      mark(i);
+      if (player && player.playVideoAt) player.playVideoAt(i); else pending = i;
+    });
+  })();
+</script>
 </body>
 </html>

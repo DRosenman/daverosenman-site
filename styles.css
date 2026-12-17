@@ -1186,4 +1186,13 @@ a.nav-name {
 }
 .kerry-music { margin-bottom: 2.5rem; }
 .kerry-music h2 { margin-bottom: 0.5rem; }
+.kerry-music .kerry-youtube { aspect-ratio: 16 / 9; height: auto; }
+.kerry-tracks { list-style: none; counter-reset: kt; margin: 0.75rem 0 0; padding: 0.25rem; max-height: 300px; overflow-y: auto; text-align: left; border-radius: 12px; background: #1c1c1f; }
+.kerry-tracks li { counter-increment: kt; }
+.kerry-tracks button { display: flex; width: 100%; gap: 0.75rem; align-items: center; padding: 0.6rem 0.75rem; border: 0; border-radius: 8px; background: none; color: #e8e8ea; font: inherit; font-size: 0.95rem; cursor: pointer; text-align: left; }
+.kerry-tracks button::before { content: counter(kt); width: 1.5rem; color: #8a8a90; font-variant-numeric: tabular-nums; }
+.kerry-tracks button span:first-child { flex: 1; }
+.kerry-tracks button span:last-child { color: #8a8a90; font-variant-numeric: tabular-nums; }
+.kerry-tracks button:hover, .kerry-tracks button:focus-visible { background: #2c2c31; }
+.kerry-tracks button.playing { color: #ff4e45; }
 .kerry-copyright { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; }
