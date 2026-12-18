@@ -18,6 +18,15 @@
         "httpuv::runServer('127.0.0.1', 4322, list(staticPaths = list('/' = httpuv::staticPath('C:/Users/daver/OneDrive/Documents/Github/daverosenman-site', indexhtml = TRUE))))"
       ],
       "port": 4322
+    },
+    {
+      "name": "aardvarknoises-site",
+      "runtimeExecutable": "C:/Program Files/R/R-4.6.1/bin/Rscript.exe",
+      "runtimeArgs": [
+        "-e",
+        "httpuv::runServer('127.0.0.1', 4323, list(staticPaths = list('/' = httpuv::staticPath('C:/Users/daver/OneDrive/Documents/Github/aardvarknoises-site', indexhtml = TRUE))))"
+      ],
+      "port": 4323
     }
   ]
 }

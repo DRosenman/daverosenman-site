@@ -44,7 +44,53 @@
 const log = document.getElementById('log'), q = document.getElementById('q'), form = document.getElementById('form');
 const history = [];
 // Live: the ask-dave Cloudflare Worker. Local test: chatbot-local/server.ps1 on localhost.
-const API = location.hostname === 'localhost' ? '/api/chat' : 'https://ask-dave.daverosenman.workers.dev/api/chat';
+const WORKER = 'https://ask-dave.daverosenman.workers.dev';
+const API = location.hostname === 'localhost' ? '/api/chat' : WORKER + '/api/chat';
+const speakBox = document.getElementById('speak');
+// Read aloud, live site: the Worker streams the answer and marks each sentence it is willing
+// to speak ("say"). Each one is fetched from /api/speak as audio in Dave's voice (ElevenLabs)
+// while the answer is still being written, and the clips play in order.
+const player = new Audio();
+let clips = [], voiceRun = 0, voicePlaying = false;
+function stopVoice() { voiceRun++; clips = []; voicePlaying = false; player.pause(); speechSynthesis.cancel(); }
+function queueVoice(ev) {
+  const audio = fetch(WORKER + '/api/speak', { method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ text: ev.say, exp: ev.exp, sig: ev.sig }) }).then(r => r.ok ? r.blob() : null).catch(() => null);
+  clips.push({ audio, text: ev.say });
+  if (!voicePlaying) playVoice(voiceRun);
+}
+async function playVoice(run) {
+  if (run !== voiceRun) return;
+  const clip = clips.shift();
+  if (!clip) { voicePlaying = false; return; }
+  voicePlaying = true;
+  const blob = await clip.audio;
+  if (run !== voiceRun) return;
+  const next = () => playVoice(run);
+  if (!blob) {   // Dave's voice is unavailable: the browser's voice reads this sentence
+    const u = new SpeechSynthesisUtterance(clip.text); u.onend = u.onerror = next; speechSynthesis.speak(u); return;
+  }
+  const url = URL.createObjectURL(blob);
+  player.onended = player.onerror = () => { URL.revokeObjectURL(url); next(); };
+  player.src = url; player.play().catch(next);
+}
+// Read aloud, whole answer at once: used when the server did not stream voice sentences.
+// On this computer, try Dave's cloned voice (chatbot-local/voice, port 8788);
+// anywhere else, or if it isn't running, use the browser's built-in voice.
+async function say(text, bubble) {
+  if (location.hostname === 'localhost') {
+    const note = document.createElement('div'); note.className = 'note';
+    note.textContent = '🎙️ Dave is warming up his voice…'; bubble.after(note);
+    try {
+      const r = await fetch('http://localhost:8788/speak', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ text }) });
+      if (!r.ok) throw new Error(r.status);
+      const audio = new Audio(URL.createObjectURL(await r.blob()));
+      note.textContent = '🔊 Playing in Dave\'s voice'; audio.onended = () => note.remove(); audio.play();
+      return;
+    } catch (e) { note.remove(); }
+  }
+  speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+}
 // Tiny, safe markdown: escape everything, then add code blocks, inline code, bold, italics.
 function md(t) {
   const esc = t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -57,12 +103,33 @@ function add(role, text) { const d = document.createElement('div'); d.className 
 async function ask(text) {
   history.push({ role: 'user', content: text }); add('user', text);
   const wait = add('bot', 'Thinking… (carrying the 1)');
+  stopVoice();
   try {
     const r = await fetch(API, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ messages: history }) });
-    const { reply } = await r.json();
-    wait.innerHTML = md(reply);
-    if (r.ok) { history.push({ role: 'assistant', content: reply });
-      if (document.getElementById('speak').checked) speechSynthesis.speak(new SpeechSynthesisUtterance(reply)); }
+    let reply = '', ok = r.ok, voiced = false;
+    if ((r.headers.get('Content-Type') || '').includes('ndjson')) {
+      // Streamed answer, one JSON object per line: {t} more text, {say} a sentence to speak,
+      // {replace} show this instead (failed: true means an error, not an answer).
+      const reader = r.body.getReader(), dec = new TextDecoder();
+      for (let buf = '';;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        for (let nl; (nl = buf.indexOf('\n')) >= 0; buf = buf.slice(nl + 1)) {
+          const ev = JSON.parse(buf.slice(0, nl));
+          if (ev.t) reply += ev.t;
+          else if (ev.say) { if (speakBox.checked) { voiced = true; queueVoice(ev); } continue; }
+          else if (ev.replace) { reply = ev.replace; ok = !ev.failed; voiced = true; stopVoice(); }
+          wait.innerHTML = md(reply);
+        }
+      }
+      if (!reply) throw new Error('empty answer');
+    } else {
+      ({ reply } = await r.json());
+      wait.innerHTML = md(reply);
+    }
+    if (ok) { history.push({ role: 'assistant', content: reply });
+      if (speakBox.checked && !voiced) say(reply, wait); }
     else history.pop();
   } catch (e) { wait.textContent = 'Could not reach Ask Dave. Please try again in a minute.'; history.pop(); }
 }

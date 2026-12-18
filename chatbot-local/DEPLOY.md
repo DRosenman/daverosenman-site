@@ -46,7 +46,32 @@ The Worker limits each visitor to 20 questions an hour, but only roughly. For a 
 **daverosenman.com -> Security -> WAF -> Rate limiting rules -> Create rule**,
 "Hostname equals ask-dave.daverosenman.workers.dev" (if offered; otherwise rely on the Worker limit), for example 20 requests per 10 minutes per IP, action Block.
 
-## 4. Upload the site
+## 4. Optional: answers in your own voice (ElevenLabs)
+
+With this on, ticking "Read answers aloud" on the live page plays each sentence in your cloned
+voice while the answer is still being written. Without it, the page uses the browser's voice.
+The Worker only speaks sentences it wrote itself (each one is signed), so nobody can make
+your voice say their own text.
+
+1. At elevenlabs.io, create an account on a plan that includes Instant Voice Cloning (check
+   their pricing page; cloning is not in the free plan as far as I know).
+2. **Voices -> Add a new voice -> Instant Voice Clone**. Upload `chatbot-local/voice/sample.wav`
+   (a minute or two of clean speech is enough). Open the new voice and copy its **Voice ID**.
+3. **Developers -> API Keys -> Create key**. Give it access to Text to Speech only, and set a
+   monthly credit limit on the key if offered. Copy the key.
+4. Cloudflare -> ask-dave Worker -> **Settings -> Variables and Secrets -> Add**, twice:
+   Secret `ELEVENLABS_API_KEY` (the key) and Secret `ELEVENLABS_VOICE_ID` (the Voice ID). **Deploy**.
+5. **Edit code**, replace everything with the current `chatbot-local/worker.js`, **Deploy**.
+   Upload the site too (next step), since `ask.html` changed with it.
+
+Cost: ElevenLabs bills per character spoken. The Worker speaks at most 1,500 characters per
+answer (`MAX_SPOKEN_CHARS`), skips code blocks, and only when a visitor ticks the box.
+To turn the voice off, delete the two ElevenLabs secrets; the chat keeps working.
+
+Local testing (`server.ps1`) is unchanged: it does not stream, and uses the XTTS voice in
+`chatbot-local/voice` if that is running. The ElevenLabs voice only runs on the live Worker.
+
+## 5. Upload the site
 
 Run `make-upload.ps1` and upload `..\daverosenman-site-upload` as usual. It now includes
 `ask.html` and never includes `chatbot-local/`. Then visit https://daverosenman.com/ask.html.
@@ -58,5 +83,6 @@ Run `make-upload.ps1` and upload `..\daverosenman-site-upload` as usual. It now 
 - **Stop the chatbot instantly:** Cloudflare -> ask-dave Worker -> Settings -> Domains & Routes -> disable the workers.dev
   address. The page stays but stops answering. Or delete the whole `ask-dave` Worker.
 - **Kill the key:** Claude Console -> Keys -> delete it.
+- **Kill the voice:** ElevenLabs -> API Keys -> delete the key (and delete the cloned voice if you want it gone).
 - **Undo the site upload:** Pages project -> Deployments -> previous deployment -> ... -> Rollback.
 - **Undo a commit:** GitHub Desktop -> History -> right-click the commit -> Revert changes in commit.
