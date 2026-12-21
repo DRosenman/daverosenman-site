@@ -20,6 +20,36 @@
       "port": 4322
     },
     {
+      "name": "star-distances-video",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:/Users/daver/OneDrive/Documents/Github/daverosenman-site/videos/star-distances/serve.ps1",
+        "-Frames",
+        "C:/Users/daver/AppData/Local/Temp/claude/s/485346542319/scratchpad/frames"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "young-earth-video",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "C:/Users/daver/OneDrive/Documents/Github/daverosenman-site/videos/young-earth/serve.ps1",
+        "-Port",
+        "8766",
+        "-Frames",
+        "C:/Users/daver/AppData/Local/Temp/claude/s/485346542319/scratchpad/frames2"
+      ],
+      "port": 8766
+    },
+    {
       "name": "aardvarknoises-site",
       "runtimeExecutable": "C:/Program Files/R/R-4.6.1/bin/Rscript.exe",
       "runtimeArgs": [

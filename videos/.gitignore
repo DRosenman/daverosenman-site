@@ -1,0 +1,6 @@
+# Rendered videos and audio are large; keep only the sources in git.
+*.mp4
+*.wav
+audio/
+# ElevenLabs API key and Voice ID
+elevenlabs.txt

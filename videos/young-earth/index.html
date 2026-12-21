@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Universe Would Have to Be Lying (video preview)</title>
+<style>
+  body { margin: 0; background: #02040b; color: #dfe5fb; font: 16px "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 12px; }
+  canvas { width: 100%; height: auto; display: block; background: #060a18; border-radius: 6px; }
+  .row { display: flex; gap: 12px; align-items: center; margin: 10px 0; }
+  input[type=range] { flex: 1; }
+  button { font: inherit; padding: 6px 18px; }
+  h2 { font-size: 18px; margin: 14px 0 4px; color: #ffc857; }
+  p { font-size: 22px; line-height: 1.5; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="c"></canvas>
+  <div class="row"><button id="play">Play</button><input id="bar" type="range" min="0" value="0"><span id="time"></span></div>
+  <h2 id="scene"></h2>
+  <p id="say"></p>
+</main>
+<script src="timing.js"></script>
+<script src="video.js"></script>
+</body>
+</html>
