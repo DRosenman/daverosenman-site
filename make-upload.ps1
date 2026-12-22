@@ -19,6 +19,7 @@ $files = git -C $repo -c core.quotepath=false ls-files --cached --others --exclu
   Where-Object { $_ -notmatch '(^|/)\.' -and $skip -notcontains $_ } |
   Where-Object { $_ -notlike 'chatbot-local/*' } |   # Ask Dave Worker source + local test server
   Where-Object { $_ -notlike 'videos/*' } |          # YouTube video sources, not site pages
+  Where-Object { $_ -notlike 'resume/*' } |          # job-search resume, not a site page
   Sort-Object -Unique
 
 if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
