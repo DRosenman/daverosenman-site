@@ -15,6 +15,9 @@ $dest = Join-Path (Split-Path $repo -Parent) 'daverosenman-site-upload'
 
 # Files git tracks, plus new files not committed yet, minus ignored files, dot-folders (.git, .Rproj.user) and files that aren't the website.
 $skip  = @('CLAUDE.md', 'CNAME', 'make-upload.ps1')
+# Physics for Voters, Part 1 is "Coming soon" on the site, so its PDF and EPUB stay out of the
+# upload and off the live site. Delete the next line when the book is released.
+$skip += 'physics-for-voters-part-1-energy.pdf', 'physics-for-voters-part-1-energy.epub'
 $files = git -C $repo -c core.quotepath=false ls-files --cached --others --exclude-standard |
   Where-Object { $_ -notmatch '(^|/)\.' -and $skip -notcontains $_ } |
   Where-Object { $_ -notlike 'chatbot-local/*' } |   # Ask Dave Worker source + local test server
